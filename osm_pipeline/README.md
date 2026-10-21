@@ -2,7 +2,7 @@
 
 Rule-based extraction of drinking-water features (access points + supply infrastructure, building on
 Nirandjan et al. 2022) from OpenStreetMap into the shared schema ([../README.md](../README.md)). Scales from a
-country extract on a laptop to the planet on a 2-core / 24 GiB SLURM job.
+country extract on a laptop to the planet on a 24 GiB SLURM job.
 
 ```
 source .osm.pbf ──prefilter──▶ stage .osm.pbf (one pass: everything below needs)
@@ -34,7 +34,7 @@ for quick tests; regions are rebuilt whenever the extract changes.
 
 ## Resource use
 
-Measured on 2 cores (the cluster limit); the world column is extrapolated from DACH and Africa.
+Measured on 2 cores; the world column is extrapolated from DACH and Africa.
 
 | Step | DACH (6.2 GB) | Africa (7.9 GB) | World (~85 GB), estimated |
 |---|---|---|---|
@@ -43,7 +43,7 @@ Measured on 2 cores (the cluster limit); the world column is extrapolated from D
 | extract: geometries + classify + dedup | 15 s | 53 s | 10–20 min |
 | peak memory | 0.9 GB | 2.0 GB | well under 24 GB |
 
-The default `--time=08:00:00` leaves margin for slow reads from network scratch. Design choices behind it:
+The `--time=04:00:00` (the `dslab_cpu` maximum) leaves margin for slow reads from network scratch; a timed-out job resumes from the last finished step. Design choices behind it:
 
 - **One read of the planet.** `prefilter` writes a stage file with every selector of every category plus the admin
   boundaries; regions and extraction derive their inputs from it. Rule, exclusion or alias changes for
