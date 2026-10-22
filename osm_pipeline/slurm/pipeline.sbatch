@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=osm-pipeline
 #SBATCH --time=04:00:00
-#SBATCH --mem=24G
+#SBATCH --mem=16G
 # Source -> prefilter (one pass, cached under $WATER_DATA) -> regions -> category features.
 # Every step reuses its cached output, so resubmitting resumes where a failed job stopped.
 set -euo pipefail

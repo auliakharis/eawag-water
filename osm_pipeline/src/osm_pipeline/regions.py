@@ -174,7 +174,8 @@ def land_km2(ctx: Context, gdf: gpd.GeoDataFrame, tile_deg: float = 2) -> pd.Ser
     window = gpd.GeoSeries([shapely.box(x0, max(y0, -LAT_MAX), x1, min(y1, LAT_MAX))], crs=4326).to_crs(3857)
     land = gpd.read_file(ctx.land, bbox=tuple(window.total_bounds)).to_crs(4326).geometry.values
     rp, ri, rt = _tiles(np.asarray(geoms), bounds, tile_deg)
-    lp, _, lt = _tiles(np.asarray(land), bounds, tile_deg)
+    # OSM precision: reprojection noise (-99.99999999999999) leaves slivers at tile edges that clip_by_rect rejects
+    lp, _, lt = _tiles(shapely.set_precision(np.asarray(land), 1e-7), bounds, tile_deg)
     a, b = shapely.STRtree(lp).query(rp, predicate="intersects")
     a, b = a[rt[a] == lt[b]], b[rt[a] == lt[b]]
     parts = gpd.GeoSeries(shapely.intersection(rp[a], lp[b]), crs=4326).to_crs(ctx.area.equal_area_crs)

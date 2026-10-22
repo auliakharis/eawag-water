@@ -2,7 +2,7 @@
 
 Rule-based extraction of drinking-water features (access points + supply infrastructure, building on
 Nirandjan et al. 2022) from OpenStreetMap into the shared schema ([../README.md](../README.md)). Scales from a
-country extract on a laptop to the planet on a 24 GiB SLURM job.
+country extract on a laptop to the planet on a 16 GiB SLURM job (the `dslab_cpu` maximum).
 
 ```
 source .osm.pbf ──prefilter──▶ stage .osm.pbf (one pass: everything below needs)
@@ -41,7 +41,7 @@ Measured on 2 cores; the world column is extrapolated from DACH and Africa.
 | prefilter (osmium, one pass set) | 7.6 min | ~10 min (est.) | 2–2.5 h |
 | regions (once per source, cached) | 17 s | 45 s | 5–15 min |
 | extract: geometries + classify + dedup | 15 s | 53 s | 10–20 min |
-| peak memory | 0.9 GB | 2.0 GB | well under 24 GB |
+| peak memory | 0.9 GB | 2.0 GB | well under 16 GB |
 
 The `--time=04:00:00` (the `dslab_cpu` maximum) leaves margin for slow reads from network scratch; a timed-out job resumes from the last finished step. Design choices behind it:
 
