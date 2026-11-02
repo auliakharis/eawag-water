@@ -1,0 +1,31 @@
+iso3,country,in_bbox,count,share_with_type,top_type
+UGA,Uganda,273734,245353,0.857,Borehole or tubewell
+MDG,Madagascar,80063,78344,0.859,Piped into public tap or basin
+HTI,Haiti,57184,55406,0.684,Unprotected spring
+ZMB,Zambia,65502,47462,0.749,Borehole or tubewell
+IND,India,77871,44694,0.637,Borehole or tubewell
+GHA,Ghana,54633,43685,0.954,Piped into yard/plot
+ETH,Ethiopia,55235,42338,0.323,Protected dug well
+KEN,Kenya,74201,41216,0.847,Protected dug well
+MWI,Malawi,43175,39285,0.925,Borehole or tubewell
+RWA,Rwanda,45659,38485,0.689,Piped into public tap or basin
+NGA,Nigeria,27137,21747,0.829,Borehole or tubewell
+TZA,Tanzania,87144,21444,0.662,Unprotected dug well
+SLE,Sierra Leone,21535,19658,0.916,Piped into dwelling
+BGD,Bangladesh,19356,18860,0.869,Borehole or tubewell
+COD,Dem. Rep. Congo,142718,10173,0.633,Borehole or tubewell
+LBR,Liberia,14779,10112,0.975,Borehole or tubewell
+MOZ,Mozambique,60638,7780,0.744,Borehole or tubewell
+NPL,Nepal,11006,7575,0.84,Piped into yard/plot
+KHM,Cambodia,7210,7160,0.914,Borehole or tubewell
+MLI,Mali,28003,5367,0.953,Borehole or tubewell
+BFA,Burkina Faso,35645,4634,0.816,Borehole or tubewell
+NER,Niger,11460,4534,0.975,Piped into public tap or basin
+BDI,Burundi,14503,2997,0.816,Piped into public tap or basin
+HND,Honduras,2984,1928,0.35,Piped into yard/plot
+SEN,Senegal,4736,1722,0.923,Borehole or tubewell
+CMR,Cameroon,16598,1479,0.957,Borehole or tubewell
+PHL,Philippines,513,496,0.113,other
+GTM,Guatemala,730,343,0.708,Piped into dwelling
+PER,Peru,290,215,0.4,Borehole or tubewell
+BOL,Bolivia,39,36,0.806,Borehole or tubewell

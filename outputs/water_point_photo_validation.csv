@@ -1,0 +1,6 @@
+labelled_at,_id,type,jmp,country,label,note
+2026-10-14T15:30:33,9fa5eada-d53b-42c1-861a-36dd21e2a06e,Unprotected dug well,Unimproved,Guinea-Bissau,type wrong,
+2026-10-14T15:30:34,a5182a43-1f78-4028-b29b-8ee70b154ccc,(no type),Other / unknown,Ethiopia,type correct,
+2026-10-14T15:30:35,ccae3314-c077-445f-9004-05168796e508,(no type),Other / unknown,Uganda,type wrong,
+2026-10-14T15:30:35,499c6b08-31b5-4859-9103-25f387778e84,Piped into yard/plot,Piped,Ghana,not a water point,
+2026-10-14T15:30:50,c6083050-f4dc-497f-bcd6-e7d1e747845c,Borehole or tubewell,"Improved, non-piped",Ethiopia,type wrong,

@@ -1,0 +1,554 @@
+iso3,country,type,count
+IDN,Indonesia,connection,56437
+UGA,Uganda,pipe,19521
+PHL,Philippines,connection,19018
+GHA,Ghana,water_point,18460
+GHA,Ghana,pipe,13894
+ZMB,Zambia,water_point,12169
+UGA,Uganda,water_point,11863
+HND,Honduras,water_point,10338
+KEN,Kenya,water_point,6405
+COD,Dem. Rep. Congo,water_point,6397
+SLE,Sierra Leone,water_point,5060
+RWA,Rwanda,water_point,5023
+UGA,Uganda,junction,5011
+MDG,Madagascar,water_point,4222
+KEN,Kenya,treatment,4069
+NPL,Nepal,water_point,3480
+MRT,Mauritania,water_point,3156
+ETH,Ethiopia,water_point,2802
+MDG,Madagascar,pipe,2647
+MMR,Myanmar,water_point,2641
+UGA,Uganda,valve,2557
+SLV,El Salvador,water_point,2523
+KEN,Kenya,pipe,2422
+UGA,Uganda,connection,2187
+ZMB,Zambia,pipe,2117
+MWI,Malawi,water_point,1991
+ETH,Ethiopia,junction,1960
+ETH,Ethiopia,pipe,1926
+TZA,Tanzania,water_point,1819
+BGD,Bangladesh,sensor,1707
+ZWE,Zimbabwe,water_point,1622
+SWZ,eSwatini,water_point,1553
+ZMB,Zambia,sensor,1507
+KEN,Kenya,source,1507
+MOZ,Mozambique,pipe,1433
+BGD,Bangladesh,water_point,1359
+ZMB,Zambia,junction,1285
+KEN,Kenya,tank,1243
+LAO,Laos,water_point,1241
+UGA,Uganda,meter,1240
+SEN,Senegal,water_point,1130
+TZA,Tanzania,pipe,1104
+LAO,Laos,connection,998
+ETH,Ethiopia,source,996
+MLI,Mali,water_point,964
+MOZ,Mozambique,valve,962
+SLE,Sierra Leone,pipe,921
+COD,Dem. Rep. Congo,pipe,891
+HND,Honduras,,862
+KEN,Kenya,,834
+ETH,Ethiopia,valve,819
+NER,Niger,water_point,801
+COD,Dem. Rep. Congo,tank,749
+MOZ,Mozambique,water_point,748
+ZMB,Zambia,tank,730
+UGA,Uganda,tank,727
+ETH,Ethiopia,tank,721
+IDN,Indonesia,water_point,715
+LAO,Laos,meter,704
+ZMB,Zambia,source,670
+ETH,Ethiopia,structure,652
+UGA,Uganda,power,628
+KEN,Kenya,power,624
+HND,Honduras,meter,586
+BDI,Burundi,water_point,563
+ETH,Ethiopia,pump,537
+ETH,Ethiopia,power,520
+UGA,Uganda,source,518
+UGA,Uganda,electrical,501
+MDG,Madagascar,meter,469
+TCD,Chad,water_point,464
+NIC,Nicaragua,water_point,457
+UGA,Uganda,structure,421
+GHA,Ghana,junction,401
+ETH,Ethiopia,electrical,397
+MDG,Madagascar,tank,393
+ETH,Ethiopia,meter,384
+COD,Dem. Rep. Congo,source,367
+SLE,Sierra Leone,meter,350
+MOZ,Mozambique,canal,346
+MWI,Malawi,pipe,340
+ETH,Ethiopia,water_facility,331
+SLE,Sierra Leone,valve,305
+COD,Dem. Rep. Congo,,303
+COD,Dem. Rep. Congo,junction,283
+MDG,Madagascar,source,281
+UGA,Uganda,sensor,243
+MDG,Madagascar,pump,237
+MDG,Madagascar,power,235
+UGA,Uganda,pump,232
+ZMB,Zambia,power,228
+FIN,Finland,water_point,226
+KEN,Kenya,pump,224
+MDG,Madagascar,valve,220
+PNG,Papua New Guinea,water_point,220
+MOZ,Mozambique,structure,215
+MOZ,Mozambique,tank,214
+AGO,Angola,water_point,208
+MOZ,Mozambique,junction,201
+FIN,Finland,pipe,198
+KEN,Kenya,structure,194
+IDN,Indonesia,pipe,192
+LSO,Lesotho,water_point,192
+UGA,Uganda,water_facility,190
+COD,Dem. Rep. Congo,valve,186
+ZMB,Zambia,pump,172
+MOZ,Mozambique,source,155
+TCD,Chad,source,152
+GHA,Ghana,subsystem,140
+ETH,Ethiopia,connection,136
+MOZ,Mozambique,electrical,135
+MOZ,Mozambique,meter,131
+MDG,Madagascar,junction,129
+GTM,Guatemala,water_point,124
+HND,Honduras,pipe,123
+VNM,Vietnam,water_point,123
+VNM,Vietnam,connection,122
+UGA,Uganda,treatment,116
+MDG,Madagascar,connection,115
+MOZ,Mozambique,pump,111
+KEN,Kenya,meter,106
+IDN,Indonesia,source,98
+ETH,Ethiopia,other_vertical,97
+GHA,Ghana,valve,97
+TZA,Tanzania,tank,95
+NGA,Nigeria,,92
+UGA,Uganda,other_vertical,91
+COD,Dem. Rep. Congo,power,87
+HTI,Haiti,water_point,86
+ERI,Eritrea,sensor,86
+SDN,Sudan,water_point,85
+KEN,Kenya,electrical,83
+MDG,Madagascar,other_vertical,81
+COD,Dem. Rep. Congo,connection,76
+MOZ,Mozambique,power,75
+ZMB,Zambia,electrical,74
+LAO,Laos,pipe,74
+TCD,Chad,tank,73
+MOZ,Mozambique,other_vertical,72
+KEN,Kenya,valve,70
+IND,India,water_point,70
+ZMB,Zambia,connection,69
+MOZ,Mozambique,treatment,60
+SLE,Sierra Leone,junction,59
+ZWE,Zimbabwe,tank,58
+COD,Dem. Rep. Congo,water_facility,56
+ZWE,Zimbabwe,pump,52
+LAO,Laos,tank,51
+KEN,Kenya,junction,51
+NGA,Nigeria,pipe,50
+KHM,Cambodia,water_point,50
+KEN,Kenya,water_facility,48
+GHA,Ghana,connection,47
+SDS,S. Sudan,water_point,47
+CAF,Central African Rep.,water_point,46
+RWA,Rwanda,pipe,46
+MDG,Madagascar,water_facility,46
+ETH,Ethiopia,treatment,45
+MDG,Madagascar,sensor,44
+TZA,Tanzania,source,44
+MOZ,Mozambique,water_facility,44
+ZWE,Zimbabwe,power,43
+COD,Dem. Rep. Congo,pump,43
+NGA,Nigeria,water_point,42
+IDN,Indonesia,tank,41
+UGA,Uganda,subsystem,38
+ZWE,Zimbabwe,valve,38
+TZA,Tanzania,power,37
+MDG,Madagascar,structure,37
+MOZ,Mozambique,subsystem,37
+ETH,Ethiopia,subsystem,36
+SLB,Solomon Is.,water_point,35
+ZMB,Zambia,valve,34
+MOZ,Mozambique,connection,34
+EGY,Egypt,water_point,34
+TJK,Tajikistan,water_point,33
+KEN,Kenya,sensor,33
+TZA,Tanzania,meter,32
+USA,United States of America,water_point,31
+COD,Dem. Rep. Congo,treatment,31
+ZMB,Zambia,water_facility,31
+ZAF,South Africa,water_point,28
+SOL,Somaliland,water_point,28
+AFG,Afghanistan,water_point,28
+IRQ,Iraq,water_point,27
+EGY,Egypt,water_facility,27
+PHL,Philippines,pipe,27
+TCD,Chad,power,27
+LKA,Sri Lanka,water_point,26
+TCD,Chad,pump,26
+TCD,Chad,meter,26
+KEN,Kenya,connection,26
+USA,United States of America,pipe,25
+COD,Dem. Rep. Congo,other_vertical,25
+TZA,Tanzania,structure,24
+COD,Dem. Rep. Congo,sensor,24
+HND,Honduras,treatment,24
+SOM,Somalia,water_point,24
+ETH,Ethiopia,spring,24
+COD,Dem. Rep. Congo,meter,23
+BFA,Burkina Faso,water_point,23
+COD,Dem. Rep. Congo,spring,22
+RWA,Rwanda,treatment,21
+MDG,Madagascar,subsystem,21
+KEN,Kenya,subsystem,21
+AGO,Angola,tank,20
+IDN,Indonesia,,20
+MDG,Madagascar,electrical,20
+ETH,Ethiopia,sensor,19
+ETH,Ethiopia,wetland,18
+TZA,Tanzania,pump,17
+UGA,Uganda,analyzer,17
+ZWE,Zimbabwe,structure,17
+LAO,Laos,pump,17
+NGA,Nigeria,source,17
+RWA,Rwanda,power,16
+ETH,Ethiopia,hydrant,16
+UGA,Uganda,hydrant,16
+IDN,Indonesia,valve,15
+RWA,Rwanda,,15
+NPL,Nepal,tank,15
+MOZ,Mozambique,sensor,15
+TUR,Turkey,water_point,14
+IDN,Indonesia,pump,14
+ZMB,Zambia,treatment,14
+,,water_point,14
+TGO,Togo,water_point,13
+GHA,Ghana,other_vertical,13
+MDG,Madagascar,treatment,12
+GBR,United Kingdom,water_point,12
+FIN,Finland,structure,12
+,,source,12
+RWA,Rwanda,source,12
+RWA,Rwanda,connection,12
+TZA,Tanzania,water_facility,12
+GHA,Ghana,treatment,12
+SYR,Syria,pipe,11
+NGA,Nigeria,treatment,11
+NGA,Nigeria,tank,11
+LAO,Laos,source,11
+TZA,Tanzania,electrical,11
+GHA,Ghana,meter,10
+KEN,Kenya,spring,10
+TZA,Tanzania,connection,10
+RWA,Rwanda,pump,10
+MDG,Madagascar,datalogger,10
+MDG,Madagascar,spring,10
+TLS,Timor-Leste,tank,9
+SYR,Syria,pump,9
+TCD,Chad,valve,9
+NPL,Nepal,meter,9
+NOR,Norway,pipe,9
+RWA,Rwanda,water_facility,8
+GHA,Ghana,sensor,8
+GHA,Ghana,source,8
+RWA,Rwanda,meter,8
+TCD,Chad,pipe,8
+TLS,Timor-Leste,water_point,8
+ZMB,Zambia,meter,8
+SWZ,eSwatini,tank,8
+SOM,Somalia,treatment,8
+MLI,Mali,source,8
+TZA,Tanzania,valve,8
+ZWE,Zimbabwe,source,8
+LBR,Liberia,water_point,8
+NPL,Nepal,source,7
+RWA,Rwanda,tank,7
+GHA,Ghana,structure,7
+NGA,Nigeria,water_facility,7
+KEN,Kenya,other_vertical,7
+IDN,Indonesia,water_facility,7
+LAO,Laos,power,7
+COD,Dem. Rep. Congo,infiltration_basin,7
+IDN,Indonesia,treatment,7
+COD,Dem. Rep. Congo,electrical,7
+NPL,Nepal,junction,7
+TLS,Timor-Leste,source,7
+IDN,Indonesia,subsystem,6
+MWI,Malawi,valve,6
+HND,Honduras,tank,6
+BGD,Bangladesh,source,6
+TZA,Tanzania,other_vertical,6
+PAK,Pakistan,pump,6
+GNB,Guinea-Bissau,water_point,6
+ZWE,Zimbabwe,pipe,6
+SDN,Sudan,source,6
+SDS,S. Sudan,pipe,6
+SDS,S. Sudan,power,6
+GHA,Ghana,tank,6
+AGO,Angola,pump,6
+SYR,Syria,tank,6
+LAO,Laos,water_facility,6
+UGA,Uganda,sampling_point,6
+PHL,Philippines,pump,6
+SDS,S. Sudan,pump,5
+SDS,S. Sudan,junction,5
+,,tank,5
+SDS,S. Sudan,tank,5
+SLE,Sierra Leone,sensor,5
+AGO,Angola,power,5
+USA,United States of America,datalogger,5
+CMR,Cameroon,water_point,5
+MOZ,Mozambique,spring,5
+UGA,Uganda,canal,5
+PHL,Philippines,source,5
+TZA,Tanzania,datalogger,5
+THA,Thailand,source,5
+PNG,Papua New Guinea,tank,5
+THA,Thailand,water_point,5
+IND,India,source,5
+LKA,Sri Lanka,tank,5
+LKA,Sri Lanka,meter,5
+GHA,Ghana,pump,4
+MWI,Malawi,electrical,4
+NGA,Nigeria,power,4
+RWA,Rwanda,valve,4
+AGO,Angola,treatment,4
+NPL,Nepal,pump,4
+PAK,Pakistan,electrical,4
+NPL,Nepal,pipe,4
+SOM,Somalia,tank,4
+FJI,Fiji,water_point,4
+ZMB,Zambia,other_vertical,4
+,,pump,4
+GIN,Guinea,water_point,4
+MHL,Marshall Is.,water_point,4
+TLS,Timor-Leste,pipe,4
+MWI,Malawi,tank,4
+THA,Thailand,tank,4
+YEM,Yemen,water_point,4
+KEN,Kenya,river_stream,4
+LKA,Sri Lanka,source,4
+,,connection,4
+USA,United States of America,meter,4
+TZA,Tanzania,treatment,4
+USA,United States of America,treatment,4
+USA,United States of America,water_facility,4
+LKA,Sri Lanka,connection,3
+LKA,Sri Lanka,valve,3
+USA,United States of America,connection,3
+USA,United States of America,pump,3
+USA,United States of America,source,3
+KEN,Kenya,infiltration_basin,3
+CAF,Central African Rep.,source,3
+UGA,Uganda,reservoir,3
+TCD,Chad,junction,3
+PNG,Papua New Guinea,water_facility,3
+NOR,Norway,tank,3
+MDG,Madagascar,canal,3
+LSO,Lesotho,source,3
+UGA,Uganda,infiltration_basin,3
+MLI,Mali,other_vertical,3
+MOZ,Mozambique,infiltration_basin,3
+MWI,Malawi,source,3
+DNK,Denmark,water_point,3
+MWI,Malawi,structure,3
+IDN,Indonesia,meter,3
+RWA,Rwanda,structure,3
+SDS,S. Sudan,meter,3
+SLE,Sierra Leone,treatment,3
+BDI,Burundi,source,3
+PAN,Panama,water_point,3
+PAK,Pakistan,tank,3
+SOL,Somaliland,source,3
+DOM,Dominican Rep.,water_point,2
+HND,Honduras,connection,2
+NAM,Namibia,electrical,2
+MWI,Malawi,water_facility,2
+MWI,Malawi,power,2
+MWI,Malawi,datalogger,2
+MOZ,Mozambique,river_stream,2
+MMR,Myanmar,source,2
+MMR,Myanmar,tank,2
+LKA,Sri Lanka,pipe,2
+KIR,Kiribati,water_point,2
+KEN,Kenya,wetland,2
+KIR,Kiribati,pump,2
+IND,India,treatment,2
+ZWE,Zimbabwe,sensor,2
+IND,India,tank,2
+HTI,Haiti,source,2
+DZA,Algeria,pump,2
+DZA,Algeria,power,2
+COD,Dem. Rep. Congo,watershed,2
+HTI,Haiti,tank,2
+IDN,Indonesia,junction,2
+IDN,Indonesia,reservoir,2
+NOR,Norway,source,2
+NOR,Norway,water_point,2
+RWA,Rwanda,junction,2
+PHL,Philippines,meter,2
+THA,Thailand,meter,2
+TCD,Chad,treatment,2
+SYR,Syria,water_facility,2
+NOR,Norway,pump,2
+NOR,Norway,structure,2
+ETH,Ethiopia,canal,2
+NIC,Nicaragua,treatment,2
+NGA,Nigeria,pump,2
+NER,Niger,source,2
+NOR,Norway,power,2
+FIN,Finland,electrical,2
+SOM,Somalia,power,2
+SOM,Somalia,meter,2
+SOM,Somalia,source,2
+FIN,Finland,other_vertical,2
+FIN,Finland,power,2
+FIN,Finland,pump,2
+FIN,Finland,source,2
+SDS,S. Sudan,source,2
+SLE,Sierra Leone,power,2
+ETH,Ethiopia,reservoir,2
+ETH,Ethiopia,river_stream,2
+ZAF,South Africa,tank,2
+FIN,Finland,meter,2
+SOL,Somaliland,power,2
+SLE,Sierra Leone,source,2
+,,pipe,2
+BFA,Burkina Faso,water_facility,2
+ZWE,Zimbabwe,meter,2
+CAF,Central African Rep.,tank,2
+ZWE,Zimbabwe,electrical,1
+BFA,Burkina Faso,tank,1
+BFA,Burkina Faso,pump,1
+BFA,Burkina Faso,power,1
+BEN,Benin,pump,1
+AUS,Australia,water_point,1
+AGO,Angola,source,1
+VNM,Vietnam,source,1
+AGO,Angola,electrical,1
+,,water_facility,1
+,,reservoir,1
+,,meter,1
+ZMB,Zambia,subsystem,1
+ZMB,Zambia,sampling_point,1
+ZAF,South Africa,treatment,1
+SLE,Sierra Leone,tank,1
+ETH,Ethiopia,sampling_point,1
+SLE,Sierra Leone,pump,1
+SJM,SJM,water_facility,1
+SEN,Senegal,valve,1
+SDS,S. Sudan,structure,1
+GHA,Ghana,electrical,1
+FRA,France,water_point,1
+FIN,Finland,tank,1
+SDN,Sudan,water_facility,1
+SDN,Sudan,power,1
+SAU,Saudi Arabia,water_point,1
+SEN,Senegal,tank,1
+SWZ,eSwatini,structure,1
+SWZ,eSwatini,power,1
+SWZ,eSwatini,infiltration_basin,1
+SWE,Sweden,water_point,1
+SOM,Somalia,sensor,1
+SOM,Somalia,pump,1
+SOM,Somalia,pipe,1
+RWA,Rwanda,sampling_point,1
+RWA,Rwanda,other_vertical,1
+RUS,Russia,water_facility,1
+POL,Poland,water_facility,1
+PNG,Papua New Guinea,valve,1
+PNG,Papua New Guinea,treatment,1
+PNG,Papua New Guinea,source,1
+PHL,Philippines,tank,1
+NZL,New Zealand,water_point,1
+NPL,Nepal,structure,1
+NPL,Nepal,reservoir,1
+NPL,Nepal,other_vertical,1
+SOL,Somaliland,tank,1
+TCD,Chad,spring,1
+NOR,Norway,treatment,1
+NOR,Norway,meter,1
+NOR,Norway,electrical,1
+NOR,Norway,connection,1
+NLD,Netherlands,treatment,1
+NER,Niger,tank,1
+NER,Niger,pipe,1
+GTM,Guatemala,pipe,1
+ETH,Ethiopia,datalogger,1
+ETH,Ethiopia,aquifer,1
+DZA,Algeria,water_point,1
+DZA,Algeria,water_facility,1
+DZA,Algeria,tank,1
+DZA,Algeria,structure,1
+MWI,Malawi,treatment,1
+MWI,Malawi,sampling_point,1
+MWI,Malawi,pump,1
+MWI,Malawi,other_vertical,1
+MWI,Malawi,meter,1
+MWI,Malawi,junction,1
+MRT,Mauritania,tank,1
+MRT,Mauritania,source,1
+MOZ,Mozambique,watershed,1
+HTI,Haiti,electrical,1
+HND,Honduras,source,1
+HND,Honduras,sensor,1
+HND,Honduras,pump,1
+HND,Honduras,datalogger,1
+DZA,Algeria,sampling_point,1
+DZA,Algeria,meter,1
+DZA,Algeria,electrical,1
+COL,Colombia,water_point,1
+COG,Congo,treatment,1
+GTM,Guatemala,tank,1
+GTM,Guatemala,source,1
+MOZ,Mozambique,hydrant,1
+MOZ,Mozambique,aquifer,1
+MOZ,Mozambique,analyzer,1
+IDN,Indonesia,structure,1
+IDN,Indonesia,river_stream,1
+IDN,Indonesia,hydrant,1
+MMR,Myanmar,pipe,1
+MLI,Mali,tank,1
+MEX,Mexico,water_point,1
+MDG,Madagascar,river_stream,1
+COD,Dem. Rep. Congo,subsystem,1
+COD,Dem. Rep. Congo,hydrant,1
+COD,Dem. Rep. Congo,datalogger,1
+UGA,Uganda,datalogger,1
+LSO,Lesotho,tank,1
+LSO,Lesotho,power,1
+KEN,Kenya,datalogger,1
+KEN,Kenya,aquifer,1
+JAM,Jamaica,water_point,1
+IND,India,valve,1
+IND,India,structure,1
+IND,India,reservoir,1
+IND,India,pipe,1
+USA,United States of America,tank,1
+USA,United States of America,structure,1
+USA,United States of America,sensor,1
+USA,United States of America,aquifer,1
+UGA,Uganda,wetland,1
+UGA,Uganda,spring,1
+LKA,Sri Lanka,water_facility,1
+LKA,Sri Lanka,pump,1
+LBY,Libya,water_point,1
+,,,1
+LAO,Laos,electrical,1
+KIR,Kiribati,treatment,1
+KIR,Kiribati,pipe,1
+KEN,Kenya,forest,1
+CAF,Central African Rep.,pipe,1
+BWA,Botswana,,1
+BWA,Botswana,pipe,1
+BRA,Brazil,water_point,1
+BRA,Brazil,pipe,1
+BGD,Bangladesh,water_facility,1
+BGD,Bangladesh,treatment,1
+BGD,Bangladesh,pipe,1
+VUT,Vanuatu,water_point,1
+VNM,Vietnam,tank,1
+CHL,Chile,water_point,1

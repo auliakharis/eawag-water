@@ -2,3 +2,9 @@ requests
 pandas
 geopandas
 matplotlib
+shapely
+pyogrio
+ipykernel
+ipywidgets
+folium
+mapclassify
