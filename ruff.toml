@@ -1,0 +1,6 @@
+line-length = 120
+src = ["*/src"]  # first-party: water_core and every pipeline
+
+[lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]  # the formatter wraps code; rule tables are long on purpose (# fmt: skip)

@@ -1,0 +1,23 @@
+# Runtime environment of all pipelines (conda-forge only; versions as tested).
+# Cluster: bash slurm/setup_env.sh
+# Local: conda env create -f environment.yml && pip install --no-deps -e water_core -e osm_pipeline
+name: eawag-water
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12
+  - osmium-tool=1.19
+  - pyosmium=4.3
+  - geopandas=1.2
+  - shapely=2.1
+  - pandas=3.0
+  - pyarrow=25
+  - pyogrio
+  - pyproj
+  - numpy
+  - scipy
+  - pytest=9.1
+  - ruff
+  - pip
+  # optional reference backend (--backend quackosm): quackosm=0.19
