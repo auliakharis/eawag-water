@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "merge_pipeline"
+version = "0.1.0"
+description = "Cross-source duplicates: links the drinking-water datasets of every source into one table"
+requires-python = ">=3.12"
+dependencies = ["water_core", "geopandas>=1.0", "pandas>=3.0", "numpy", "scipy", "pyarrow", "matplotlib"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
