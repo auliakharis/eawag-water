@@ -6,7 +6,6 @@ globe: distances are geodesic, containment and overlap are computed in lon/lat.
 """
 
 import json
-from collections.abc import Callable
 from dataclasses import dataclass
 
 import geopandas as gpd
@@ -100,16 +99,6 @@ def default_priority(gdf: gpd.GeoDataFrame) -> pd.DataFrame:
     n_fields = [len(json.loads(r)) for r in gdf["raw"]] if "raw" in gdf else 0
     area = np.nan_to_num(shapely.area(gdf.geometry.values))
     return pd.DataFrame({"areal": gdf.geom_type.isin(AREAL), "area": area, "n_fields": n_fields}, index=gdf.index)
-
-
-def source_rank(sources: list[str]) -> Callable[[gpd.GeoDataFrame], pd.DataFrame]:
-    """`default_priority` behind a source rank, best source first: for deduplicating across sources."""
-
-    def priority(gdf: gpd.GeoDataFrame) -> pd.DataFrame:
-        rank = gdf["source"].map({s: len(sources) - i for i, s in enumerate(sources)}).fillna(0)
-        return pd.concat([rank.rename("source_rank"), default_priority(gdf)], axis=1)
-
-    return priority
 
 
 def find(gdf: gpd.GeoDataFrame, strategies: list[Strategy], by: str = "feature_type", priority=default_priority):
