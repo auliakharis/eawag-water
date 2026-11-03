@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Drinking Water Map</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="map"></div>
+    <div id="legend" class="card"></div>
+    <div id="tooltip" hidden></div>
+    <button id="toggle" class="card" aria-label="Toggle sidebar">☰</button>
+    <aside id="sidebar">
+      <header>
+        <h1>Drinking water access</h1>
+        <p class="sub" id="subtitle"></p>
+      </header>
+
+      <section>
+        <h2>Selection</h2>
+        <div class="seg" id="mode">
+          <button data-v="region" class="on">Admin region</button>
+          <button data-v="radius">Radius</button>
+        </div>
+        <p class="hint" id="mode-hint"></p>
+        <label class="row" id="radius-row" hidden>Radius <input type="range" id="radius" min="1" max="50" step="1" value="10" /> <b id="radius-km">10 km</b></label>
+        <button id="clear" class="link">Clear selection</button>
+      </section>
+
+      <section id="stats"></section>
+
+      <details class="sec" data-key="layers">
+        <summary><h2>Layers</h2></summary>
+        <label class="row"><input type="checkbox" id="lyr-points" checked /> Water points</label>
+        <label class="row indent">Colour by
+          <select id="color-by">
+            <option value="availability">availability</option>
+            <option value="feature_type">type</option>
+            <option value="jmp_class">JMP class</option>
+            <option value="source">source</option>
+          </select>
+        </label>
+        <label class="row"><input type="checkbox" id="lyr-hex" checked /> Hexagons (zoomed out)</label>
+        <label class="row indent">Metric
+          <select id="hex-metric">
+            <option value="density">access points per 100 km²</option>
+            <option value="per1000">access points per 1,000 people</option>
+            <option value="inf_density">infrastructure per 100 km²</option>
+            <option value="within">% population within reach of an access point</option>
+            <option value="served">% population served by access points</option>
+            <option value="served_total">% population served (total: access points + infrastructure)</option>
+          </select>
+        </label>
+        <label class="row indent">Opacity <input type="range" id="hex-opacity" min="0" max="1" step="0.05" value="0.7" /></label>
+        <label class="row"><input type="checkbox" id="lyr-pop" checked /> Population (HRSL)</label>
+        <label class="row indent">Opacity <input type="range" id="pop-opacity" min="0" max="1" step="0.05" value="0.6" /></label>
+        <label class="row"><input type="checkbox" id="lyr-admin" checked /> Admin outlines</label>
+      </details>
+
+      <details class="sec" data-key="filters">
+        <summary><h2>Point filters</h2></summary>
+        <div id="filters"></div>
+      </details>
+
+      <details class="sec" data-key="scenario">
+        <summary><h2>Scenario &amp; assumptions <span class="count" id="assumptions-changed"></span></h2></summary>
+        <div class="seg" id="scenario">
+          <button data-v="all">All kept points</button>
+          <button data-v="excl_nf" class="on">Excluding non-functional</button>
+        </div>
+        <div class="assume">
+          <h3>Radius and capacity per type</h3>
+          <table id="assumptions"></table>
+          <p class="hint">Access points: Sphere capacities, 500 m. Infrastructure: placeholder assumptions, not Sphere;
+            open reservoirs (mostly dams and ponds) off. Spring boxes count as access points (other). Each cell draws on
+            its nearest access point within that point's radius, then its unserved rest on the nearest enabled
+            facility. Changed assumptions recompute the selection stats in your browser (selections needing up to
+            <span id="live-mb"></span> MB of data); the hexagons always show the defaults.</p>
+          <button id="assumptions-reset" class="link">Reset to defaults</button>
+        </div>
+      </details>
+    </aside>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
