@@ -87,7 +87,10 @@ def synthetic(n=400, seed=0):
                            "jmp_class": "improved", "observed": rng.choice(["2025-01-02", "2015", None], 20)})  # fmt: skip
     region = rng.integers(0, 3, 20)
     bands = {f"{k}_{s}": rng.integers(0, len(BANDS) + 1, n) for s in SCENARIOS for k in ("ap", "inf")}
-    t = aggregate.table(units, fields, points, region, aggregate.counts(points, ["osm"], "2021-11-01"), bands)
+    extra = pd.DataFrame({"cell": aggregate.parent(units.cell[:5], 6), "region": units.region[:5], "pop_ghs": 1.0})
+    extra.loc[0, "region"] = (extra.region[0] + 1) % 3  # maybe a (cell, region) without HRSL population
+    t = aggregate.table(units, fields, points, region, aggregate.counts(points, ["osm"], "2021-11-01"), bands,
+                        extra.groupby(["cell", "region"]).sum())  # fmt: skip
     return pop, points, t, bands
 
 
@@ -96,7 +99,11 @@ def test_rollups_add_up_to_the_totals():
     total = t.sum()
     ap = points.layer == "access_point"
     assert total["n"] == ap.sum() and total["n_inf_water_tower"] == (~ap).sum()
-    assert np.isclose(total["pop"], pop.sum())
+    assert np.isclose(total["pop"], pop.sum()) and total["pop_ghs"] == 5
+    assert (
+        total["n_ok_all"] == ap.sum()
+        and total["n_ok_excl_nf"] == (ap & (points.availability != "non_functional")).sum()
+    )
     for i, m in enumerate(BANDS):
         assert np.isclose(total[f"pop_d{m}_inf_all"], pop[bands["inf_all"] == i].sum())
     reg, cell = t.index.get_level_values("region"), t.index.get_level_values("cell")

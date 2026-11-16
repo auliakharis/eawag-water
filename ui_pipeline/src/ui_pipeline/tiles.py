@@ -40,7 +40,8 @@ def points(df: pd.DataFrame, path: Path, tmp: Path) -> None:
 
 
 def hexagons(levels: dict[int, tuple[pd.DataFrame, tuple[int, int]]], path: Path, tmp: Path) -> None:
-    """hex.pmtiles, layer hex: per H3 resolution its rows (index: cell) in its zoom range; values rounded."""
+    """hex.pmtiles, layer hex: per H3 resolution its rows (index: cell) in its zoom range; values rounded (zeros
+    omitted), and the cell's area_km2."""
 
     def feats():
         for res, (t, (lo, hi)) in levels.items():
@@ -48,7 +49,8 @@ def hexagons(levels: dict[int, tuple[pd.DataFrame, tuple[int, int]]], path: Path
                 ring = [[round(lng, 5), round(lat, 5)] for lat, lng in h3.cell_to_boundary(int(cell))]
                 yield {"type": "Feature", "tippecanoe": {"minzoom": lo, "maxzoom": hi},
                        "geometry": {"type": "Polygon", "coordinates": [[*ring, ring[0]]]},
-                       "properties": {"res": res, **{k: v for k, v in row.items() if v}}}  # fmt: skip
+                       "properties": {"res": res, "area_km2": round(h3.cell_area(int(cell), "km^2"), 2),
+                                      **{k: v for k, v in row.items() if v}}}  # fmt: skip
 
     seq = write_seq(tmp / "hex.geojsonl", feats())
     hi = max(z for _, (_, (_, z)) in levels.items())

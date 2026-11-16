@@ -63,6 +63,33 @@ def _window(job: tuple[int, int]):
     return c, r, df.groupby(list(df.columns[:-1]), sort=False).pop.sum().reset_index(), grids
 
 
+def second(path: Path, regions: gpd.GeoDataFrame, res: int, rows: int = 600) -> pd.DataFrame:
+    """A second population estimate (GHS-POP 2025, 30 arcsec, WGS84) summed per (H3 cell at res, region): pixels
+    assigned by their centre (~40 pixels per res-6 cell), inside the regions as rasterised at pixel centres.
+    Columns cell, region, pop."""
+    shapes = regions.geometry.to_numpy()
+    tree, parts = shapely.STRtree(shapes), []
+    with rasterio.open(path) as src:
+        bounds = rasterio.windows.from_bounds(*regions.total_bounds, src.transform).round_offsets().round_lengths()
+        for r in range(int(bounds.row_off), int(bounds.row_off + bounds.height), rows):
+            win = Window(bounds.col_off, r, bounds.width, rows).intersection(Window(0, 0, src.width, src.height))
+            t, box = src.window_transform(win), rasterio.windows.bounds(win, src.transform)
+            pop = src.read(1, window=win).astype("float32")
+            pop[~(pop > 0)] = 0
+            hits = tree.query(shapely.box(*box), predicate="intersects")
+            if not len(hits) or not pop.any():
+                continue
+            region = rasterize(((shapely.clip_by_rect(shapes[i], *box), i + 1) for i in hits), out_shape=pop.shape,
+                               transform=t, fill=0, dtype="int16")  # fmt: skip
+            rr, cc = np.nonzero((pop > 0) & (region > 0))
+            lon, lat = t.c + (cc + 0.5) * t.a, t.f + (rr + 0.5) * t.e
+            cell = np.fromiter(
+                map(h3.latlng_to_cell, lat.tolist(), lon.tolist(), [res] * len(lat)), np.uint64, len(lat)
+            )
+            parts.append(pd.DataFrame({"cell": cell, "region": region[rr, cc] - 1, "pop": pop[rr, cc].astype(float)}))
+    return pd.concat(parts, ignore_index=True).groupby(["cell", "region"]).pop.sum().reset_index()
+
+
 def run(hrsl: Path, regions: gpd.GeoDataFrame, cache: Path) -> pd.DataFrame:
     """Population cells: cell (H3 res 9), region (row of `regions`), pop (float32), sorted by cell and region.
     Writes cache/density_<grid>.tif (people per km2)."""
