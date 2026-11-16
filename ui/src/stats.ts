@@ -1,40 +1,58 @@
-// Selection stats: headline numbers, charts (coverage, distance, ranking), collapsible details (more figures, bars by
-// source / availability / JMP class / infrastructure type, model), CSV.
-import { coverage, distance, ranking, SERIES, type Row } from "./charts";
+// Selection stats: the active layer's value, the access estimates compared (models and JMP data, each only at the levels
+// it is defined), the active layer's ladder, distance curve (nearest point v1), ranking of sub-regions by the active
+// metric, collapsible details (mapped points, method), CSV.
+import { coverage, distance, ranking, SERIES } from "./charts";
+import { allowed, fmt as fmtMetric, fmtRange, getter, metricOf, numeric, scenarioOf, sum, value, type Layer, type Level, type Metric } from "./catalog";
 import type { Meta, Stats } from "./data";
 import type { Assumptions } from "./model";
-import { AVAILABILITY, colorOf, JMP, label } from "./vocab";
-import { fieldNames, infCount } from "./layers";
+import { AVAILABILITY, colorOf, INFRASTRUCTURE, JMP, label } from "./vocab";
 
 const fmt = new Intl.NumberFormat("en", { maximumFractionDigits: 0 });
-const pct = (a: number, b: number) => (b > 0 ? `${((100 * a) / b).toFixed(1)} %` : "–");
+const compact = new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 });
+const pct = (a: number, b: number) => (b > 0 && Number.isFinite(a) ? `${((100 * a) / b).toFixed(0)} %` : "–");
 
 export interface Selection {
   title: string;
   detail: string;
   stats: Stats;
-  note?: string; // how the population figures were obtained
-  ranking?: { title: string; rows: Row[]; note?: string }; // sub-regions
+  note?: string; // how the figures were obtained
+  prompt?: string; // what to do (nothing selected)
+  ranking?: { title: string; level: Level; rows: { name: string; stats: Stats }[]; note?: string }; // sub-regions
+}
+// the active layer and metric, the chosen scenario of every layer, the selection's level (whole countries, admin 1,
+// cells of a circle), layer labels
+export interface View { layer: Layer; metric: Metric; scenarios: Record<string, string>; level: Level; labels: Record<string, string> }
+const WHY: Partial<Record<Level, string>> = { adm1: "select whole countries", hex: "select whole countries" };
+
+const scen = (v: View, l: Layer) => scenarioOf(l, v.scenarios[l.id]);
+const scenLabel = (l: Layer, s: string) => (l.scenarios ? l.scenarios[s] : "");
+
+// one row per compared layer: its metric if defined at the selection's level, else its finer one (compare_fine), else
+// "–"; JMP also its own urban / rural (national definitions)
+function compareTable(meta: Meta, v: View, s: Stats): string {
+  const rows = meta.layers.filter((l) => l.compare).map((l) => {
+    const sc = scen(v, l);
+    const main = metricOf(l, l.compare), fine = l.compare_fine ? metricOf(l, l.compare_fine) : undefined;
+    const m = allowed(main, v.level) ? main : fine && allowed(fine, v.level) ? fine : undefined;
+    const name = m && m !== main ? `${l.label}, ${m.label.toLowerCase()}` : l.label;
+    const row = (label: string, x: string, cls = "") => `<tr class="${cls}"><th>${label}</th><td>${x}</td></tr>`;
+    const out = [row(name, m ? fmtRange(m, sc, getter(s)) : "–", l.id === v.layer.id ? "on" : "")];
+    if (l.kind === "data" && m) for (const [k, t] of [["_u", "urban"], ["_r", "rural"]]) out.push(row(t, fmtMetric(m, value(m, sc, getter(s, k))), "part"));
+    return out.join("");
+  }).join("");
+  return `<table class="cmp">${rows}</table>`;
 }
 
-export const infraTypes = (meta: Meta) => meta.types.filter((t) => !meta.ap_classes.includes(meta.as_class[t] ?? t));
-export const enabledInfra = (meta: Meta, a: Assumptions) => infraTypes(meta).filter((t) => a[t]?.on);
-
-function summary(s: Stats, scenario: string, infra: string[]) {
-  const f = fieldNames(scenario);
-  const nf = scenario !== "all";
-  const points = s.n - (nf ? s.n_av_non_functional ?? 0 : 0);
-  return {
-    points,
-    inf: infra.reduce((a, t) => a + infCount(s, scenario, t), 0),
-    pop: s.pop,
-    within: s[f.within],
-    served: s[f.served],
-    withinInf: s[f.withinInf],
-    servedInf: s[f.servedInf],
-    perPoint: points > 0 ? s.pop / points : NaN,
-    recent: s.n > 0 ? s.n_recent / s.n : NaN,
-  };
+function ladder(v: View, s: Stats, w: number): string {
+  const parts = v.layer.ladder?.filter((p) => p.levels.includes(v.level));
+  if (!parts?.length) return "";
+  const sc = scen(v, v.layer), get = getter(s);
+  const values = parts.map((p, i) => ({ label: p.label, color: p.color, value: Math.max(0, sum(p.terms, sc, get)), dark: i === 0 }));
+  const total = values.reduce((a, p) => a + p.value, 0);
+  if (!Number.isFinite(total)) return "";
+  const whole = parts.length === v.layer.ladder!.length;
+  const title = whole ? "Population by service level" : "People without water on premises";
+  return `<h3>${title} · ${v.layer.label}</h3>${coverage(w, `${v.layer.label}: ${title.toLowerCase()}`, values, total)}`;
 }
 
 function bars(title: string, attr: string, prefix: string, values: string[], s: Stats): string {
@@ -57,71 +75,81 @@ export function assumptionsText(meta: Meta, a: Assumptions): string {
     Infrastructure (placeholders, not Sphere): ${inf.filter((t) => a[t].on).map(one).join(", ") || "none"}${off.length ? `; off: ${off.map(label).join(", ")}` : ""}.`;
 }
 
-export function render(el: HTMLElement, meta: Meta, sel: Selection, scenario: string, a: Assumptions) {
-  const s = sel.stats;
-  const infra = enabledInfra(meta, a);
-  const m = summary(s, scenario, infra);
-  const scen = scenario === "all" ? "all kept points" : "excluding non-functional points";
-  const w = Math.max(240, el.clientWidth || 320);
-  const parts = [
-    { label: "Served by access points", value: m.served, color: SERIES.ap, dark: true },
-    { label: "Served by infrastructure", value: m.servedInf, color: SERIES.inf, dark: false },
-    { label: "Infrastructure in reach, full", value: Math.max(0, m.withinInf - m.servedInf), color: SERIES.full, dark: false },
-    { label: "No infrastructure in reach, not served", value: Math.max(0, m.pop - m.served - m.withinInf), color: SERIES.out, dark: false },
-  ];
-  const perBand = (k: string) => meta.bands.map((b) => s[`pop_d${b}_${k}_${scenario}`]);
+export const infraTypes = (meta: Meta) => meta.types.filter((t) => !meta.ap_classes.includes(meta.as_class[t] ?? t));
+
+function method(meta: Meta, v: View, a: Assumptions, s: Stats): string {
+  const l = v.layer, h = meta.hybrid;
+  let extra = "";
+  if (l.id === "hybrid") {
+    const reach = Object.entries(h.reach_m).map(([s, r]) => `${scenLabel(l, s).toLowerCase()} ${fmt.format(r)} m`).join(", ");
+    const ds = h.downscaling, bands = ds.by_density.map(([e, x], i) => `${i ? `${fmt.format(ds.by_density[i - 1][0]!)}${e ? `–${fmt.format(e)}` : "+"}` : `<${e}`}: ${x ?? "–"} %`).join(", ");
+    extra = `On premises: JMP's national share along 1 km population density, logistic with steepness ${ds.b.toFixed(2)} per tenfold
+      density (range ${ds.b_lo.toFixed(2)}–${ds.b_hi.toFixed(2)}: fits within ${ds.tolerance}× the best); it reproduces JMP's urban and rural
+      shares with an error of ${ds.rmse_pp} pp (a flat national share: ${ds.rmse_flat_pp} pp). On premises by density (people/km²): ${bands}.
+      Walk of a 30-minute round trip as a straight line: ${reach}. Capacity (Sphere): ${Object.entries(h.capacity).map(([c, n]) => `${label(c)} ${n}`).join(", ")} people,
+      times the probability of being functional and improved (stated, else estimated per country and class with
+      ${h.shrink} pseudo-records of shrinkage). Floating catchments with Gaussian decay; ${h.rounds} allocation rounds.`;
+  } else if (l.id === "legacy") extra = assumptionsText(meta, a);
+  else if (l.id === "jmp") extra = `File: ${meta.jmp_source.file}. No estimate: ${meta.jmp_source.missing.join(", ") || "none"}; no urban / rural split: ${meta.jmp_source.total_only.join(", ") || "none"}.`;
+  const what = l.kind === "model"
+    ? `<b>Model</b> combining ${(l.inputs ?? []).map((i) => v.labels[i] ?? i).join(", ")}.`
+    : `<b>Data</b>: ${[l.source, l.resolution].filter(Boolean).join(", ")}.`;
+  return `<div class="prose"><p><b>${l.label}.</b> ${what} ${l.description} ${extra}</p>${v.metric.note ? `<p>${v.metric.label}: ${v.metric.note}.</p>` : ""}
+    <p>Access to drinking water: at least basic (hybrid, JMP) or served (v1). The hybrid's on-premises part and JMP are
+      national figures, so below country level the hybrid shows its point-based part and JMP nothing; JMP's urban /
+      rural follow each country's own definitions. Population: HRSL ${fmt.format(s.pop)}${s.pop_ghs > 0 ? `, GHS-POP ${fmt.format(s.pop_ghs)}` : ""}${s.jmp_pop > 0 ? `, JMP ${fmt.format(s.jmp_pop)}` : ""}.
+      ${l.id === "legacy" ? "Distance curve: share of the population whose nearest point lies within the distance, whatever its capacity and radius; the line marks the access-point radius." : ""}
+      Every figure is a ratio of sums over its units (population-weighted), never an average of rates.</p></div>`;
+}
+
+export function render(el: HTMLElement, meta: Meta, sel: Selection, v: View, a: Assumptions) {
+  const s = sel.stats, w = Math.max(240, el.clientWidth || 320), sc = scen(v, v.layer);
+  const here = numeric(v.metric) && allowed(v.metric, v.level);
+  const main = here ? fmtRange(v.metric, sc, getter(s)) : "–";
+  const why = !numeric(v.metric) ? "" : here ? "" : `A national figure: ${WHY[v.level] ?? ""} to see it.`;
+  const legacy = meta.layers.find((l) => l.id === "legacy")!, ls = scen(v, legacy);
+  const perBand = (k: string) => meta.bands.map((b) => s[`pop_d${b}_${k}_${ls}`]);
   const curves = [
     { label: "nearest access point", color: SERIES.ap, perBand: perBand("ap") },
     { label: "nearest enabled infrastructure", color: SERIES.inf, perBand: perBand("inf") },
   ];
   const rk = sel.ranking;
-  const more = rk && rk.rows.length > RANK_MAX;
+  const share = v.metric.unit === "%";
+  const rows = rk && numeric(v.metric) && allowed(v.metric, rk.level) ? rk.rows.map((r) => ({ name: r.name, pop: r.stats.pop ?? 0, value: value(v.metric, sc, getter(r.stats)) })) : undefined;
+  const more = rows && rows.length > RANK_MAX;
   const sec = (k: string, title: string, body: string) => `<details data-key="st-${k}"><summary>${title}</summary><div class="inner">${body}</div></details>`;
+  const infra = infraTypes(meta).filter((t) => INFRASTRUCTURE.has(t));
   el.innerHTML = `
     <h2>${sel.title}</h2>
-    <p class="sub">${sel.detail} · ${scen}</p>
-    ${sel.note ? `<p class="hint">${sel.note}</p>` : ""}
-    <div class="kpis">
-      <div><b>${fmt.format(m.pop)}</b><span>population</span></div>
-      <div><b>${pct(m.served + m.servedInf, m.pop)}</b><span>est. served in total (${fmt.format(m.served + m.servedInf)})</span></div>
-      <div><b>${fmt.format(m.points)}</b><span>access points</span></div>
-      <div><b>${fmt.format(m.inf)}</b><span>infrastructure facilities</span></div>
+    ${sel.detail ? `<p class="detail">${sel.detail}</p>` : ""}
+    ${sel.prompt ? `<p class="prompt">${sel.prompt}</p>` : ""}
+    ${sel.note ? `<p class="callout">${sel.note}</p>` : ""}
+    <div class="figures">
+      ${numeric(v.metric) ? `<div class="lead"><b>${main}</b><span>${v.metric.label}</span></div>` : ""}
+      <div><b>${compact.format(s.pop)}</b><span>people</span></div>
     </div>
-    <h3>Population by access</h3>
-    ${coverage(w, "Population by access: served by access points, served by infrastructure, infrastructure in reach but full, not served", parts, m.pop)}
-    <p class="hint">Each cell first draws on its nearest access point in reach; its unserved rest on the nearest
-      infrastructure facility. "Full": a facility is in reach but its capacity is used up. The last part includes
-      people near a full access point with no facility in reach.</p>
-    ${Number.isFinite(curves[0].perBand[0]) ? `<h3>Distance to the nearest point</h3>
-    ${distance(w, "Share of the population whose nearest eligible access point / enabled infrastructure facility lies within a distance", meta.bands, m.pop, curves, meta.ap_classes.map((c) => a[c].radius))}
-    <p class="hint">% of the population whose nearest point lies within the distance, whatever its capacity and radius;
-      the line marks the access-point radius.</p>` : ""}
-    ${rk ? `<h3>${rk.title} by % served</h3>${rk.note ? `<p class="hint">${rk.note}</p>` : ""}
-    ${ranking(w, `${rk.title} by % of the population served, with population`, rk.rows, showAll ? Infinity : RANK_MAX)}
-    ${more ? `<button id="rank-all" class="link">${showAll ? "Show fewer" : `Show all ${rk.rows.length}`}</button>` : ""}` : ""}
-    ${sec("more", "More figures", `<div class="kpis">
-      <div><b>${pct(m.within, m.pop)}</b><span>within reach of an access point (${fmt.format(m.within)})</span></div>
-      <div><b>${pct(m.served, m.pop)}</b><span>served by access points (${fmt.format(m.served)})</span></div>
-      <div><b>${pct(m.withinInf, m.pop)}</b><span>rest within reach of infrastructure (${fmt.format(m.withinInf)})</span></div>
-      <div><b>${pct(m.servedInf, m.pop)}</b><span>served by infrastructure (${fmt.format(m.servedInf)})</span></div>
-      <div><b>${Number.isFinite(m.perPoint) ? fmt.format(m.perPoint) : "–"}</b><span>people per access point</span></div>
-      <div><b>${Number.isFinite(m.recent) ? `${(100 * m.recent).toFixed(0)} %` : "–"}</b><span>observed since ${meta.recent_since.slice(0, 4)}</span></div>
-    </div>`)}
-    ${sec("points", "Access points by source, availability, JMP class",
-      bars("By source", "source", "n_src", meta.sources, s) + bars("By availability", "availability", "n_av", AVAILABILITY, s) + bars("By JMP class", "jmp_class", "n_jmp", JMP, s))}
-    ${sec("infra", "Infrastructure by type", bars("Enabled types", "feature_type", "n_inf", infra, Object.fromEntries(infra.map((t) => [`n_inf_${t}`, infCount(s, scenario, t)]))))}
-    ${sec("model", "Model and assumptions", `<div class="note">Population: HRSL (Meta/CIESIN) 30 m pixels summed per H3 res-${meta.pop_res} cell
-    (~0.1 km²), at the cell centre. Each cell draws on its nearest access point within that point's radius (great
-    circle); a point serves at most its capacity, shared in proportion to population. The cell's unserved rest then
-    draws the same way on its nearest enabled infrastructure facility: nobody is counted twice. ${assumptionsText(meta, a)}
-    Access-point bars count every kept point; infrastructure counts only the enabled types (without non-functional
-    ones when excluded); the scenario changes which points can serve. "Observed" = stated survey date on or
-    after ${meta.recent_since}.</div>`)}
+    ${why ? `<p class="callout">${why}</p>` : ""}
+    <h3>Access to drinking water</h3>
+    ${compareTable(meta, v, s)}
+    ${ladder(v, s, w)}
+    ${v.layer.id === "legacy" && Number.isFinite(curves[0].perBand[0]) ? `<h3>Distance to the nearest point</h3>
+    ${distance(w, "Share of the population whose nearest eligible access point / enabled infrastructure facility lies within a distance", meta.bands, s.pop, curves, meta.ap_classes.map((c) => a[c].radius))}` : ""}
+    ${rk && rows ? `<h3>${rk.title} by ${v.metric.label.toLowerCase()}</h3>${rk.note ? `<p class="callout">${rk.note}</p>` : ""}
+    ${ranking(w, `${rk.title} by ${v.metric.label}`, rows, showAll ? Infinity : RANK_MAX, share, (x) => fmtMetric(v.metric, x))}
+    ${more ? `<button id="rank-all" class="link">${showAll ? "Show fewer" : `Show all ${rows.length}`}</button>` : ""}` : ""}
+    ${sec("points", "Mapped water points", `<div class="figures four">
+      <div><b>${compact.format(s.n ?? 0)}</b><span>access points</span></div>
+      <div><b>${compact.format(s.n_av_non_functional ?? 0)}</b><span>non-functional</span></div>
+      <div><b>${compact.format(s.n_inf_ok_all ?? 0)}</b><span>infrastructure</span></div>
+      <div><b>${pct(s.n_recent, s.n)}</b><span>seen since ${meta.recent_since.slice(0, 4)}</span></div>
+    </div>` + bars("By source", "source", "n_src", meta.sources, s) + bars("By availability", "availability", "n_av", AVAILABILITY, s)
+      + bars("By JMP class", "jmp_class", "n_jmp", JMP, s) + bars("Infrastructure by type", "feature_type", "n_inf", infra, s))}
+    ${sec("method", "Method and sources", method(meta, v, a, s))}
     <button id="csv" class="btn">Download CSV</button>`;
   restoreOpen(el);
-  el.querySelector<HTMLButtonElement>("#csv")!.onclick = () => download(meta, sel, scenario, m, a);
+  el.querySelector<HTMLButtonElement>("#csv")!.onclick = () => download(meta, sel, a);
   const all = el.querySelector<HTMLButtonElement>("#rank-all");
-  if (all) all.onclick = () => { showAll = !showAll; render(el, meta, sel, scenario, a); };
+  if (all) all.onclick = () => { showAll = !showAll; render(el, meta, sel, v, a); };
 }
 
 const RANK_MAX = 25;
@@ -139,17 +167,22 @@ export function saveOpen(e: Event) {
   if (d.dataset?.key) try { localStorage.setItem(OPEN + d.dataset.key, d.open ? "1" : "0"); } catch { /* no storage */ }
 }
 
-function download(meta: Meta, sel: Selection, scenario: string, m: ReturnType<typeof summary>, a: Assumptions) {
-  const share = (v: number) => (m.pop ? v / m.pop : "");
-  const rows: [string, string | number][] = [
-    ["selection", sel.title], ["detail", sel.detail], ["note", sel.note ?? ""], ["scenario", scenario],
-    ["assumptions", assumptionsText(meta, a).replace(/\s+/g, " ")],
-    ["access_points_scenario", m.points], ["infrastructure_scenario", m.inf], ["people_per_point", Math.round(m.perPoint) || ""],
-    ["share_within_ap", share(m.within)], ["share_served_ap", share(m.served)], ["share_within_inf", share(m.withinInf)],
-    ["share_served_inf", share(m.servedInf)], ["share_served_total", share(m.served + m.servedInf)],
-    ...meta.fields.filter((f) => Number.isFinite(sel.stats[f])).map((f): [string, number] => [f, Math.round(sel.stats[f])]),
-  ];
-  const csv = "field,value\n" + rows.map(([k, v]) => `${k},"${String(v).replaceAll('"', '""')}"`).join("\n");
+// every metric of every layer and scenario (total, urban, rural), then the raw fields
+function download(meta: Meta, sel: Selection, a: Assumptions) {
+  const rows: [string, string | number][] = [["selection", sel.title], ["detail", sel.detail], ["note", sel.note ?? ""],
+    ["assumptions_v1", assumptionsText(meta, a).replace(/\s+/g, " ")]];
+  for (const l of meta.layers) {
+    for (const sc of Object.keys(l.scenarios ?? { "": "" })) {
+      for (const m of l.metrics) {
+        for (const part of l.kind === "data" ? ["", "_u", "_r"] : [""]) {
+          const x = value(m, sc, getter(sel.stats, part));
+          if (Number.isFinite(x)) rows.push([[l.id, m.id, sc, part.slice(1)].filter(Boolean).join("."), Math.round(x * 100) / 100]);
+        }
+      }
+    }
+  }
+  rows.push(...meta.fields.filter((f) => Number.isFinite(sel.stats[f])).map((f): [string, number] => [f, Math.round(sel.stats[f])]));
+  const csv = "field,value\n" + rows.map(([k, x]) => `${k},"${String(x).replaceAll('"', '""')}"`).join("\n");
   const el = document.createElement("a");
   el.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
   el.download = `water-stats-${sel.title.replace(/[^\w-]+/g, "_").slice(0, 40)}.csv`;

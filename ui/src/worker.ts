@@ -13,8 +13,7 @@ export interface Request {
   regions?: number[]; // region rows (meta.regions), or
   circle?: [lng: number, lat: number, km: number]; // also counts the points in it
 }
-// byRegion (region requests): region row -> [population, served in total]
-export interface Reply { id: number; stats?: Record<string, number>; byRegion?: Record<number, [number, number]>; error?: string }
+export interface Reply { id: number; stats?: Record<string, number>; error?: string }
 
 const cache = new Map<string, Promise<Chunk>>();
 const KEEP = 300; // chunks kept beyond the current request's
@@ -68,7 +67,7 @@ async function run(r: Request): Promise<Omit<Reply, "id">> {
   }
   const p = points(cells, r.scenario, r.meta.availability.indexOf("non_functional"));
   const res = await model(cells, p, params(r.meta, r.assumptions), r.meta.bands, pause);
-  let stats: Record<string, number>, byRegion: Reply["byRegion"];
+  let stats: Record<string, number>;
   if (r.circle) {
     const [lng, lat, km] = r.circle;
     const inCircle = (a: number, b: number) => Math.abs(a - lat) * 111000 <= km * 1000 && distanceM(lat, lng, a, b) <= km * 1000;
@@ -76,22 +75,12 @@ async function run(r: Request): Promise<Omit<Reply, "id">> {
   } else {
     const set = new Set(r.regions);
     stats = total(cells, res, r.meta.bands, (c, k) => set.has(c.region[k]));
-    byRegion = {};
-    let i = 0;
-    for (const c of cells) {
-      for (let k = 0; k < c.n; k++, i++) {
-        if (!set.has(c.region[k])) continue;
-        const v = (byRegion[c.region[k]] ??= [0, 0]);
-        v[0] += c.pop[k];
-        v[1] += res.served_ap[i] + res.served_inf[i];
-      }
-    }
   }
   for (const f of Object.keys(stats).filter((f) => /^(within|served|d\d+)_/.test(f))) {
     stats[`pop_${f}_${r.scenario}`] = stats[f];
     delete stats[f];
   }
-  return { stats, byRegion };
+  return { stats };
 }
 
 self.onmessage = async (e: MessageEvent<Request>) => {

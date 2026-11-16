@@ -1,69 +1,35 @@
-// Sources, layers and style expressions of the map.
+// Sources and layers of the map: the active catalogue layer as a native raster (its own tiles), or a choropleth
+// (hexagons from hex.pmtiles, admin regions coloured by feature-state from regions.json); overlays (points, outlines);
+// selection; map types.
 import type { ExpressionSpecification, FilterSpecification, Map as MlMap } from "maplibre-gl";
 import type { FeatureCollection } from "geojson";
+import { color, expr, numeric, stateValue, type Layer, type Metric } from "./catalog";
 import { dataUrl } from "./data";
 import { COLORS } from "./vocab";
 
 export const HEX_FADE: [number, number] = [7.5, 9]; // hexagons fade out, points in
-const HEX_KM2: Record<number, number> = { 4: 1770.3, 5: 252.9, 6: 36.13 }; // mean H3 cell area
+export const CHORO = ["hex", "choro-countries", "choro-adm1"];
 
-export const RAMP = ["#f7fcf0", "#ccebc5", "#7bccc4", "#43a2ca", "#0868ac", "#084081"];
-export const METRICS: Record<string, { label: string; stops: number[]; unit: string }> = {
-  density: { label: "Access points per 100 km²", stops: [0.1, 0.5, 2, 10, 50, 200], unit: "" },
-  per1000: { label: "Access points per 1,000 people", stops: [0.05, 0.25, 0.5, 1, 2, 4], unit: "" },
-  inf_density: { label: "Infrastructure per 100 km²", stops: [0.01, 0.05, 0.2, 1, 5, 20], unit: "" },
-  within: { label: "Population within reach of an access point", stops: [0, 20, 40, 60, 80, 100], unit: "%" },
-  served: { label: "Population served by access points", stops: [0, 20, 40, 60, 80, 100], unit: "%" },
-  served_total: { label: "Population served (access points + infrastructure)", stops: [0, 20, 40, 60, 80, 100], unit: "%" },
+// map types: the vector basemap (style), or a raster one laid over it below the data. Thumbnail: a z5 tile at Nairobi.
+export const BASEMAPS: Record<string, { label: string; thumb: string; tiles?: string[]; maxzoom?: number; attribution?: string; labels?: boolean }> = {
+  map: { label: "Map", thumb: "" },
+  satellite: {
+    label: "Satellite", thumb: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/5/16/19",
+    tiles: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"], maxzoom: 19,
+    attribution: "Imagery © Esri, Maxar, Earthstar Geographics, GIS User Community", labels: true,
+  },
+  terrain: {
+    label: "Terrain", thumb: "https://a.tile.opentopomap.org/5/19/16.png",
+    tiles: ["a", "b", "c"].map((s) => `https://${s}.tile.opentopomap.org/{z}/{x}/{y}.png`), maxzoom: 17,
+    attribution: '© <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA), SRTM', labels: false,
+  },
 };
+let styleLayers: string[] = []; // the vector basemap's own layers
 
-const get = (f: string): ExpressionSpecification => ["coalesce", ["get", f], 0];
-
-export const fieldNames = (scenario: string) => ({
-  within: `pop_within_ap_${scenario}`,
-  served: `pop_served_ap_${scenario}`,
-  withinInf: `pop_within_inf_${scenario}`,
-  servedInf: `pop_served_inf_${scenario}`,
-});
-
-// number of access points / infrastructure facilities of the scenario
-export const pointsExpr = (scenario: string): ExpressionSpecification =>
-  scenario === "all" ? get("n") : ["-", get("n"), get("n_av_non_functional")];
-// infrastructure of the enabled types only
-const infField = (t: string, scenario: string) => (scenario === "all" ? [`n_inf_${t}`] : [`n_inf_${t}`, `n_inf_nf_${t}`]);
-const infExpr = (scenario: string, types: string[]): ExpressionSpecification =>
-  ["+", 0, ...types.map((t): ExpressionSpecification => {
-    const [n, nf] = infField(t, scenario);
-    return nf ? ["-", get(n), get(nf)] : get(n);
-  })] as ExpressionSpecification;
-export const infCount = (s: Record<string, number | undefined>, scenario: string, t: string) =>
-  infField(t, scenario).reduce((a, f, i) => a + (i ? -1 : 1) * (s[f] ?? 0), 0);
-
-// infra: the enabled infrastructure types
-export function metricExpr(metric: string, scenario: string, infra: string[] = []): ExpressionSpecification {
-  const f = fieldNames(scenario);
-  const pop = get("pop");
-  const perPop = (num: ExpressionSpecification, k: number): ExpressionSpecification => [
-    "case", [">", pop, 0], ["*", k, ["/", num, pop]], -1,
-  ];
-  const perArea = (num: ExpressionSpecification): ExpressionSpecification =>
-    ["*", 100, ["/", num, ["match", ["get", "res"], 4, HEX_KM2[4], 5, HEX_KM2[5], HEX_KM2[6]]]];
-  switch (metric) {
-    case "per1000": return perPop(pointsExpr(scenario), 1000);
-    case "inf_density": return perArea(infExpr(scenario, infra));
-    case "within": return perPop(get(f.within), 100);
-    case "served": return perPop(get(f.served), 100);
-    case "served_total": return perPop(["+", get(f.served), get(f.servedInf)], 100);
-    default: return perArea(pointsExpr(scenario));
-  }
-}
-
-// transparent where there is nothing to show: no points (counts) or no population (shares)
-export function hexColor(metric: string, scenario: string, infra: string[] = []): ExpressionSpecification {
-  const stops = METRICS[metric].stops.flatMap((s, i) => [s, RAMP[i]]);
-  const v = metricExpr(metric, scenario, infra);
-  const empty: ExpressionSpecification = METRICS[metric].unit === "%" ? ["<", v, 0] : ["<=", v, 0];
-  return ["case", empty, "rgba(0,0,0,0)", ["interpolate", ["linear"], v, ...stops] as ExpressionSpecification];
+export function setBasemap(map: MlMap, id: string) {
+  for (const k of Object.keys(BASEMAPS)) if (BASEMAPS[k].tiles) map.setLayoutProperty(`base-${k}`, "visibility", k === id ? "visible" : "none");
+  const labels = BASEMAPS[id].labels ?? true; // the raster has its own labels: hide the style's
+  for (const l of styleLayers) if (map.getLayer(l)?.type === "symbol") map.setLayoutProperty(l, "visibility", labels ? "visible" : "none");
 }
 
 export const hexOpacity = (max: number): ExpressionSpecification => ["interpolate", ["linear"], ["zoom"], HEX_FADE[0], max, HEX_FADE[1], 0];
@@ -79,22 +45,39 @@ export function pointFilter(selected: Record<string, Set<string>>): FilterSpecif
   )] as FilterSpecification;
 }
 
+// paint the active metric on the hexagons (from their properties) and the region layers (from feature-state)
+export function paintMetric(map: MlMap, m: Metric, s: string) {
+  if (!numeric(m)) return;
+  map.setPaintProperty("hex", "fill-color", color(m, expr(m, s)));
+  for (const l of ["choro-countries", "choro-adm1"]) map.setPaintProperty(l, "fill-color", color(m, stateValue));
+}
+
 const fadeIn: ExpressionSpecification = ["interpolate", ["linear"], ["zoom"], HEX_FADE[0] + 0.4, 0, HEX_FADE[1], 1];
 
-export function addLayers(map: MlMap) {
+export const nativeId = (layer: Layer) => `native-${layer.id}`;
+
+export function addLayers(map: MlMap, catalog: Layer[]) {
   const pm = (f: string) => `pmtiles://${dataUrl(f)}`;
-  map.addSource("population", { type: "raster", url: pm("population.pmtiles"), tileSize: 256 });
   map.addSource("hex", { type: "vector", url: pm("hex.pmtiles") });
-  map.addSource("regions", { type: "vector", url: pm("regions.pmtiles") });
+  map.addSource("regions", { type: "vector", url: pm("regions.pmtiles"), promoteId: { countries: "iso", adm1: "iso" } });
   map.addSource("water", { type: "vector", url: pm("water.pmtiles") });
   map.addSource("radius", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
 
+  styleLayers = map.getStyle().layers.map((l) => l.id);
   const below = map.getStyle().layers.find((l) => l.type === "symbol")?.id; // keep basemap labels on top
-  map.addLayer({ id: "population", type: "raster", source: "population", paint: { "raster-opacity": 0.6, "raster-resampling": "linear" } }, below);
-  map.addLayer({
-    id: "hex", type: "fill", source: "hex", "source-layer": "hex", maxzoom: HEX_FADE[1],
-    paint: { "fill-color": hexColor("density", "excl_nf"), "fill-opacity": hexOpacity(0.7) },
-  }, below);
+  for (const [k, b] of Object.entries(BASEMAPS)) {
+    if (!b.tiles) continue;
+    map.addSource(`base-${k}`, { type: "raster", tiles: b.tiles, tileSize: 256, maxzoom: b.maxzoom, attribution: b.attribution });
+    map.addLayer({ id: `base-${k}`, type: "raster", source: `base-${k}`, layout: { visibility: "none" } }, below);
+  }
+  for (const l of catalog.filter((x) => x.native)) {
+    map.addSource(nativeId(l), { type: "raster", url: pm(l.native!.tiles), tileSize: 256 });
+    map.addLayer({ id: nativeId(l), type: "raster", source: nativeId(l), layout: { visibility: "none" }, paint: { "raster-opacity": 0.75, "raster-resampling": l.metrics.some((m) => m.categories) ? "nearest" : "linear" } }, below);
+  }
+  map.addLayer({ id: "hex", type: "fill", source: "hex", "source-layer": "hex", maxzoom: HEX_FADE[1], paint: { "fill-opacity": hexOpacity(0.75) } }, below);
+  for (const layer of ["countries", "adm1"]) {
+    map.addLayer({ id: `choro-${layer}`, type: "fill", source: "regions", "source-layer": layer, layout: { visibility: "none" }, paint: { "fill-opacity": 0.75 } }, below);
+  }
   for (const [layer, minzoom] of [["countries", 0], ["adm1", 4]] as const) {
     map.addLayer({ id: `${layer}-hit`, type: "fill", source: "regions", "source-layer": layer, minzoom, paint: { "fill-color": "#000", "fill-opacity": 0 } });
     map.addLayer({

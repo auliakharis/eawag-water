@@ -7,80 +7,71 @@
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
-    <div id="map"></div>
-    <div id="legend" class="card"></div>
-    <div id="tooltip" hidden></div>
-    <button id="toggle" class="card" aria-label="Toggle sidebar">☰</button>
-    <aside id="sidebar">
+    <!-- left: what the map shows -->
+    <aside id="left" class="panel" aria-label="Map layers">
       <header>
         <h1>Drinking water access</h1>
-        <p class="sub" id="subtitle"></p>
       </header>
+      <h2>Map layer</h2>
+      <div id="layer-list"></div>
+    </aside>
 
-      <section>
-        <h2>Selection</h2>
+    <div id="map"></div>
+    <div id="grip-left" class="grip" title="Drag to resize"></div>
+    <div id="grip-right" class="grip" title="Drag to resize"></div>
+    <button id="toggle-left" class="edge card" aria-label="Hide the layer panel" title="Hide the layer panel">‹</button>
+    <button id="toggle-right" class="edge card" aria-label="Hide the statistics" title="Hide the statistics">›</button>
+    <div id="legend" class="card"></div>
+    <div id="tooltip" hidden></div>
+
+    <!-- on the map: map type and overlays (Google Maps style) -->
+    <div id="overlays" class="card">
+      <button id="overlays-btn" aria-expanded="false" aria-controls="overlays-menu" title="Map type and overlays">
+        <span class="thumb" id="overlays-thumb"></span><span>Layers</span>
+      </button>
+      <div id="overlays-menu" hidden>
+        <h3>Map type</h3>
+        <div class="basemaps" id="basemaps"></div>
+        <h3>Overlays</h3>
+        <label class="row"><input type="checkbox" id="lyr-points" checked /> Water points</label>
+        <div class="ovl-settings" data-for="lyr-points">
+          <label class="row">Colour by
+            <select id="color-by">
+              <option value="availability">availability</option>
+              <option value="feature_type">type</option>
+              <option value="jmp_class">JMP class</option>
+              <option value="source">source</option>
+            </select>
+          </label>
+          <div id="filters"></div>
+        </div>
+        <label class="row"><input type="checkbox" id="lyr-admin" checked /> Admin boundaries</label>
+      </div>
+    </div>
+
+    <!-- right: the selection and its statistics -->
+    <aside id="right" class="panel" aria-label="Statistics">
+      <div class="selbar">
         <div class="seg" id="mode">
           <button data-v="region" class="on">Admin region</button>
           <button data-v="radius">Radius</button>
         </div>
-        <p class="hint" id="mode-hint"></p>
+        <button id="clear" class="link" hidden>Clear selection</button>
         <label class="row" id="radius-row" hidden>Radius <input type="range" id="radius" min="1" max="50" step="1" value="10" /> <b id="radius-km">10 km</b></label>
-        <button id="clear" class="link">Clear selection</button>
-      </section>
-
+      </div>
       <section id="stats"></section>
-
-      <details class="sec" data-key="layers">
-        <summary><h2>Layers</h2></summary>
-        <label class="row"><input type="checkbox" id="lyr-points" checked /> Water points</label>
-        <label class="row indent">Colour by
-          <select id="color-by">
-            <option value="availability">availability</option>
-            <option value="feature_type">type</option>
-            <option value="jmp_class">JMP class</option>
-            <option value="source">source</option>
-          </select>
-        </label>
-        <label class="row"><input type="checkbox" id="lyr-hex" checked /> Hexagons (zoomed out)</label>
-        <label class="row indent">Metric
-          <select id="hex-metric">
-            <option value="density">access points per 100 km²</option>
-            <option value="per1000">access points per 1,000 people</option>
-            <option value="inf_density">infrastructure per 100 km²</option>
-            <option value="within">% population within reach of an access point</option>
-            <option value="served">% population served by access points</option>
-            <option value="served_total">% population served (total: access points + infrastructure)</option>
-          </select>
-        </label>
-        <label class="row indent">Opacity <input type="range" id="hex-opacity" min="0" max="1" step="0.05" value="0.7" /></label>
-        <label class="row"><input type="checkbox" id="lyr-pop" checked /> Population (HRSL)</label>
-        <label class="row indent">Opacity <input type="range" id="pop-opacity" min="0" max="1" step="0.05" value="0.6" /></label>
-        <label class="row"><input type="checkbox" id="lyr-admin" checked /> Admin outlines</label>
-      </details>
-
-      <details class="sec" data-key="filters">
-        <summary><h2>Point filters</h2></summary>
-        <div id="filters"></div>
-      </details>
-
-      <details class="sec" data-key="scenario">
-        <summary><h2>Scenario &amp; assumptions <span class="count" id="assumptions-changed"></span></h2></summary>
-        <div class="seg" id="scenario">
-          <button data-v="all">All kept points</button>
-          <button data-v="excl_nf" class="on">Excluding non-functional</button>
-        </div>
-        <div class="assume">
-          <h3>Radius and capacity per type</h3>
-          <table id="assumptions"></table>
-          <p class="hint">Access points: Sphere capacities, 500 m. Infrastructure: placeholder assumptions, not Sphere;
-            open reservoirs (mostly dams and ponds) off. Spring boxes count as access points (other). Each cell draws on
-            its nearest access point within that point's radius, then its unserved rest on the nearest enabled
-            facility. Changed assumptions recompute the selection stats in your browser (selections needing up to
-            <span id="live-mb"></span> MB of data); the hexagons always show the defaults.</p>
-          <button id="assumptions-reset" class="link">Reset to defaults</button>
-        </div>
-      </details>
     </aside>
+
+    <!-- settings of one layer, moved under it while it is active -->
+    <div id="layer-settings" hidden>
+      <details class="lset" data-layer="legacy" data-key="v1-assumptions">
+        <summary>Assumptions <span class="count" id="assumptions-changed"></span></summary>
+        <table id="assumptions" class="assume"></table>
+        <p class="lset-text">Changes recompute the v1 figures of a selection in your browser (up to
+          <span id="live-mb"></span> MB of data); the map keeps the defaults.</p>
+        <button id="assumptions-reset" class="link">Reset to defaults</button>
+      </details>
+    </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

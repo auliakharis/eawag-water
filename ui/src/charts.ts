@@ -1,5 +1,5 @@
-// Inline SVG charts of the stats panel (width in px of the panel; native <title> tooltips): coverage bar, distance
-// curve, ranking of sub-regions.
+// Inline SVG charts of the stats panel (width in px of the panel; native <title> tooltips): ladder (coverage) bar,
+// distance curve, ranking of sub-regions.
 const fmt = new Intl.NumberFormat("en", { maximumFractionDigits: 0 });
 const compact = new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 });
 const pc = (v: number) => (Number.isFinite(v) ? `${v.toFixed(v > 0 && v < 10 ? 1 : 0)} %` : "–");
@@ -58,21 +58,25 @@ export function distance(w: number, title: string, bands: number[], pop: number,
   return svg(w, h, title, grid + ticks + mk + lines + hits) + `<div class="legend-rows">${curves.map((c) => key(c.color, esc(c.label), true)).join("")}</div>`;
 }
 
-export interface Row { name: string; pop: number; served: number }
+export interface Row { name: string; value: number; pop: number }
 
-// sub-regions sorted by % served (no population last), the first `max` of them
-export function ranking(w: number, title: string, rows: Row[], max: number): string {
-  const share = (r: Row) => (r.pop > 0 ? (100 * r.served) / r.pop : -1);
-  const sorted = [...rows].sort((a, b) => share(b) - share(a)).slice(0, max);
+// sub-regions sorted by value (none last), the first `max` of them; bars on 0-100 for shares, else from the lowest
+// value or 0 to the highest; format: the value as text
+export function ranking(w: number, title: string, rows: Row[], max: number, share: boolean, format: (v: number) => string): string {
+  const sorted = [...rows].sort((a, b) => (Number.isFinite(b.value) ? b.value : -Infinity) - (Number.isFinite(a.value) ? a.value : -Infinity)).slice(0, max);
+  const vals = sorted.map((r) => r.value).filter(Number.isFinite);
+  const lo = share ? 0 : Math.min(0, ...vals), hi = share ? 100 : Math.max(0, ...vals);
+  const x = (v: number) => (hi > lo ? (Math.min(Math.max(v, lo), hi) - lo) / (hi - lo) : 0);
   const lw = Math.min(110, w * 0.32), vw = 78, bw = w - lw - vw - 8, rh = 20;
   const body = sorted.map((r, i) => {
-    const y = i * rh, s = share(r), name = r.name.length > 16 ? `${r.name.slice(0, 15)}…` : r.name;
-    return `<g><title>${esc(r.name)}: ${pc(s)} served (${fmt.format(r.served)} of ${fmt.format(r.pop)} people)</title>
+    const y = i * rh, name = r.name.length > 16 ? `${r.name.slice(0, 15)}…` : r.name, ok = Number.isFinite(r.value);
+    const x0 = lw + bw * x(0), x1 = lw + bw * x(r.value);
+    const bar = !ok || x1 === x0 ? "" : x1 > x0 ? `<path d="${hbar(x0, y + 5, x1 - x0, 10)}" fill="${SERIES.ap}"/>` : `<rect x="${x1}" y="${y + 5}" width="${x0 - x1}" height="10" rx="2" fill="#b2182b"/>`;
+    return `<g><title>${esc(r.name)}: ${format(r.value)} (${fmt.format(r.pop)} people)</title>
       <rect x="0" y="${y}" width="${w}" height="${rh}" fill="transparent"/>
       <text x="0" y="${y + 14}" class="tick lbl">${esc(name)}</text>
-      <rect x="${lw}" y="${y + 5}" width="${bw}" height="10" rx="2" class="track"/>
-      ${s > 0 ? `<path d="${hbar(lw, y + 5, (bw * s) / 100, 10)}" fill="${SERIES.ap}"/>` : ""}
-      <text x="${w}" y="${y + 14}" class="tick val" text-anchor="end">${s < 0 ? "–" : pc(s)} · ${compact.format(r.pop)}</text></g>`;
+      <rect x="${lw}" y="${y + 5}" width="${bw}" height="10" rx="2" class="track"/>${bar}
+      <text x="${w}" y="${y + 14}" class="tick val" text-anchor="end">${format(r.value)} · ${compact.format(r.pop)}</text></g>`;
   }).join("");
   return svg(w, sorted.length * rh, title, body);
 }

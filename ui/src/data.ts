@@ -1,5 +1,6 @@
 // The precomputed files under data/ (ui_pipeline): regions.json, and the chunk files the worker reads to recompute
 // a selection (worker.ts, model.ts).
+import type { Layer } from "./catalog";
 import { buffer, chunksFor, params, type Assumptions } from "./model";
 import type { Reply, Request, WorkerMeta } from "./worker";
 
@@ -16,12 +17,19 @@ export interface Meta extends WorkerMeta {
   bounds: [number, number, number, number];
   totals: Stats;
   regions: string[]; // adm1 ids by region row (chunk files)
+  layers: Layer[]; // the layer catalogue (ui_pipeline/catalog.py)
+  hybrid: {
+    reach_m: Record<string, number>; capacity: Record<string, number>; rounds: number; shrink: number; walk: Record<string, Record<string, number>>;
+    downscaling: { b: number; b_lo: number; b_hi: number; rmse_pp: number; rmse_flat_pp: number; tolerance: number; by_density: [number | null, number | null][] };
+  };
+  jmp_source: { file: string; total_only: string[]; missing: string[]; countries: Record<string, { year: number; pop_t: number; prop_u: number }> };
 }
 
 export interface RegionInfo {
   name: string;
   bbox: [number, number, number, number];
   country?: string;
+  area_km2: number;
 }
 export type RegionEntry = RegionInfo & Stats;
 
