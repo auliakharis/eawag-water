@@ -8,7 +8,7 @@ dataset, all writing the same schema so they can be combined.
 | `water_core/` | shared by every pipeline: **`schema`** (the output tables, every column), built with `columns` (`Column`, `Table`, `Marker`) from the vocabularies `drinking_water` (feature types, sources and JMP, potable, availability; `attributes`; dedup rules) and `who` (WHO template); finishing a dataset (`dataset`), study areas and data layout (`config`), admin regions (`regions`), duplicate detection (`dedup`), helpers (`utils`) |
 | `osm_pipeline/` | OpenStreetMap: rule-based classification of OSM tags; also builds the shared admin regions ([README](osm_pipeline/README.md)) |
 | `merge_pipeline/` | links the sources' datasets into one table, flagging duplicates across sources ([README](merge_pipeline/README.md)) |
-| `ui_pipeline/` | pre-tiles and aggregates the merged table (and HRSL population) for the map: points, hexagons, regions, access stats ([README](ui_pipeline/README.md)) |
+| `ui_pipeline/` | pre-tiles and aggregates the merged table with population (HRSL, GHS-POP), settlement (GHS-SMOD) and JMP for the map: points, hexagons, regions, and the layers (access models v1 and hybrid v2, JMP, context) ([README](ui_pipeline/README.md)) |
 | `ui/` | static map (Vite, MapLibre, PMTiles) reading `ui_pipeline`'s output ([README](ui/README.md)) |
 | `slurm/` | cluster setup and submission, shared by all pipelines; job scripts live in `<pipeline>/slurm/` |
 
@@ -21,6 +21,8 @@ derived/merged/features/<area>/drinking_water.parquet  every source in one table
 derived/merged/features/<area>/candidates.parquet      cross-source pairs to review (merge_pipeline)
 derived/ui/<area>/                                   tiles and stats of the map (ui_pipeline)
 population/hrsl/                                     HRSL population COGs + VRT (input of ui_pipeline)
+population/ghsl/{smod,pop}/                          GHS-SMOD and GHS-POP 2025 (input of ui_pipeline)
+jmp/JMP_WASH_HH_2025_by_country.xlsx                 JMP 2025 country file (input of ui_pipeline)
 derived/<source>/cache/                              the source's intermediates (safe to delete)
 outputs/<source>/<area>/<category>/                  files for review
 ```

@@ -20,6 +20,8 @@ dependencies:
   - matplotlib=3.11  # merge_pipeline report
   - rasterio=1.5  # ui_pipeline: HRSL, population tiles
   - h3-py=4.5
+  - openpyxl  # ui_pipeline: JMP workbook
+  - pycountry  # ui_pipeline: ISO 3166 alpha-3 -> alpha-2
   - pillow=12
   - tippecanoe=2.79
   - pytest=9.1
