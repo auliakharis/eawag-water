@@ -4,6 +4,11 @@ Pre-tiles and pre-aggregates the merged drinking-water records for the static ma
 ([../README.md](../README.md)), with population and reference data, as map **layers**: vector and raster tiles,
 stats per region, hexagon and H3 cell.
 
+All input and output locations are set in one file, [`paths.yaml`](paths.yaml) (relative to `root`, by default
+`$WATER_DATA`, else `<repo>/data`; `{area}` is the `--area`; a list: the first file that exists). To use another
+layout, edit it or pass a copy: `python -m ui_pipeline --paths my_paths.yaml ...` (or `UI_PATHS=my_paths.yaml`).
+The defaults:
+
 ```
 derived/merged/features/<area or world>/drinking_water.parquet   kept records (merge_pipeline)
 derived/regions/<area or world>.parquet                          admin regions (area's countries)
@@ -12,15 +17,17 @@ population/ghsl/smod/GHS_SMOD_E2025_GLOBE_R2023A_54009_1000_V2_0.tif  GHS-SMOD 2
 population/ghsl/pop/GHS_POP_E2025_GLOBE_R2023A_4326_30ss_V1_0.tif     GHS-POP 2025, 30 arcsec (population check)
 jmp/JMP_WASH_HH_2025_by_country.xlsx                             WHO/UNICEF JMP 2025 country file (sheet wat)
 population/worldbank_population.csv                              country names (optional)
+vlm_results.csv                                                  photo checks of mWater records (optional)
   ──HRSL pass──▶ population cells (30 m pixels summed per H3 res-9 cell and region)
   ──models─────▶ nearest point (v1), hybrid (v2: JMP's national on-premises share + points)
-  ──rollups────▶ derived/ui/<area>/   water.pmtiles hex.pmtiles population.pmtiles smod.pmtiles regions.pmtiles regions.json chunks/
+  ──rollups────▶ derived/ui/<area>/   water.pmtiles hex.pmtiles population.pmtiles smod.pmtiles regions.pmtiles regions.json chunks/ vlm/
                  derived/ui/cache/<area>/  population cells, GHS-POP per hexagon, density grids, tippecanoe inputs
 ```
 
 ```bash
-python -m ui_pipeline check --area africa   # inputs, tippecanoe, writable folders, free space
+python -m ui_pipeline check --area africa   # paths.yaml, inputs, tippecanoe, writable folders, free space
 python -m ui_pipeline run --area africa     # UI_WORKERS=4 processes by default
+python -m ui_pipeline vlm --area africa     # only vlm/ from inputs.vlm (seconds; also part of run)
 bash slurm/submit.sh ui_pipeline/slurm/pipeline.sbatch   # on the cluster ($WATER_AREA)
 ```
 
@@ -155,6 +162,7 @@ the user's assumptions). `node --experimental-strip-types ui/scripts/verify.ts <
 | `smod.pmtiles` | 256 px PNG tiles z3-8 (overzoom beyond): GHS-SMOD level-2 classes (GHSL legend colours; water and no data transparent), reprojected nearest to a 30″ WGS84 grid |
 | `regions.json` | `meta` (fields, `layers` (catalogue), `hybrid` (reach, capacities, rounds), `jmp_source` (year, population and urban share per country; countries without split / estimate), sources, scenarios, distance `bands`, model `types`, default `assumptions`, `recent_since`, bounds, `totals`, `regions`: adm1 ids by region row, `chunks`: `[id, bytes, w, s, e, n]`), `countries` and `adm1`: `{iso: {name, bbox, area_km2, country?, <fields>}}` (the `jmp_*` fields: countries only) |
 | `chunks/<id>.bin.gz` | per H3 res-3 parent `id`, its population cells and kept records, for the browser recompute of v1 (bbox in `meta.chunks`: of the content). gzip of: uint32 `n`, `m`; `m` float64 lon, `m` float64 lat (records); `n` uint32 cell keys (digits 4-9 of the res-9 id, ascending) as deltas; `n` float32 pop; `n` uint16 region row; `m` uint8 each of type code (`meta.types`), availability, source, JMP class (indices in `meta`, 255: other) and recent |
+| `vlm/` | photo checks of mWater records by a vision-language model (`vlm_results.csv`, optional): `meta.json` (shard count, model, counts) and `<n>.json` = `{kept feature_id: [check, ...]}` for the kept records with `fnv1a32(id) % 1024 == n`. A check is attached to the record itself if kept, else to the record it was merged into, so a WPdx / OSM point shows a merged mWater photo. Photos are not copied: only their mWater URL |
 
 **Stats fields** (every rollup):
 
@@ -174,7 +182,8 @@ population in the region of its pixel.
 
 | Module | Role |
 |---|---|
-| `config.py` | settings (assumptions, walk, scenarios, H3 resolutions, zooms, workers), inputs and outputs |
+| `config.py` | settings (assumptions, walk, scenarios, H3 resolutions, zooms, workers) |
+| `paths.yaml`, `paths.py` | where the inputs and outputs are; loading and checking that file (`--paths`, `$UI_PATHS`) |
 | `catalog.py` | the layers: metrics, ladders, scenarios; which fields go to the tiles and get an urban part |
 | `check.py` | preflight |
 | `population.py` | HRSL pass in 1-degree windows (parallel): population per (res-9 cell, region); density grids; GHS-POP per (res-6 cell, region) |
@@ -185,6 +194,7 @@ population in the region of its pixel.
 | `aggregate.py` | the stats table and its rollups |
 | `tiles.py` | tippecanoe: points, hexagons, regions |
 | `raster.py`, `pmtiles.py` | raster PNG tiles (population density, GHS-SMOD classes), PMTiles v3 writer |
+| `vlm.py` | photo checks of mWater records (`vlm_results.csv`) per map point → `vlm/` |
 | `pipeline.py` | read, run, write (incl. the chunk files) |
 
 Africa (1.34 M kept records, 1.24 B people in HRSL, 15.8 M population cells), 4 workers on 12 cores: HRSL pass 6 min

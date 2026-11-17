@@ -7,7 +7,7 @@ name = "ui_pipeline"
 version = "0.1.0"
 description = "Map UI: vector/raster tiles and access stats of the merged drinking-water records"
 requires-python = ">=3.12"
-dependencies = ["water_core", "geopandas>=1.0", "pandas>=3.0", "numpy", "scipy", "pyarrow", "rasterio", "h3>=4", "pillow"]
+dependencies = ["water_core", "geopandas>=1.0", "pandas>=3.0", "numpy", "scipy", "pyarrow", "rasterio", "h3>=4", "pillow", "pyyaml"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

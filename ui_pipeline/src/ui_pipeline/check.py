@@ -6,34 +6,32 @@ import tempfile
 
 import pyarrow.parquet as pq
 
-from water_core.config import Area, Data
-
-from . import config
+from .paths import REQUIRED, Paths
 from .pipeline import COLUMNS
 
 GB = 2**30
 NEED_GB = 10  # density grids, tiles and their temporary inputs
 
 
-def problems(data: Data, area: Area) -> list[str]:
-    paths, out = config.inputs(data, area), []
-    for name in ("water", "regions", "hrsl", "smod", "ghs_pop", "jmp"):
-        if not paths[name].is_file():
-            out.append(f"{name}: {paths[name]} is missing")
-    if paths["water"].is_file() and (missing := sorted(set(COLUMNS) - set(pq.read_schema(paths["water"]).names))):
-        out.append(f"water: {paths['water']} lacks columns {missing}")
+def problems(paths: Paths) -> list[str]:
+    inputs, out = paths.inputs, []
+    for name in REQUIRED:
+        if not inputs[name].is_file():
+            out.append(f"{name}: {inputs[name]} is missing (set in {paths.file})")
+    if inputs["water"].is_file() and (missing := sorted(set(COLUMNS) - set(pq.read_schema(inputs["water"]).names))):
+        out.append(f"water: {inputs['water']} lacks columns {missing}")
     for module in ("openpyxl", "pycountry"):  # JMP workbook, ISO 3166 codes
         if importlib.util.find_spec(module) is None:
             out.append(f"python package {module} not installed (conda-forge: {module})")
     if shutil.which("tippecanoe") is None:
         out.append("tippecanoe not found (conda-forge: tippecanoe)")
-    for folder in (config.out(data, area), config.cache(data, area)):
+    for folder in (paths.out, paths.cache):
         try:
             folder.mkdir(parents=True, exist_ok=True)
             with tempfile.NamedTemporaryFile(dir=folder):
                 pass
         except OSError as e:
             return [*out, f"{folder} is not writable: {e}"]
-    if (free := shutil.disk_usage(config.cache(data, area)).free) < NEED_GB * GB:
-        out.append(f"{config.cache(data, area)} has {free / GB:.1f} GB free, needs ~{NEED_GB} GB")
+    if (free := shutil.disk_usage(paths.cache).free) < NEED_GB * GB:
+        out.append(f"{paths.cache} has {free / GB:.1f} GB free, needs ~{NEED_GB} GB")
     return out

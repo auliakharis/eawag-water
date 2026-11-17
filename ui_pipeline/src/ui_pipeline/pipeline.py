@@ -1,4 +1,4 @@
-"""Merged records + regions + HRSL (+ GHS-SMOD, GHS-POP, JMP) -> the map's files under derived/ui/<area>/:
+"""Merged records + regions + HRSL (+ GHS-SMOD, GHS-POP, JMP) -> the map's files (outputs.map of paths.yaml):
 
 water.pmtiles       kept records (layer points)
 hex.pmtiles         H3 hexagons of the stats table (layer hex)
@@ -6,6 +6,7 @@ population.pmtiles  HRSL density (PNG tiles)
 regions.pmtiles     countries and adm1 regions (layers countries, adm1)
 regions.json        stats per country and adm1, settings, the layer catalogue, totals and the chunk index (meta)
 chunks/<id>.bin.gz  population cells and modelled points per H3 res-3 parent, for the browser recompute
+vlm/                photo checks of mWater records, by map point (vlm.py; if vlm_results.csv exists)
 """
 
 import datetime as dt
@@ -20,10 +21,10 @@ import h3.api.basic_int as h3
 import numpy as np
 import pandas as pd
 
-from water_core.config import Area, Data
+from water_core.config import Area
 from water_core.utils import atomic, digest, fingerprint, timed
 
-from . import access, aggregate, catalog, config, downscale, hybrid, jmp, population, raster, tiles
+from . import access, aggregate, catalog, config, downscale, hybrid, jmp, population, raster, tiles, vlm
 from .config import (
     AVAILABILITY,
     BANDS,
@@ -36,15 +37,13 @@ from .config import (
     POP_RES,
     SCENARIOS,
     TYPES,
-    cache,
-    inputs,
-    out,
 )
+from .paths import Paths
 
 log = logging.getLogger(__name__)
 COLUMNS = ["feature_id", "source", "feature_type", "layer", "availability", "jmp_class", "jmp_source",
            "who_abstraction", "potable", "name", "observed", "country", "region", "lon", "lat", "kept",
-           "duplicate_of", "dup_rule"]  # fmt: skip
+           "duplicate_of", "dup_rule", "photo_check", "photo_refined"]  # fmt: skip
 
 
 def read_records(path: Path, area: Area) -> pd.DataFrame:
@@ -73,8 +72,8 @@ def read_regions(path: Path, area: Area) -> gpd.GeoDataFrame:
     return regions.to_crs(4326)
 
 
-def country_names(path: Path, codes) -> dict[str, str]:
-    names = pd.read_csv(path, keep_default_na=False).set_index("country").name if path.is_file() else {}
+def country_names(path: Path | None, codes) -> dict[str, str]:
+    names = pd.read_csv(path, keep_default_na=False).set_index("country").name if path and path.is_file() else {}
     return {c: names.get(c, c) for c in codes}
 
 
@@ -182,8 +181,8 @@ def hybrid_fields(cells: np.ndarray, pts: np.ndarray, records: pd.DataFrame, pop
     return {f"pop_h_{k}": np.where(pop_jmp > 0, v, 0.0) for k, v in m.items()}, info
 
 
-def run(data: Data, area: Area) -> Path:
-    paths, dest, tmp = inputs(data, area), out(data, area), cache(data, area)
+def run(where: Paths, area: Area) -> Path:
+    paths, dest, tmp = where.inputs, where.out, where.cache
     with timed("read"):
         records, regions = read_records(paths["water"], area), read_regions(paths["regions"], area)
         table = jmp.read(paths["jmp"])
@@ -243,7 +242,7 @@ def run(data: Data, area: Area) -> Path:
     countries = regions.dissolve("country", as_index=False)  # not a clean coverage: no method="coverage"
     countries["bbox"] = [[round(v, 4) for v in b] for b in countries.geometry.bounds.to_numpy()]
     countries["iso"] = countries.country
-    countries["name"] = countries.country.map(country_names(paths["names"], countries.country))
+    countries["name"] = countries.country.map(country_names(paths.get("names"), countries.country))
     countries["area_km2"] = countries.country.map(regions.groupby("country").area_km2.sum())
     totals = by_country.sum().round().astype("int64").to_dict()
     known = table.reindex(sorted(set(regions.country)))
@@ -289,6 +288,8 @@ def run(data: Data, area: Area) -> Path:
             n = raster.write({"smod": smod}, config.SMOD_ZOOMS, regions.total_bounds, f, kind="smod", meta={
                 "name": "GHS-SMOD 2025", "attribution": "GHS-SMOD R2023A © European Commission, JRC"})  # fmt: skip
         log.info("smod.pmtiles: %d tiles", n)
+        if (csv := paths.get("vlm")) and csv.is_file():
+            vlm.write(csv, paths["water"], area, dest)
     for p in sorted(dest.glob("*")):
         size = sum(f.stat().st_size for f in p.rglob("*")) if p.is_dir() else p.stat().st_size
         log.info("%s: %.1f MB", p.name, size / 2**20)

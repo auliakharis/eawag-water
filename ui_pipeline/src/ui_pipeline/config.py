@@ -1,25 +1,7 @@
-"""UI settings and inputs. Paths come from water_core ($WATER_DATA):
-
-```
-derived/merged/features/<area or world>/drinking_water.parquet   kept records (merge_pipeline)
-derived/regions/<area or world>.parquet                          admin regions
-population/hrsl/hrsl_general-latest.vrt                          HRSL population, 1 arcsec (Meta / CIESIN)
-population/worldbank_population.csv                              country names (optional)
-population/ghsl/smod/GHS_SMOD_E2025_GLOBE_R2023A_54009_1000_V2_0.tif   GHS-SMOD 2025, 1 km (settlement classes)
-population/ghsl/pop/GHS_POP_E2025_GLOBE_R2023A_4326_30ss_V1_0.tif      GHS-POP 2025, 30 arcsec (population check)
-jmp/JMP_WASH_HH_2025_by_country.xlsx                             JMP 2025 country estimates (sheet wat)
-──▶ derived/ui/<area>/        the map's files
-    derived/ui/cache/<area>/  population cells, density grids (safe to delete)
-```
-"""
+"""UI settings: model assumptions, scenarios, resolutions, zooms. Where the files are: ../../paths.yaml (paths.py)."""
 
 import os
-from pathlib import Path
 
-from water_core.config import Area, Data
-from water_core.drinking_water import NAME
-
-SOURCE = "ui"
 AP_CLASSES = ("tap", "hand_pump", "open_well", "other")  # access-point classes (access.capacity_class)
 INFRA = ("water_tower", "storage_tank", "reservoir_covered", "water_works", "reservoir", "spring_box")
 TYPES = (*AP_CLASSES, *INFRA)  # model type codes (chunk files), also the tie-break order
@@ -57,30 +39,3 @@ POP_ZOOMS = {"30s": (3, 8), "3s": (9, 11)}  # population.pmtiles zooms drawn fro
 SMOD_ZOOMS = {"smod": (3, 8)}  # smod.pmtiles (1 km classes; the map overzooms beyond)
 AVAILABILITY = ("functional", "seasonal", "non_functional", "undetermined", "conflicting")
 JMP = ("improved", "unimproved", "surface_water", "undetermined", "conflicting")
-
-
-def first(data: Data, area: Area, path) -> Path:
-    """The area's file, else the world's."""
-    paths = [path(a) for a in (area.name, "world")]
-    return next((p for p in paths if p.is_file()), paths[0])
-
-
-def inputs(data: Data, area: Area) -> dict[str, Path]:
-    pop = data.root / "population"
-    return {
-        "water": first(data, area, lambda a: data.features("merged", a, NAME)),
-        "regions": first(data, area, data.regions),
-        "hrsl": pop / "hrsl" / "hrsl_general-latest.vrt",
-        "names": pop / "worldbank_population.csv",
-        "smod": pop / "ghsl" / "smod" / "GHS_SMOD_E2025_GLOBE_R2023A_54009_1000_V2_0.tif",
-        "ghs_pop": pop / "ghsl" / "pop" / "GHS_POP_E2025_GLOBE_R2023A_4326_30ss_V1_0.tif",
-        "jmp": data.root / "jmp" / "JMP_WASH_HH_2025_by_country.xlsx",
-    }
-
-
-def out(data: Data, area: Area) -> Path:
-    return data.derived(SOURCE) / area.name
-
-
-def cache(data: Data, area: Area) -> Path:
-    return data.derived(SOURCE) / "cache" / area.name

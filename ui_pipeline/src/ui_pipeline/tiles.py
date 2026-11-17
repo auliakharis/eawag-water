@@ -12,7 +12,7 @@ import pandas as pd
 from water_core.utils import atomic
 
 POINT_FIELDS = ["feature_id", "source", "feature_type", "availability", "jmp_class", "potable", "name", "observed",
-                "capacity", "members"]  # fmt: skip
+                "capacity", "members", "photo_check", "photo_refined"]  # fmt: skip
 
 
 def tippecanoe(path: Path, inputs: list[str], *args: str) -> None:
