@@ -2,7 +2,7 @@
 
 A group is a table; `Record` combines the groups every dataset has, a category table adds its type and attributes
 (`DrinkingWater`), and each source adds its own columns (e.g. OSM `matched`). All but the source's own columns are
-shared, so the datasets of different sources concatenate into one table (`dataset.combine`).
+shared, so the datasets of different sources concatenate into one table (`merge_pipeline`).
 """
 
 import pandas as pd
@@ -36,7 +36,8 @@ class Status(Table, group="status"):
     included = Column("bool", "passed every exclusion rule", nullable=False)
     reason = Column("str", "first exclusion rule that fired, e.g. drinking_water=no, lifecycle:disused")
     duplicate_of = Column("str", "feature_id of the representative if this is a duplicate (possibly of another source)")
-    dup_rule = Column("str", "dedup strategy that linked it: contained, overlap_*, near_*m")
+    dup_rule = Column("str", "dedup strategy that linked it: contained, overlap_*, near_*m; across sources "
+                      "cross_source_near_*m[_extra]")  # fmt: skip
 
 
 class Raw(Table, group="source"):

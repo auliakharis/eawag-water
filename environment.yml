@@ -1,6 +1,6 @@
 # Runtime environment of all pipelines (conda-forge only; versions as tested).
 # Cluster: bash slurm/setup_env.sh
-# Local: conda env create -f environment.yml && pip install --no-deps -e water_core -e osm_pipeline
+# Local: conda env create -f environment.yml && pip install --no-deps -e water_core -e osm_pipeline -e merge_pipeline -e ui_pipeline
 name: eawag-water
 channels:
   - conda-forge
@@ -17,6 +17,13 @@ dependencies:
   - pyproj
   - numpy
   - scipy
+  - matplotlib=3.11  # merge_pipeline report
+  - rasterio=1.5  # ui_pipeline: HRSL, population tiles
+  - h3-py=4.5
+  - openpyxl  # ui_pipeline: JMP workbook
+  - pycountry  # ui_pipeline: ISO 3166 alpha-3 -> alpha-2
+  - pillow=12
+  - tippecanoe=2.79
   - pytest=9.1
   - ruff
   - pip

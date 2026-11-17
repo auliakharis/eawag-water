@@ -91,11 +91,11 @@ def test_attributes_resolve_a_survey_record_like_any_source():
     assert DrinkingWater.conform(row(**out)).availability[0] == "functional"
 
 
-def test_combine_deduplicates_across_sources_by_rank():
-    from water_core import dataset, dedup
+def test_match_groups_join_point_sources_only():
+    from water_core.drinking_water import MATCH_GROUP
 
-    osm = row(source="osm", feature_id="osm:node/1", raw='{"a": "1", "b": "2"}')
-    wpdx = row(source="wpdx", feature_id="wpdx:1", raw='{"a": "1"}')  # same place and type
-    out = dataset.combine([osm, wpdx], DrinkingWater, [dedup.Near(5)], sources=["wpdx", "osm"])
-    assert out.duplicate_of[0] == "wpdx:1" and out.duplicate_of.isna()[1]
-    assert out.kept.tolist() == [False, True]
+    assert set(MATCH_GROUP) == set(FeatureType)
+    assert {t for t, g in MATCH_GROUP.items() if g == "point_source"} == {
+        "water_well", "water_point", "water_tap", "drinking_water_point", "spring", "other_with_drinking_water"}  # fmt: skip
+    assert MATCH_GROUP["water_tower"] == "water_tower" and MATCH_GROUP["spring_box"] == "spring_box"
+    assert len(set(MATCH_GROUP.values())) == len(FeatureType) - 5

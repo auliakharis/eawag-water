@@ -5,8 +5,11 @@ dataset, all writing the same schema so they can be combined.
 
 | Folder | Role |
 |---|---|
-| `water_core/` | shared by every pipeline: **`schema`** (the output tables, every column), built with `columns` (`Column`, `Table`, `Marker`) from the vocabularies `drinking_water` (feature types, sources and JMP, potable, availability; `attributes`; dedup rules) and `who` (WHO template); finishing and combining datasets (`dataset`), study areas and data layout (`config`), admin regions (`regions`), duplicate detection (`dedup`), helpers (`utils`) |
+| `water_core/` | shared by every pipeline: **`schema`** (the output tables, every column), built with `columns` (`Column`, `Table`, `Marker`) from the vocabularies `drinking_water` (feature types, sources and JMP, potable, availability; `attributes`; dedup rules) and `who` (WHO template); finishing a dataset (`dataset`), study areas and data layout (`config`), admin regions (`regions`), duplicate detection (`dedup`), helpers (`utils`) |
 | `osm_pipeline/` | OpenStreetMap: rule-based classification of OSM tags; also builds the shared admin regions ([README](osm_pipeline/README.md)) |
+| `merge_pipeline/` | links the sources' datasets into one table, flagging duplicates across sources ([README](merge_pipeline/README.md)) |
+| `ui_pipeline/` | pre-tiles and aggregates the merged table with population (HRSL, GHS-POP), settlement (GHS-SMOD) and JMP for the map: points, hexagons, regions, and the layers (access models v1 and hybrid v2, JMP, context) ([README](ui_pipeline/README.md)) |
+| `ui/` | static map (Vite, MapLibre, PMTiles) reading `ui_pipeline`'s output ([README](ui/README.md)) |
 | `slurm/` | cluster setup and submission, shared by all pipelines; job scripts live in `<pipeline>/slurm/` |
 
 ## Data layout (`$WATER_DATA`)
@@ -14,6 +17,12 @@ dataset, all writing the same schema so they can be combined.
 ```
 derived/regions/<area>.parquet                      admin regions (built by osm_pipeline, used by every source)
 derived/<source>/features/<area>/<category>.parquet  ← the result, one per source
+derived/merged/features/<area>/drinking_water.parquet  every source in one table, cross-source duplicates flagged
+derived/merged/features/<area>/candidates.parquet      cross-source pairs to review (merge_pipeline)
+derived/ui/<area>/                                   tiles and stats of the map (ui_pipeline)
+population/hrsl/                                     HRSL population COGs + VRT (input of ui_pipeline)
+population/ghsl/{smod,pop}/                          GHS-SMOD and GHS-POP 2025 (input of ui_pipeline)
+jmp/JMP_WASH_HH_2025_by_country.xlsx                 JMP 2025 country file (input of ui_pipeline)
 derived/<source>/cache/                              the source's intermediates (safe to delete)
 outputs/<source>/<area>/<category>/                  files for review
 ```
@@ -52,7 +61,9 @@ that class.
 Analysis set: `kept` (= `included` and not a duplicate); for strict drinking water add `potable == "yes"`. Region
 `area_km2` is land area. Duplicates: same-type records contained in / overlapping an area, or within 5 m
 (geodesic); the representative is the area, then the larger one, then the one stating more fields, then the
-smallest id.
+smallest id. Across sources (`merge_pipeline`): a kept record joins the nearest cluster representative of a
+better-ranked source within 10 m (same match group, no chaining through members), else represents one; a second record of one source joins only if it
+agrees with the first (same type, not the same survey day).
 
 ## Adding a dataset
 
@@ -87,8 +98,9 @@ gdf = dataset.finish(gdf, WpdxDrinkingWater, regions.read(area), DEDUP)
 gdf.to_parquet(Data.from_env().features("wpdx", area, NAME))
 ```
 
-Combining sources: `dataset.combine(datasets, DrinkingWater, DEDUP, sources=["wpdx", "osm"])` keeps the shared
-columns and deduplicates across sources, a cluster's representative coming from the source listed first.
+The source pipeline removes its own duplicates (`DEDUP` above, plus any source-specific rule such as older reports
+of one water point) and delivers the world dataset, `derived/<name>/features/world/drinking_water.parquet`.
+`merge_pipeline` picks it up and links it to the other sources; add the source to its rank (`config.SOURCES`).
 
 ## Running on the student cluster
 
@@ -107,6 +119,8 @@ Run from the repo root:
 
 ```bash
 bash slurm/submit.sh osm_pipeline/slurm/pipeline.sbatch   # preflight on the login node, then submit
+bash slurm/submit.sh merge_pipeline/slurm/pipeline.sbatch  # once the sources' datasets are in place
+bash slurm/submit.sh ui_pipeline/slurm/pipeline.sbatch     # once the merged table is in place
 squeue --me                        # logs/<job>-<id>.out; max 1 running + 2 queued jobs per node
 ```
 
@@ -117,7 +131,7 @@ a missing file or full disk costs seconds, not hours. Check your budget with `co
 
 ```bash
 conda env create -f environment.yml && conda activate eawag-water
-pip install --no-deps -e water_core -e osm_pipeline
+pip install --no-deps -e water_core -e osm_pipeline -e merge_pipeline -e ui_pipeline
 export WATER_DATA=/path/to/data    # holds the extracts and land-polygons/
 pytest && ruff format . && ruff check .    # pytest.ini: tests run from source, no install needed
 ```

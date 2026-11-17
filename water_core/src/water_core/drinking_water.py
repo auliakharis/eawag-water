@@ -1,5 +1,5 @@
 """Drinking-water vocabularies shared by all sources: feature types, stated sources, the standards they map to (JMP 2017
-service ladder, WHO system template), and the duplicate rules. The table built from them: `schema.DrinkingWater`.
+service ladder, WHO system template), and the duplicate rules within and across sources. The table built from them: `schema.DrinkingWater`.
 
 The rule: standard columns (`jmp_*`, `who_*`) hold only standard values or a `Marker`. `feature_type` is our own
 object taxonomy, since neither standard classifies objects. Standard values come from two places, resolved here for
@@ -96,6 +96,13 @@ class FeatureType(StrEnum):
     spring_box = auto(), I, "structure protecting a spring", Source.protected_spring, ()
     storage_tank = auto(), I, "tank holding water", None, (Who.D_6,)
     reservoir = auto(), I, "open water reservoir", None, (Who.S_5,)
+
+
+# cross-source matching: the types one point water source gets in different datasets (a WPdx well is an OSM
+# water_point); every other type is its own group
+POINT_SOURCE = (FeatureType.water_well, FeatureType.water_point, FeatureType.water_tap,
+                FeatureType.drinking_water_point, FeatureType.spring, FeatureType.other_with_drinking_water)  # fmt: skip
+MATCH_GROUP = {t.value: "point_source" if t in POINT_SOURCE else t.value for t in FeatureType}
 
 
 class Potable(StrEnum):
