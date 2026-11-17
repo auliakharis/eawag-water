@@ -349,11 +349,57 @@ function popup(f: MapGeoJSONFeature, e: MapMouseEvent) {
   const row = (k: string, v: unknown) => (v === undefined || v === "" ? "" : `<tr><th>${k}</th><td>${typeof v === "string" ? label(v) : v}</td></tr>`);
   const members = p.members ? String(p.members).split(";") : [];
   const memberHtml = members.length ? `<div class="members"><b>Merged duplicates (${members.length})</b>${members.map((m) => `<div>${osmLink(m)}</div>`).join("")}</div>` : "";
+  const mwater = [id, ...members].filter((m) => m.startsWith("mwater:"));
   const html = `<div class="pop"><h4>${p.name ? String(p.name).replace(/</g, "&lt;") : label(String(p.feature_type))}</h4>
     <div class="pid">${osmLink(id)}</div><table>
     ${row("type", p.feature_type)}${row("source", p.source)}${row("availability", p.availability)}${row("JMP class", p.jmp_class)}
-    ${row("potable", p.potable)}${row("observed", p.observed)}${row("capacity (assumed)", p.capacity)}</table>${memberHtml}</div>`;
-  new maplibregl.Popup({ maxWidth: "320px" }).setLngLat(e.lngLat).setHTML(html).addTo(map);
+    ${row("potable", p.potable)}${row("observed", p.observed)}${row("capacity (assumed)", p.capacity)}</table>${memberHtml}
+    ${mwater.length ? `<div class="vlm muted">Photo check…</div>` : ""}</div>`;
+  const pop = new maplibregl.Popup({ maxWidth: "320px" }).setLngLat(e.lngLat).setHTML(html).addTo(map);
+  if (mwater.length) vlmFor(mwater).then((hit) => {
+    const box = pop.getElement()?.querySelector(".vlm");
+    if (box) box.outerHTML = hit ? vlmHtml(hit[0], hit[1], hit[0] !== id) : `<div class="vlm muted">No photo check for this point.</div>`;
+  });
+}
+
+// VLM photo checks (scripts/vlm_shards.py): vlm/<first 2 chars of the mWater _id>.json, fetched on the first click
+type Vlm = {
+  img?: string; shows?: string; shows_conf?: number; shows_2nd?: string; shows_2nd_conf?: number; photo_ok?: boolean;
+  legit?: boolean; subtype?: string; subtype_ok?: string; confidence?: string; reason?: string; model?: string; checked?: string;
+};
+const vlmShards = new Map<string, Promise<Record<string, Vlm>>>();
+const vlmShard = (key: string) => {
+  let s = vlmShards.get(key);
+  if (!s) {
+    s = fetch(new URL(`vlm/${key}.json`, document.baseURI).href).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+    vlmShards.set(key, s);
+  }
+  return s;
+};
+async function vlmFor(ids: string[]): Promise<[string, Vlm] | undefined> {
+  for (const fid of ids) {
+    const _id = fid.slice("mwater:".length);
+    const v = (await vlmShard(_id.slice(0, 2).toLowerCase()))[_id];
+    if (v) return [fid, v];
+  }
+  return undefined;
+}
+const esc = (s: unknown) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+const pct = (x?: number) => (x === undefined ? "" : ` (${Math.round(x * 100)}%)`);
+function vlmHtml(fid: string, v: Vlm, viaMember: boolean) {
+  const img = v.img && /^[0-9a-f]+$/i.test(v.img) ? `https://api.mwater.co/v3/images/${v.img}` : v.img;
+  const sized = (h: number) => (img!.includes("?") ? img! : `${img}?h=${h}`);
+  const tr = (k: string, val?: string) => (val ? `<tr><th>${k}</th><td>${val}</td></tr>` : "");
+  const verdict = v.legit === undefined ? "" : `<span class="badge ${v.legit ? "ok" : "bad"}">${v.legit ? "legit" : "suspicious"}</span>`;
+  return `<div class="vlm"><b>Photo check</b> ${verdict}
+    ${img ? `<a href="${esc(sized(1280))}" target="_blank" rel="noopener"><img src="${esc(sized(320))}" alt="mWater photo" loading="lazy"></a>` : ""}
+    <table>${tr("shows", v.shows && esc(v.shows) + pct(v.shows_conf))}
+    ${tr("2nd guess", v.shows_2nd && v.shows_2nd_conf ? esc(v.shows_2nd) + pct(v.shows_2nd_conf) : undefined)}
+    ${tr("valid photo", v.photo_ok === undefined ? undefined : v.photo_ok ? "yes" : "no")}
+    ${tr("subtype matches", v.subtype_ok && esc(v.subtype_ok) + (v.subtype ? ` (${esc(v.subtype)})` : ""))}
+    ${tr("confidence", v.confidence && esc(v.confidence))}</table>
+    ${v.reason ? `<p class="reason">${esc(v.reason)}</p>` : ""}
+    <div class="muted">${[v.model?.split("/").pop(), v.checked, viaMember ? fid : ""].filter(Boolean).map((x) => (x === fid ? `via ${esc(x)}` : esc(x))).join(" · ")}</div></div>`;
 }
 
 function wireControls() {

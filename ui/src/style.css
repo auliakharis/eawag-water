@@ -140,6 +140,13 @@ details.sec .assume { padding: 4px 0 0; }
 .pop table { border-collapse: collapse; font-size: 12px; }
 .pop th { text-align: left; color: var(--muted); font-weight: 500; padding: 1px 10px 1px 0; }
 .members { margin-top: 6px; font-size: 12px; border-top: 1px solid var(--line); padding-top: 4px; }
+.vlm { margin-top: 6px; font-size: 12px; border-top: 1px solid var(--line); padding-top: 4px; }
+.vlm img { display: block; width: 100%; max-height: 220px; object-fit: cover; border-radius: 4px; margin: 4px 0; background: var(--line); }
+.vlm .reason { margin: 4px 0; line-height: 1.35; }
+.vlm .muted, .vlm.muted { color: var(--muted); }
+.vlm .badge { display: inline-block; padding: 0 6px; border-radius: 8px; font-size: 11px; font-weight: 600; }
+.vlm .badge.ok { background: #dcfce7; color: #166534; }
+.vlm .badge.bad { background: #fee2e2; color: #991b1b; }
 a { color: #2563eb; }
 
 /* map type and overlays (bottom left of the map) */
