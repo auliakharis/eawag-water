@@ -1,4 +1,5 @@
-"""Every source's dataset of the area -> `match.combine` -> merged GeoParquet, candidate pairs, report."""
+"""Every source's dataset of the area -> `match.combine` -> photo checks (`photos.apply`) -> merged GeoParquet,
+candidate pairs, report."""
 
 import logging
 from pathlib import Path
@@ -10,7 +11,8 @@ from water_core.drinking_water import NAME
 from water_core.schema import DrinkingWater
 from water_core.utils import atomic, timed
 
-from . import config, match, report
+from . import config, match, photos, report
+from .schema import Merged
 
 log = logging.getLogger(__name__)
 
@@ -38,6 +40,13 @@ def run(data: Data, area: Area) -> Path:
     with timed("match"):
         merged, candidates = match.combine(datasets, config.SOURCES, config.NEAR_M, config.CANDIDATE_M)
     assert len(merged) == sum(map(len, datasets))
+    if (csv := config.photos(data)).is_file():
+        with timed("photos"):
+            merged = photos.apply(merged, photos.read(csv), config.PHOTO_MIN_CONF)
+    else:
+        log.warning("no photo checks (%s): photo columns empty", csv)
+        merged = photos.apply(merged, photos.read_empty(), config.PHOTO_MIN_CONF)
+    merged = Merged.conform(merged)
     path = data.features(config.SOURCE, area.name, NAME)
     for frame, p in ((merged, path), (candidates, path.with_name("candidates.parquet"))):
         with atomic(p) as tmp:
