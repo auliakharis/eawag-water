@@ -35,15 +35,7 @@
         <h3>Overlays</h3>
         <label class="row"><input type="checkbox" id="lyr-points" checked /> Water points</label>
         <div class="ovl-settings" data-for="lyr-points">
-          <label class="row">Colour by
-            <select id="color-by">
-              <option value="availability">availability</option>
-              <option value="feature_type">type</option>
-              <option value="jmp_class">JMP class</option>
-              <option value="source">source</option>
-            </select>
-          </label>
-          <div id="filters"></div>
+          <button class="link" id="points-settings-link">Colour and filters: layer Mapped water points ›</button>
         </div>
         <label class="row"><input type="checkbox" id="lyr-admin" checked /> Admin boundaries</label>
       </div>
@@ -60,10 +52,27 @@
         <label class="row" id="radius-row" hidden>Radius <input type="range" id="radius" min="1" max="50" step="1" value="10" /> <b id="radius-km">10 km</b></label>
       </div>
       <section id="stats"></section>
+      <section id="point" hidden aria-label="Water point"></section>
     </aside>
 
     <!-- settings of one layer, moved under it while it is active -->
     <div id="layer-settings" hidden>
+      <details class="lset" data-layer="points" data-key="points-filters" open>
+        <summary>Water points: colour and filters <span class="count" id="points-filtered"></span></summary>
+        <label class="row lset-row">Colour by
+          <select id="color-by">
+            <option value="availability">availability</option>
+            <option value="feature_type">type</option>
+            <option value="jmp_class">JMP class</option>
+            <option value="photo_check">photo check</option>
+            <option value="source">source</option>
+          </select>
+        </label>
+        <div id="filters"></div>
+        <p class="lset-text">The points show from zoom 8 (also under the other layers); the filters apply to them, not
+          to the hexagons and regions, which count every kept point.</p>
+        <button class="link" id="filters-reset">Show all points</button>
+      </details>
       <details class="lset" data-layer="legacy" data-key="v1-assumptions">
         <summary>Assumptions <span class="count" id="assumptions-changed"></span></summary>
         <table id="assumptions" class="assume"></table>

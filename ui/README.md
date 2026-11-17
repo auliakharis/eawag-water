@@ -22,7 +22,9 @@ Three areas, each with one job; both side panels collapse (the map takes their p
 - **Left panel: what the map shows.** One layer at a time from the catalogue (`regions.json` → `meta.layers`, see
   [../ui_pipeline/README.md](../ui_pipeline/README.md#layers-catalogpy)), in two groups: **Models & estimates**
   (ours, combining datasets: hybrid v2, nearest point v1, points per person, HRSL vs GHS-POP; each lists its inputs)
-  and **Data** (existing datasets as published: mapped water points, JMP 2025, HRSL, GHS-POP, GHS-SMOD; each lists
+  and **Data** (existing datasets as published: mapped water points (its card: the points' colour by availability,
+  type, JMP class, photo check or source, and filters on each, e.g. only functional points, or points with a verified
+  photo), JMP 2025, HRSL, GHS-POP, GHS-SMOD; each lists
   source and resolution). Only the active layer opens a card: metric, scenario (if any), the levels **that metric
   is defined at** (native raster; hexagons: `hex.pmtiles`, H3 res 4 / 5 / 6 up to z5 / z7 / z8, fading out by z9;
   admin 1 / countries: `regions.pmtiles` coloured by feature-state from `regions.json`; JMP and the hybrid's at least
@@ -31,10 +33,11 @@ Three areas, each with one job; both side panels collapse (the map takes their p
   the layer itself, so nothing covers them.
 - **On the map: the Layers button** (bottom left, as in Google Maps): map type (Map: OpenFreeMap Positron;
   Satellite: Esri World Imagery; Terrain: OpenTopoMap, whose own labels replace the basemap's) and overlays, each with
-  its settings shown only while it is on: water points (`water.pmtiles`, from z8; colour by availability, type, JMP
-  class or source; filters; a click shows the attributes, the OSM link and merged duplicates), admin boundaries.
+  its settings shown only while it is on: water points (`water.pmtiles`, from z8; their colour and filters are in the card of the layer
+  **Mapped water points**; a click opens the point in the right panel, see below), admin boundaries.
   Legend top left, zoom top right; bottom right a compass while the map is rotated or tilted (ctrl + drag; a click
   turns it back north and flat).
+- **Right panel, point view:** a click on a water point shows it here in place of the statistics (`point.ts`; the point ringed on the map): attributes, location links, merged duplicates and, for mWater records or points merged with one, the photo (loaded from mWater, not stored) and its check by a vision-language model (`data/vlm/`, `vlm.ts`); a type or JMP class the merge filled from the photo is marked "from photo" (`photo_refined`). Back button, Esc or a click beside the points returns to the statistics, keeping the selection.
 - **Right panel: the selection and its statistics.** Admin region (click a country, adm1 from zoom 5, shift-click
   adds) or radius; headline value of the active metric (or why it is not defined for this selection); **access
   estimates compared** (models and JMP, badged; JMP's own urban / rural on its row; below country level the hybrid's
@@ -58,7 +61,7 @@ SVG (`charts.ts`). All basemaps are keyless; mind their usage terms (Esri World 
 
 | File | Role |
 |---|---|
-| `src/main.ts` | map, controls, selection, popups |
+| `src/main.ts` | map, controls, selection, point view |
 | `src/catalog.ts` | the layer catalogue: metric values, MapLibre expressions, colours, formats |
 | `src/layers.ts` | sources and layers (hexagon / region choropleths, overlays, selection) |
 | `src/data.ts` | `regions.json`, chunks of a selection, worker calls |
@@ -67,4 +70,6 @@ SVG (`charts.ts`). All basemaps are keyless; mind their usage terms (Esri World 
 | `src/stats.ts` | stats panel (comparison table, ladder, ranking, details), open state of the sections, CSV |
 | `src/charts.ts` | SVG charts: ladder bar, distance curve, ranking |
 | `scripts/verify.ts` | TS model vs `regions.json` (`node --experimental-strip-types scripts/verify.ts <data> RW,KE,SZ lng,lat,km`) |
+| `src/point.ts` | the point view (right panel) |
+| `src/vlm.ts` | photo checks of a clicked point: `data/vlm/<shard>.json` lookup, their section of the point view |
 | `src/vocab.ts` | attribute values and colours |

@@ -5,7 +5,7 @@ import type { ExpressionSpecification, FilterSpecification, Map as MlMap } from 
 import type { FeatureCollection } from "geojson";
 import { color, expr, numeric, stateValue, type Layer, type Metric } from "./catalog";
 import { dataUrl } from "./data";
-import { COLORS } from "./vocab";
+import { COLORS, MISSING } from "./vocab";
 
 export const HEX_FADE: [number, number] = [7.5, 9]; // hexagons fade out, points in
 export const CHORO = ["hex", "choro-countries", "choro-adm1"];
@@ -34,14 +34,17 @@ export function setBasemap(map: MlMap, id: string) {
 
 export const hexOpacity = (max: number): ExpressionSpecification => ["interpolate", ["linear"], ["zoom"], HEX_FADE[0], max, HEX_FADE[1], 0];
 
+// a point's value of attr; a property the point lacks (no photo check) reads as MISSING[attr]
+const prop = (attr: string): ExpressionSpecification => (MISSING[attr] ? ["coalesce", ["get", attr], MISSING[attr]] : ["get", attr]);
+
 export function pointColor(attr: string): ExpressionSpecification {
   const pairs = Object.entries(COLORS[attr]).flat();
-  return ["match", ["get", attr], ...pairs, "#9ca3af"] as unknown as ExpressionSpecification;
+  return ["match", prop(attr), ...pairs, "#9ca3af"] as unknown as ExpressionSpecification;
 }
 
 export function pointFilter(selected: Record<string, Set<string>>): FilterSpecification {
   return ["all", ...Object.entries(selected).map(
-    ([attr, values]) => ["in", ["get", attr], ["literal", [...values]]] as ExpressionSpecification,
+    ([attr, values]) => ["in", prop(attr), ["literal", [...values]]] as ExpressionSpecification,
   )] as FilterSpecification;
 }
 
@@ -105,6 +108,9 @@ export function addLayers(map: MlMap, catalog: Layer[]) {
   map.addLayer({ id: "radius-fill", type: "fill", source: "radius", filter: ["==", ["geometry-type"], "Polygon"], paint: { "fill-color": "#f97316", "fill-opacity": 0.1 } });
   map.addLayer({ id: "radius-line", type: "line", source: "radius", filter: ["==", ["geometry-type"], "Polygon"], paint: { "line-color": "#ea580c", "line-width": 2, "line-dasharray": [2, 1] } });
   map.addLayer({ id: "radius-center", type: "circle", source: "radius", filter: ["==", ["geometry-type"], "Point"], paint: { "circle-radius": 5, "circle-color": "#ea580c", "circle-stroke-color": "#fff", "circle-stroke-width": 2 } });
+  // the water point shown in the right panel
+  map.addSource("point-sel", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+  map.addLayer({ id: "point-sel", type: "circle", source: "point-sel", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 8, 6, 16, 12], "circle-color": "rgba(0, 0, 0, 0)", "circle-stroke-color": "#ea580c", "circle-stroke-width": 3 } });
 }
 
 export function circle(lng: number, lat: number, km: number): FeatureCollection {

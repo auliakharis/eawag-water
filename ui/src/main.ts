@@ -7,10 +7,12 @@ import { addLayers, BASEMAPS, circle, CHORO, HEX_FADE, hexOpacity, nativeId, pai
 import type { Assumptions } from "./model";
 import { infraTypes, render, restoreOpen, saveOpen, type Selection, type View } from "./stats";
 import { AVAILABILITY, COLORS, colorOf, INFRASTRUCTURE, label } from "./vocab";
+import { pointHtml, type Props } from "./point";
+import { checksOf, model, wireImages } from "./vlm";
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const STYLE = "https://tiles.openfreemap.org/styles/positron";
-const FILTERS: Record<string, string> = { source: "Source", feature_type: "Feature type", availability: "Availability", jmp_class: "JMP class" };
+const FILTERS: Record<string, string> = { availability: "Availability", jmp_class: "JMP class", feature_type: "Feature type", photo_check: "Photo check", source: "Source" };
 
 const state = {
   layer: "hybrid",
@@ -70,7 +72,7 @@ function buildLayerList() {
       <div class="lctl" data-for="${l.id}"></div>`).join("")}</div>`).join("");
   $("layer-list").addEventListener("change", (e) => {
     const t = e.target as HTMLInputElement | HTMLSelectElement;
-    if (t.name === "layer") { state.layer = t.value; layerControls(); applyLayer(); updateStats(); }
+    if (t.name === "layer") pickLayer(t.value);
     else if (t.dataset.k === "metric") { state.metric[state.layer] = t.value; layerControls(); applyLayer(); updateStats(); }
   });
   $("layer-list").addEventListener("input", (e) => {
@@ -137,7 +139,8 @@ function applyLayer() {
 
 // ---- point filters
 function filterValues(regions: Regions): Record<string, string[]> {
-  return { source: regions.meta.sources, feature_type: Object.keys(COLORS.feature_type), availability: AVAILABILITY, jmp_class: Object.keys(COLORS.jmp_class) };
+  const all: Record<string, string[]> = { source: regions.meta.sources, feature_type: Object.keys(COLORS.feature_type), availability: AVAILABILITY, jmp_class: Object.keys(COLORS.jmp_class), photo_check: Object.keys(COLORS.photo_check) };
+  return Object.fromEntries(Object.keys(FILTERS).map((k) => [k, all[k]]));
 }
 
 function buildFilters(regions: Regions) {
@@ -172,6 +175,26 @@ function applyFilters() {
     const el = document.querySelector<HTMLElement>(`[data-count="${attr}"]`);
     if (el) el.textContent = set.size === all[attr].length ? "" : `${set.size}/${all[attr].length}`;
   }
+  const narrowed = Object.entries(state.filters).filter(([attr, set]) => set.size < all[attr].length).length;
+  $("points-filtered").textContent = narrowed ? `${narrowed} filter${narrowed > 1 ? "s" : ""}` : "";
+  $("filters-reset").hidden = !narrowed;
+}
+
+function resetFilters() {
+  for (const [attr, values] of Object.entries(filterValues(data))) state.filters[attr] = new Set(values);
+  $("filters").querySelectorAll<HTMLInputElement>("input[data-attr]").forEach((i) => (i.checked = true));
+  applyFilters();
+}
+
+// the water points layer: its card holds the points' colour and filters; choosing it also shows the points
+function pickLayer(id: string) {
+  state.layer = id;
+  $("layer-list").querySelectorAll<HTMLInputElement>('input[name="layer"]').forEach((i) => (i.checked = i.value === id));
+  if (id === "points" && !$<HTMLInputElement>("lyr-points").checked) {
+    $<HTMLInputElement>("lyr-points").checked = true;
+    $("lyr-points").dispatchEvent(new Event("change"));
+  }
+  layerControls(); applyLayer(); updateStats();
 }
 
 function legend() {
@@ -339,21 +362,47 @@ function select() {
   updateStats();
 }
 
-function popup(f: MapGeoJSONFeature, e: MapMouseEvent) {
-  const p = f.properties as Record<string, string | number | undefined>;
-  const id = String(p.feature_id ?? "");
-  const osmLink = (x: string) => {
-    const o = x.match(/^osm:(node|way|relation)\/(\d+)$/);
-    return o ? `<a href="https://www.openstreetmap.org/${o[1]}/${o[2]}" target="_blank" rel="noopener">${x}</a>` : `<code>${x}</code>`;
+// the point view: a clicked water point in the right panel, in place of the statistics
+let pointSeq = 0; // a later click wins while an earlier one still waits for its photo checks
+
+async function showPoint(f: MapGeoJSONFeature) {
+  const p = f.properties as Props;
+  const lngLat = (f.geometry as GeoJSON.Point).coordinates.slice(0, 2) as [number, number];
+  const seq = ++pointSeq;
+  const el = $("point");
+  const back = $("stats").querySelector("h2")?.textContent?.trim() || "Statistics";
+  const draw = (checks?: Awaited<ReturnType<typeof checksOf>>, by?: string) => {
+    el.innerHTML = pointHtml(p, lngLat, back, checks, by);
+    $("point-back").onclick = closePoint;
+    wireImages(el);
   };
-  const row = (k: string, v: unknown) => (v === undefined || v === "" ? "" : `<tr><th>${k}</th><td>${typeof v === "string" ? label(v) : v}</td></tr>`);
-  const members = p.members ? String(p.members).split(";") : [];
-  const memberHtml = members.length ? `<div class="members"><b>Merged duplicates (${members.length})</b>${members.map((m) => `<div>${osmLink(m)}</div>`).join("")}</div>` : "";
-  const html = `<div class="pop"><h4>${p.name ? String(p.name).replace(/</g, "&lt;") : label(String(p.feature_type))}</h4>
-    <div class="pid">${osmLink(id)}</div><table>
-    ${row("type", p.feature_type)}${row("source", p.source)}${row("availability", p.availability)}${row("JMP class", p.jmp_class)}
-    ${row("potable", p.potable)}${row("observed", p.observed)}${row("capacity (assumed)", p.capacity)}</table>${memberHtml}</div>`;
-  new maplibregl.Popup({ maxWidth: "320px" }).setLngLat(e.lngLat).setHTML(html).addTo(map);
+  draw();
+  el.hidden = false;
+  document.body.classList.add("point-open");
+  $("right").scrollTop = 0;
+  if (document.body.classList.contains("no-right")) side("right");
+  map.getSource<maplibregl.GeoJSONSource>("point-sel")!.setData({ type: "Feature", properties: {}, geometry: { type: "Point", coordinates: lngLat } });
+  const checks = await checksOf(String(p.feature_id ?? "")).catch(() => []);
+  if (seq !== pointSeq) return;
+  draw(checks, await model());
+}
+
+function closePoint() {
+  if ($("point").hidden) return;
+  ++pointSeq;
+  $("point").hidden = true;
+  $("point").innerHTML = "";
+  document.body.classList.remove("point-open");
+  map.getSource<maplibregl.GeoJSONSource>("point-sel")!.setData({ type: "FeatureCollection", features: [] });
+}
+
+// the side panels; the map follows their size
+function side(k: "left" | "right") {
+  const off = document.body.classList.toggle(`no-${k}`);
+  const b = $(`toggle-${k}`);
+  b.textContent = (k === "left") === off ? "›" : "‹";
+  b.title = `${off ? "Show" : "Hide"} the ${k === "left" ? "layer panel" : "statistics"}`;
+  b.setAttribute("aria-label", b.title);
 }
 
 function wireControls() {
@@ -382,16 +431,16 @@ function wireControls() {
   };
   $("basemaps").addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest("button"); if (b) pickBase(b.dataset.v!); });
   pickBase(state.basemap);
-  // the side panels; the map follows their size
-  const side = (k: "left" | "right") => {
-    const off = document.body.classList.toggle(`no-${k}`);
-    const b = $(`toggle-${k}`);
-    b.textContent = (k === "left") === off ? "›" : "‹";
-    b.title = `${off ? "Show" : "Hide"} the ${k === "left" ? "layer panel" : "statistics"}`;
-    b.setAttribute("aria-label", b.title);
-  };
   $("toggle-left").onclick = () => side("left");
   $("toggle-right").onclick = () => side("right");
+  $("filters-reset").onclick = resetFilters;
+  $("points-settings-link").onclick = () => {
+    $("overlays-menu").hidden = true;
+    if (document.body.classList.contains("no-left")) side("left");
+    pickLayer("points");
+    document.querySelector('.lset[data-layer="points"]')?.scrollIntoView({ block: "nearest" });
+  };
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closePoint(); });
   if (window.innerWidth < 640) side("left");
   new ResizeObserver(() => map.resize()).observe($("map"));
   $<HTMLSelectElement>("color-by").onchange = (e) => { state.colorBy = (e.target as HTMLSelectElement).value; map.setPaintProperty("points", "circle-color", pointColor(state.colorBy)); legend(); };
@@ -465,7 +514,8 @@ function onClick(e: MapMouseEvent) {
   const pts = map.getLayoutProperty("points", "visibility") !== "none" && map.getZoom() >= HEX_FADE[0] + 0.5
     ? map.queryRenderedFeatures([[e.point.x - 4, e.point.y - 4], [e.point.x + 4, e.point.y + 4]], { layers: ["points"] })
     : [];
-  if (pts.length) return popup(pts[0], e);
+  if (pts.length) return void showPoint(pts[0]);
+  if (!$("point").hidden) return closePoint(); // a click beside the points closes the point view, keeps the selection
   if (state.mode === "radius") {
     state.center = [e.lngLat.lng, e.lngLat.lat];
     return select();

@@ -36,7 +36,10 @@ export const COLORS: Record<string, Palette> = {
     reservoir: "#78716c",
   },
   source: { osm: "#7c3aed", wpdx: "#0891b2", mwater: "#ea580c" },
+  // photo checks of mWater records (merge_pipeline.photos), on the point they show; no_photo: the tiles have none
+  photo_check: { verified: "#16a34a", flagged: "#dc2626", no_photo: "#d1d5db" },
 };
+export const MISSING: Record<string, string> = { photo_check: "no_photo" }; // value of a point without the property
 
 export const INFRASTRUCTURE = new Set(["water_works", "water_tower", "reservoir_covered", "spring_box", "storage_tank", "reservoir"]);
 
