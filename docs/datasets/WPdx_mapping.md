@@ -1,216 +1,177 @@
-# WPdx → OSmWater: Basic conversion and provisional harmonization
+# WPdx → common OSM/mWater mapping
 
-## Current scope
+The shared-schema conversion is `scripts/wpdx_mapping.py`, called by the existing
+`scripts/convert_wpdx.py`. `water_core` owns the types, allowed values, WHO code
+format and source resolver. The screenshot's required attributes use markers
+(`undetermined`, `conflicting`, `not_applicable`), not NULL. A marker fills the
+schema without establishing additional knowledge.
 
-`scripts/convert_wpdx.py` reuses the Steps 1–5 pipeline for Basic and WPdx+.
-Without `--output` it retains the original inspection workflow. With `--output`
-it applies the reviewed conservative mappings, serializes original attributes and
-rules, constructs WGS84 Points, exports WKB GeoParquet, and validates the actual
-file. `layer='access_point'` is applied; potability and WHO classifications are
-unresolved. The first integration artifact is `data/processed/wpdx_basic.parquet`.
+- [Schema-shaped field documentation](WPdx_schema.md): every field, meaning,
+  requirement, exact vocabulary and measured WPdx fill/support rate.
+- [Before/after audit](WPdx_mapping_audit.md): counts for all 29 fields. Complete
+  rules/reasons/confidence and unresolved combinations are in `outputs/wpdx_mapping/`.
+- Notebook: `notebooks/explore_wpdx_basic.ipynb`.
 
-## Run
-
-From the repository root, using the existing DuckDB 2.0.0 environment:
+## Reproduce
 
 ```bash
-source .venv/bin/activate
-python scripts/convert_wpdx.py \
+.venv/bin/python scripts/convert_wpdx.py \
   --input data/raw/wpdx/wpdx_basic_global.csv \
-  --reference data/reference/osm_world_drinking_water.parquet \
-  --output data/processed/wpdx_basic.parquet \
+  --output data/wpdx_basic.parquet \
+  --regions /work/courses/dslab/team-02/aulia/eawag-water/data/world.parquet \
   --report docs/datasets/WPdx_validation.md
-# Original WPdx+ sample workflow (default input):
-python scripts/convert_wpdx.py
-# Focused regression tests:
-python -m unittest discover -s tests -v
+.venv/bin/python scripts/audit_wpdx.py
+.venv/bin/python -m unittest discover -s tests -v
 ```
 
-Relative paths resolve against the repository root; absolute paths also work.
-No dependencies or extensions were added. The CLI prints completeness, identifier
-profiles, coordinate rejection reasons, schema/value validation, and five records.
-For inspection, call `build_pipeline(con, input_path, reference_path)` with an open
-DuckDB connection, then query `wpdx_transformed` or `wpdx_rejected`. The export
-path uses `harmonize(con)` to produce `wpdx_export`; `wpdx_exported` reads the
-written file. Existing output files are refused to prevent accidental overwrite;
-choose another output name for a rerun. CLI processing uses a 2 GB DuckDB memory
-limit and two threads; tables and joins can spill to disk. No full dataset enters
-Python or pandas.
+The converter refuses an existing output: use a new output path for another run,
+and pass it as `--after` to the audit. `data/processed/wpdx_basic.parquet` remains
+the original before-baseline; it is not overwritten. Legacy v1 exports are now
+rejected because they violate the production contract. Without `--output`, the original
+WPdx+ sample inspection still works. No OSM/mWater pipeline was changed.
 
-## Actual Basic export inspected
+DuckDB processes the CSV and export. Only distinct source/technology/status
+combinations are classified in Python. Region assignment reuses
+`water_core.regions.assign`, one country at a time, with the supplied shared
+world-region file, with a global polygon order and no stated-country restriction.
+Every exported record also passes production `Table.conform` in bounded batches.
+No full WPdx table is loaded into pandas.
 
-Local file: `data/raw/wpdx/wpdx_basic_global.csv` (666,296,233 bytes).
-These are measurements of this local export, not a claim of complete global coverage.
+## Identity, raw data and dates
 
-| Check | Result |
-|---|---:|
-| Records / columns | 838,209 / 52 |
-| Distinct cleaned country names | 84 |
-| Valid / rejected coordinates | 838,209 / 0 |
-| Missing latitude / longitude / observation date | 0 / 0 / 0 |
-| Missing water_source_clean | 107,710 |
-| Missing water_tech_clean | 242,348 |
-| Missing broad technology category | 248,003 |
-| Missing status_clean / clean_country_name | 0 / 0 |
-| Missing clean_adm1 / contributor source | 17 / 5,664 |
+`source='wpdx'`; `feature_id='wpdx:'+row_id`, preserving the original text,
+including commas. `row_id` is complete and unique in this snapshot; stability
+across exports and physical-facility identity remain unverified. `activity_id`
+is contributor-provided and is missing/repeated; it is not a global key.
+For WPdx+ a complete unique `wpdx_id` is preferred; repeated location identifiers
+need a separate observation key. `raw` contains only non-null original survey
+`#` fields, excluding processing outputs `#converted`, `#pay_clean` and
+`#subjective_quality_clean`. Unhashed WPdx+ exports use the corresponding original
+survey fields. This makes the number of stated fields useful for duplicate priority.
+`wpdx_record` preserves the complete CSV row, including derived values, identifiers
+and nulls. Applied rules and their evidence are JSON in `evidence`.
+`matched` is OSM-only and is absent. `scripts/wpdx_schema.py` declares the WPdx
+extension: 28 shared production columns plus `wpdx_record`, in group order.
 
-The file has `#lat_deg`, `#lon_deg`, `#report_date`, `#activity_id`, etc., and
-`water_tech_category` rather than WPdx+'s `_water_tech_category`. Normalization
-removes one leading `#` and aliases `water_tech_category` to
-`_water_tech_category`. Colliding aliases fail explicitly. No other names are
-guessed. Cleaned source, technology, status, and administrative fields reuse the
-existing pipeline. Absent relevant fields are reported and represented as NULL;
-absent coordinates reject the affected records.
+`observed` is the parsed ISO report date. Installation year is not substituted.
+Old dates are retained: `1900-01-01` is flagged as a suspected placeholder, and
+other pre-2000 dates require provenance review. Syntax alone cannot establish
+historical authenticity. No unverified year correction is applied. The notebook
+zooms its timeline to the main date range and separately displays older records.
 
-The original headers and all attributes remain in `wpdx_original`. Dates and IDs
-are ingested as VARCHAR. For example, `2008 Dec 15 12:00:00 AM` stays exactly that
-string. Empty or whitespace-only fields normalize to NULL; nonempty values are
-unchanged. Coordinate conversion uses TRY_CAST, finite checks, and inclusive
-latitude [-90,90] / longitude [-180,180] ranges. Rejected records remain queryable
-with per-axis reasons: missing, nonnumeric, non-finite, or out-of-range.
+## Source and technology rules
 
-### Identifier decision
+Rules use exact labels, not arbitrary substring matching. Original and cleaned
+statements go through `water_core.drinking_water.attributes` and its refinement /
+conflict logic. The full combinations, counts and applied rules are exported by
+the audit. `facility_type` is a cross-check, never copied as JMP class.
 
-| Candidate | Missing | Distinct non-null | Repeated non-null entries beyond distinct count | Decision |
-|---|---:|---:|---:|---|
-| wpdx_id | Absent | — | — | Not available in Basic |
-| activity_id | 305,248 | 370,128 | 162,833 | Unsuitable as a unique record key |
-| row_id | 0 | 838,209 | 0 | Provisional Basic export record ID |
-| location_id | Absent | — | — | Not available in Basic |
+| WPdx evidence | Common object / JMP treatment | WHO component evidence |
+|---|---|---|
+| Borehole/tubewell | water_well; borehole / improved | S.2; I.6, as defined by the shared Source vocabulary |
+| Protected/unprotected well | water_well; corresponding source / improved or unimproved | S.2; I.5 only for protected well |
+| Undefined well | water_well; protection remains undetermined | S.2; a pump does not prove protection |
+| Exact original Protected Hand Dug Well | Refines a generic well to protected_well | S.2; I.5 |
+| Protected/unprotected spring | spring; corresponding source and class | S.3; I.4 only for protected spring |
+| Rainwater | water_point; rainwater / improved | S.1; I.1 only with exact roof-collection evidence |
+| Surface water | water_point; surface_water / surface_water | S.4/S.5, refined by exact river/stream versus lake/pond labels |
+| Piped water | water_point; piped / improved | D.4/D.5; no invented treatment or public-access proof |
+| Explicit public tapstand/public outlet | water_tap; public_tap when unambiguous | D.4/D.5 |
+| Source plus tapstand | The object can be water_tap; different source statements use the shared resolver | Known upstream components remain; unresolved collection-source interpretation is marked conflicting |
+| Kiosk alone | water_point; JMP source/class undetermined | D.3; supply category unknown |
+| Delivered/packaged water | water_point; delivered or packaged / improved | D.2 for delivered; no capacity/population assumption |
+| Sand/subsurface dam | water_point by default; no automatic surface-water JMP label | I.3 only; detailed source/collection meaning needs review |
+| Exact Waterwork/Waterworks or explicit tank/tower label, without an explicit collection outlet | Existing water_works/storage_tank/water_tower infrastructure type; JMP not_applicable | Type-defined storage components only; waterworks does not imply treatment |
 
-Examples of repeated activity IDs include `0` (2,120 rows) and `53639477`
-(874 rows). A source-provided activity ID is not automatically globally unique.
-`row_id` is preserved as text, including values such as `47,287`; it is not parsed
-as a number. Its measured uniqueness applies to this file only. Confirm its
-persistence across exports before integration. Feature identity is contextualized
-by `source='WPdx'`; no cross-dataset uniqueness or deduplication is asserted.
+Where original well/spring/natural-source statements contradict cleaned labels,
+we do not silently choose one. A generic `water_point` object and conflict markers
+preserve the uncertainty. Source types that agree only on improved/unimproved
+can retain that shared class, following the common resolver.
 
-Default policy: retain `wpdx_id` when populated (preserves the WPdx+ workflow,
-including repeated location IDs); otherwise use `row_id` only if complete and
-unique over the whole input, before coordinate filtering. If neither is usable,
-`feature_id` stays NULL with a diagnostic. No row-number or coordinate-derived ID
-is manufactured. `--id-column NAME` allows an explicit normalized column name,
-but requires nonmissing, unique values within the file. It does not prove stable
-facility identity. WPdx describes its enhanced ID as a GPS-based way of matching
-observations across organizations/dates, further supporting the distinction
-between location IDs and observation keys. [WPdx access documentation](https://www.waterpointdata.org/access-data/)
+Technology supports partial components: generic hand pump → A.11; the repository's
+Afridev/India Mark/PB Mark II deep-well piston mappings → A.4;A.11; rope pump →
+A.7;A.11; electric/solar/diesel → A.14/A.13/A.15; hydraulic ram → A.1. Generic
+motorized pump gives only A. These are component codes, not complete system
+classifications. Unknown treatment and household practices remain undetermined.
 
-## Reference and exported 29-column mapping
+## Quality and availability
 
-The actual OSmWater reference contains 2,884,889 rows. Inspection uses Parquet
-metadata and column-specific aggregate queries, without loading the file into
-Python. It has the expected order and types: VARCHAR except lon/lat DOUBLE,
-kept/included BOOLEAN, and CRS-qualified GEOMETRY. GeoParquet 1.1.0 metadata
-specifies WKB and WGS84 / EPSG:4326. The output geometry copies the reference's full CRS definition. Native DuckDB WKT-to-GEOMETRY casting constructs Points
-without requiring the spatial extension. GeoParquet 1.0.0 WKB metadata is
-compatible with the reference's 1.1.0 metadata; no additional bbox column is added.
+WPdx defines faecal fields as E. coli / thermotolerant-coliform test evidence from
+100 ml samples. A reported Present or positive numerical result, or exact
+`Not for drinking`, gives historical `potable=no`. Absent/zero results and
+acceptable taste/appearance never give potable=yes. Other contaminant and
+method evidence may be missing; the result is not a present-day safety assessment.
 
-| Target(s), in schema order | Current mapping |
-|---|---|
-| source | Constant `WPdx`; contributor retained upstream |
-| feature_id | Export requires complete, unique Basic `row_id`; inspection retains policy above |
-| name | NULL; no confirmed water-point name field |
-| observed | Original `report_date` text |
-| feature_type | Explicit conservative rules below; original label retained in raw |
-| layer | Constant `access_point`, provisional team decision |
-| potable | NULL |
-| jmp_source, jmp_class | Explicit rules below, NULL when unresolved |
-| who_source, who_intake, who_abstraction, who_treatment, who_distribution, who_household | NULL |
-| availability | Original `status_clean`, including seasonal/repair/unused nuances |
-| evidence | NULL |
-| country, region | `clean_country_name`, `clean_adm1` |
-| lon, lat | Validated DOUBLE coordinates |
-| kept, included, reason, duplicate_of, dup_rule | NULL; meanings/rules unresolved |
-| raw, matched | VARCHAR JSON: all original attributes / versioned applied rules and evidence |
-| geometry | WGS84 2D Point with X=lon, Y=lat, using reference CRS type |
+Shared availability has only functional, non_functional, seasonal and markers.
+The detailed cleaned category remains in wpdx_record/evidence: repair-needed and not-in-use
+remain distinct details of functional reports; abandoned is recorded separately.
+An exact original status contradicting the cleaned state gives conflicting.
+`status_id` means water present at assessment, not mechanical condition. Following
+the explicit decision in `wpdx_issues.md`, when the original status is empty,
+Yes/No supplies reported functional/non-functional availability. A cleaned
+Non-Functional with no original status is WPdx's default, not evidence; without
+usable presence it becomes undetermined. Contradictions with presence are flagged.
+Seasonal reports retain seasonal availability rather than contradicting a dry visit. Most
+`Others` values concern funds/management and remain undetermined; only direct
+operational statements can refine them.
 
-`wpdx_normalized`, `wpdx_coordinates`, `wpdx_checked`, `wpdx_valid`,
-`wpdx_rejected`, and `wpdx_mapped` retain the intermediate steps.
-`wpdx_target_checked` includes an internal input-row key for NULL-safe value and
-row-preservation checks; `wpdx_transformed` exposes exactly the target 29 columns.
-The CLI connection closes at exit; all original CSV columns (excluding the internal
-row key) persist in `raw`, including original `#` headers, classifications,
-contributor, coordinates, and observation date text. Values are VARCHAR or JSON
-null, following CSV empty-field parsing; original CSV quoting/byte formatting is
-not preserved. `matched` records version `wpdx-conservative-v1`, classification
-rule ID and source/technology evidence, the layer and provisional row-ID rules,
-status preservation, and the WGS84 geometry assumption. No raw/matched values are
-missing in the actual export.
+## Location and processing stages
 
-## Implemented provisional rules — wpdx-conservative-v1
+Country is ISO alpha-2 and region is the shared region key. The shared finishing
+spatial assignment searches all production regions, regardless of source-country labels;
+original admin names are never inserted as region keys. Unmatched assignments
+remain NULL. All 17 originally missing-admin cases have Antarctic coordinates
+and incompatible original-country/provenance information; none can be reliably
+recovered without source correction. Other unmatched points reflect boundary /
+coordinate issues and are listed separately. No coordinates are imputed or swapped.
 
-Every non-NULL classification below occurs in the actual reference. Rules use
-exact cleaned labels and explicit technology guards. Unlisted or conflicting
-combinations use `water_point` and NULL JMP fields, recorded as
-`ambiguous_or_unmapped` in `matched`. This groups conflicts and insufficient
-evidence without claiming to distinguish their causes.
+`included` records explicit candidate exclusions: abandonment first, then reported
+negative potability evidence. Non-functionality alone does not remove a physical
+infrastructure observation. `reason` is the first exclusion, NULL when included.
+`kept=included AND duplicate_of IS NULL`. Within-source duplicate rules now flag
+older included reports at the exact same coordinate, selecting the latest dated
+report. At the latest date, reports collapse only when a nonmissing original
+source agrees (cleaned source is the fallback when original source is absent).
+Ties prefer more stated survey fields, then the smallest feature ID. If several
+different latest sources exist, an older report needs an agreeing latest source;
+otherwise it remains separate. Undated/partial-date and excluded records remain
+unlinked. No observations are dropped and no nearby-point matches are inferred.
+Cross-source finishing must recompute links/kept after an agreed integration policy.
 
-Technology refines unspecified/piped sources to taps only when exactly
-`Public Tapstand`. A pump alone cannot establish protection or construction.
-Original source and technology classifications remain unchanged in `raw`.
+## Remaining team decisions
 
-| Source evidence | Technology condition | feature_type | jmp_source | jmp_class | Ambiguity / decision needed |
-|---|---|---|---|---|---|
-| Borehole/Tubewell | Missing, hand-pump variants, motorized-pump variants, or Rope and Bucket | water_well | borehole | improved | Pump type is not a household service level |
-| Protected Well | Same nonconflicting conditions | water_well | protected_well | improved | Trust cleaned protection label provisionally |
-| Unprotected Well | Same nonconflicting conditions | water_well | unprotected_well | unimproved | A pump does not upgrade protection |
-| Undefined Well | Same nonconflicting conditions | water_well | NULL | NULL | Protection/construction unknown |
-| Protected Spring | Missing technology | spring | protected_spring | improved | Do not infer spring_box infrastructure |
-| Undefined Spring | Missing technology | spring | NULL | NULL | Protection unknown |
-| Piped Water | Exactly Public Tapstand | water_tap | public_tap | improved | Explicit public outlet evidence |
-| Piped Water | Missing or pump technology | water_point | piped | improved | Piped source does not establish outlet type |
-| Missing source | Exactly Public Tapstand | water_tap | public_tap | improved | Provisional technology-alone rule |
-| Rainwater Harvesting | Missing technology | water_point | rainwater | improved | No rainwater-specific access category in reference; do not infer tank |
-| Delivered Water | Missing technology | water_point | delivered | improved | JMP includes delivered water; confirm actual delivery semantics |
-| Packaged Water | Missing technology | water_point | NULL | improved | JMP includes packaged water; no packaged category in reference, do not silently relabel delivered |
-| Surface Water (River/Stream/Lake/Pond/Dam) | Missing technology | water_point | surface_water | surface_water | Access location, not reservoir infrastructure |
-| Sand or Sub-surface Dam | Any | water_point | NULL | NULL | Could refer to subsurface abstraction; do not equate with open surface water |
-| Missing source | Pump variants or Rope and Bucket | water_point | NULL | NULL | Abstraction technology does not determine source |
-| Any source | Kiosk or Hydram Pump | water_point | NULL | NULL | Outlet versus source semantics need review |
-| Well/spring/surface source | Public Tapstand | water_point | NULL | NULL | Could describe source and outlet of a system; do not choose one automatically |
-| Other/unlisted combination or unknown labels | Any | water_point | NULL | NULL | Explicit review queue; preserve original values |
+1. Confirm whether mixed upstream-source/outlet records should prefer the outlet
+   for JMP, rather than retain the shared resolver's conflicts. Resolve raw/clean
+   well-versus-spring contradictions with contributors rather than bulk guessing.
+2. Decide whether kiosk-only evidence supports an improved class; the default is
+   D.3 with JMP undetermined. Review explicit supply-structure exceptions and
+   physical access restrictions before treating every candidate as public supply.
+3. Correct the suspect coordinates and review unmatched region assignments; do
+   not fill geographic keys from conflicting admin labels.
+4. Verify old report dates and review the numerous cleaned/original status conflicts.
+5. Agree observation-versus-facility grain and ID stability. For repeated WPdx
+   observations, qualify original IDs by contributor/dataset and compare dates.
+   For cross-source matches, examine compatible types, distance sensitivity,
+   names, provenance and original IDs. Nearby points alone are not proof of identity.
+   The existing same-type 5 m/containment/overlap rules are finishing policies;
+   cross-source 30–50 m candidates require review and coordinate-accuracy checks.
 
-These rows cover all 12 non-null source labels measured in Basic. For clarity,
-“pump variants” uses the explicit `PUMP_TECHNOLOGIES` list in the converter:
-Basic has 30 technology labels, including 22 `Hand Pump` labels, four motorized
-pump labels including generic `Motorized Pump`, Public Tapstand, Kiosk, Rope and Bucket,
-and Hydram Pump. Unlisted combinations remain in the fallback pending review.
-The table is implemented in `harmonize`; no fuzzy matching is performed.
+The definitions of included/kept and the vocabularies are fixed; the open questions
+are which source-specific exclusions and duplicate policy to apply. No household
+Basic/Limited/Safely Managed service level or factual service capacity is inferred.
 
-JMP distinguishes **source design** from **household service level**: improved
-sources include boreholes, protected wells/springs, piped water, rainwater, and
-packaged/delivered water. Safely managed service additionally requires household
-access on premises, availability, and freedom from contamination; basic/limited
-service requires collection-time evidence. Therefore `improved` here never means
-safe, potable, or a household service level. [JMP drinking-water definitions](https://washdata.org/topics/drinking-water)
+The generic object fallback is still a **team-review issue**: kiosk, rainwater
+and surface-water collection have no exact shared object type. Required
+`feature_type` cannot take an unknown marker. These records retain the previous
+`water_point` value with an explicit `evidence.object_type_review` flag, while
+their supported source/WHO fields remain available. Agree a shared type addition
+or another representation before treating this semantic issue as resolved.
+See [issue-by-issue conversion review](WPdx_conversion_review.md).
 
-Reference `jmp_source` values include borehole, protected_well, public_tap, piped,
-rainwater, delivered, and surface_water. Reference `jmp_class` uses improved,
-unimproved, surface_water, undetermined, and not_applicable. We retain NULL for
-unresolved WPdx classifications rather than manufacturing a source label.
-WHO fields and potability remain NULL. Availability preserves all seven observed
-Basic statuses, including `Functional, not in use`, `Functional, needs repair`,
-`Non-Functional, dry season`, and `Others`.
+## References
 
-## Validation and remaining decisions
-
-Full Basic: **838,209 in / 838,209 valid / 0 rejected / 838,209 transformed**.
-WPdx+ Kenya: **1,000 in / 1,000 valid / 0 rejected / 1,000 transformed**.
-Both pass exact 29-column names/order/type/CRS comparison, direct-value/NULL
-preservation, unsupported-field NULL checks, and no row loss/multiplication.
-Five focused integration tests cover Basic aliases/IDs/dates/statuses, repeated
-or absent IDs, bad coordinates, WPdx+ repeated IDs, alias collisions, and an
-actual GeoParquet round-trip with mapping conflicts and coordinate boundaries.
-The actual full-file results, distributions and all 29 NULL counts are in
-[WPdx_validation.md](WPdx_validation.md). Export validation compares every
-non-geometry output value to the conversion relation, validates geometry WKB
-against Point(lon lat), checks the actual file schema/CRS, and checks JSON validity.
-
-Outstanding integration decisions: confirm row_id stability across exports and
-observation versus facility identity; confirm WPdx source CRS documentation;
-review conservative fallback records and upstream cleaned-label accuracy; agree
-cross-source deduplication and inclusion flags. Neither source class nor status
-establishes household service level or potability. No deduplication, population
-estimation, detailed WHO rules, or interpretations of kept/included are applied.
-WPdx's cleaned labels can contain errors; original evidence remains available.
-[WPdx processing documentation](https://www.waterpointdata.org/access-data/)
+- [WPdx cleaning/categorization, pp. 1–5 and 10–12](https://www.waterpointdata.org/wp-content/uploads/2022/02/WPdx-Cleaning-and-Categorization-Processes.pdf): automated cleaning and facility categories are imperfect evidence, not ground truth.
+- [WPdx data standard](https://www.waterpointdata.org/wp-content/uploads/2021/04/WPDx_Data_Standard.pdf): field meanings, WGS84, report date, water presence, quality tests.
+- [WHO/UNICEF JMP drinking-water definitions](https://washdata.org/topics/drinking-water): source classes are distinct from household service levels.
+- [WHO Compendium, 2025](https://www.who.int/publications/i/item/9789240113992): component-based system description. The official landing page was accessible; its PDF download returned 403. Exact allowed codes are taken from the existing repository contract.
+- Local authority: `water_core/schema.py`, `drinking_water.py`, `who.py`, `regions.py`, `dataset.py` under `water_core/src/`.

@@ -6,11 +6,14 @@ relations on the supplied connection. The CLI uses an ephemeral connection.
 """
 import argparse
 import json
+import sys
 from pathlib import Path
 
 import duckdb
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 TARGET_NAMES = '''source feature_id name observed feature_type layer potable
 jmp_source jmp_class who_source who_intake who_abstraction who_treatment
 who_distribution who_household availability evidence country region lon lat
@@ -226,7 +229,7 @@ CLASSIFICATION_RULES = [
 
 
 def harmonize(con):
-    """Extend the working Steps 1–5 relation; originals remain untouched."""
+    """Legacy v1 relation for inspection only; production export rejects it."""
     require(con.execute('SELECT count(*) FROM wpdx_target_checked t JOIN wpdx_valid v '
                         'USING (_input_row) WHERE t.feature_id IS NULL '
                         'OR t.feature_id IS DISTINCT FROM v.row_id').fetchone()[0] == 0,
@@ -290,8 +293,11 @@ def harmonize(con):
         JOIN wpdx_original o USING (_input_row)""")
 
 
-def export_and_validate(con, output, reference, stats, report):
-    """Write GeoParquet, then validate the actual file with SQL (no pandas)."""
+def export_and_validate(con, output, reference, stats, report, common_schema=True):
+    """Write the production WPdx table and validate every actual exported record."""
+    from scripts.wpdx_mapping import validate_contract, VERSION
+    from scripts.wpdx_schema import WPDX_NAMES, WpdxDrinkingWater
+    require(common_schema, 'Legacy prototype exports are not production conformant; use shared mapping')
     output, reference, report = Path(output), Path(reference), Path(report)
     require(output.resolve() != reference.resolve(), 'Output must not overwrite the reference.')
     require(not output.exists(), f'Output already exists: {output}; choose a new path or move it first.')
@@ -302,9 +308,13 @@ def export_and_validate(con, output, reference, stats, report):
                                        'count(DISTINCT feature_id) FROM wpdx_export').fetchone()
     require(total == stats['valid'] and total == nonnull == unique,
             'Integration export requires one complete, unique record identifier per valid row.')
-    schema = [(r[0], r[1]) for r in con.execute('DESCRIBE osm_reference').fetchall()]
+    reference_types = dict((r[0], r[1]) for r in con.execute('DESCRIBE osm_reference').fetchall())
+    # matched belongs to OsmDrinkingWater, not DrinkingWater. WPdx adds its own
+    # source column. All 28 shared columns retain reference types and order.
+    schema = [(name, 'VARCHAR' if name == 'wpdx_record' else reference_types[name]) for name in WPDX_NAMES]
     require([(r[0], r[1]) for r in con.execute('DESCRIBE wpdx_export').fetchall()] == schema,
-            'Pre-export schema differs from reference.')
+            'Pre-export schema differs from WpdxDrinkingWater/reference shared types.')
+    validate_contract(con, 'wpdx_export', conform=False)
     # GeoParquet 1.0 WKB is compatible with the reference 1.1 reader contract.
     # No extra bbox columns are introduced.
     con.execute("COPY wpdx_export TO ? (FORMAT PARQUET, COMPRESSION ZSTD, "
@@ -336,44 +346,48 @@ def export_and_validate(con, output, reference, stats, report):
                            'USING (feature_id) WHERE e.feature_id IS NULL OR x.feature_id IS NULL OR '
                            + ' OR '.join(checks)).fetchone()[0]
     require(mismatch == 0, 'Export changed mapped values, raw attributes, rules or NULLs.')
-    nulls = dict(zip(TARGET_NAMES, con.execute('SELECT ' + ', '.join(
-        f'count(*) FILTER (WHERE {quote(n)} IS NULL)' for n in TARGET_NAMES) + ' FROM wpdx_exported').fetchone()))
-    unresolved = ['name', 'potable', 'who_source', 'who_intake', 'who_abstraction',
-                  'who_treatment', 'who_distribution', 'who_household', 'evidence',
-                  'kept', 'included', 'reason', 'duplicate_of', 'dup_rule']
-    require(all(nulls[n] == actual_count for n in unresolved), 'Unresolved fields must remain NULL.')
-    require(con.execute('SELECT count(*) FROM wpdx_exported WHERE NOT json_valid(raw) '
-                        'OR NOT json_valid(matched)').fetchone()[0] == 0, 'Invalid provenance JSON.')
+    nulls = dict(zip(WPDX_NAMES, con.execute('SELECT ' + ', '.join(
+        f'count(*) FILTER (WHERE {quote(n)} IS NULL)' for n in WPDX_NAMES) + ' FROM wpdx_exported').fetchone()))
+    contract = validate_contract(con)
     distributions = {}
-    for field in ('feature_type', 'jmp_source', 'jmp_class', 'availability'):
+    for field in ('feature_type', 'jmp_source', 'jmp_class', 'availability', 'included', 'kept', 'reason', 'dup_rule'):
         distributions[field] = con.execute(f'SELECT {quote(field)}, count(*) FROM wpdx_exported '
                                             f'GROUP BY {quote(field)} ORDER BY count(*) DESC').fetchall()
-    distributions['rule'] = con.execute("SELECT json_extract_string(matched, '$.classification_rule'), "
+    distributions['rule'] = con.execute("SELECT json_extract_string(evidence, '$.classification_rule'), "
                                         'count(*) FROM wpdx_exported GROUP BY 1 ORDER BY count(*) DESC').fetchall()
-    lines = ['# WPdx-Basic export validation', '', f'Artifact: `{output.relative_to(ROOT) if output.is_relative_to(ROOT) else output}`', '',
+    required = [c.name for c in WpdxDrinkingWater.columns() if not c.nullable]
+    require(all(nulls[n] == 0 for n in required), 'Required column contains NULL')
+    lines = [f'# WPdx export validation ({VERSION})', '', f'Artifact: `{output.relative_to(ROOT) if output.is_relative_to(ROOT) else output}`', '',
              f"Input **{stats['total']:,}**; valid **{stats['valid']:,}**; rejected **{stats['rejected']:,}**; "
-             f'exported **{actual_count:,}**. No deduplication.', '',
-             '**PASS**: exact reference 29-column names/order/types including WGS84 geometry; '
+             f'exported **{actual_count:,}**. Older exact-coordinate observations are flagged, never dropped.', '',
+             '**PASS**: all 28 production shared columns in order with reference types; WPdx adds wpdx_record '
+             'instead of OSM-only matched. Required fields, vocabularies and invariants pass production '
+             f'Table.conform for **{contract["conform_rows"]:,}** actual exported records in batches. '
              'unique provisional record IDs; all geometries finite nonempty 2D Points with X=lon/Y=lat; '
              'exact exported values/provenance/NULL preservation; valid JSON.', '',
              f'GeoParquet {geo["version"]}, WKB, EPSG:4326. Bounding box: `{gm.get("bbox")}`. '
              f'File size: {output.stat().st_size:,} bytes.', '',
-             'Provisional: row_id uniqueness is verified only in this snapshot; stability across exports '
-             'is unconfirmed. WGS84 is assumed from WPdx decimal-degree coordinates; no reprojection. '
-             'Source classes are conservative, based on cleaned WPdx labels; improved does not mean '
-             'potable or establish household service. Ambiguous combinations remain water_point with '
-             'NULL JMP fields. Detailed WHO classes, inclusion flags and duplicate decisions remain '
-             'unresolved. See WPdx_mapping.md for exact rules.', '']
+             'Required unknowns use undetermined/conflicting/not_applicable. Sparse raw contains only non-null '
+             'original survey fields; wpdx_record preserves the complete CSV record; evidence records rules. '
+             'Country/region assignment uses the production polygons without a source-country restriction. '
+             'row_id is only a snapshot key; WPdx+ can use a complete unique wpdx_id. Improved is not potable '
+             'or household Basic/Limited/Safely Managed.', '',
+             '**Team review remains:** no exact shared feature types exist for kiosks/rainwater/surface-water '
+             'collection; existing generic water_point mappings remain flagged in evidence, not silently '
+             'presented as resolved. Borehole + tapstand follows the existing shared resolver '
+             '(water_tap, conflicting JMP source, improved class); changing that source precedence needs '
+             'team agreement. Within-source exact-coordinate links are provisional physical matches; '
+             'cross-source deduplication is deferred. See WPdx_conversion_review.md.', '']
     for field, rows in distributions.items():
         lines += [f'## {field}', '', '| Value | Records |', '|---|---:|']
         lines += [f'| {value if value is not None else "NULL"} | {count:,} |' for value, count in rows]
         lines += ['']
     lines += ['## NULL counts', '', '| Column | NULL records |', '|---|---:|']
-    lines += [f'| {n} | {nulls[n]:,} |' for n in TARGET_NAMES]
+    lines += [f'| {n} | {nulls[n]:,} |' for n in WPDX_NAMES]
     report.write_text('\n'.join(lines) + '\n')
     print(f'Export validation PASS: {actual_count:,} rows; geometry errors={bad_geometry}; '
           f'value mismatches={mismatch}. File: {output}; report: {report}')
-    return {'rows': actual_count, 'geometry_errors': bad_geometry, 'nulls': nulls}
+    return {'rows': actual_count, 'geometry_errors': bad_geometry, 'nulls': nulls, **contract}
 
 
 def main():
@@ -383,6 +397,8 @@ def main():
     parser.add_argument('--id-column', help='Normalized identifier column; requires complete, unique values')
     parser.add_argument('--output', type=Path, help='Enable Basic harmonization and GeoParquet export')
     parser.add_argument('--report', type=Path, default=Path('docs/datasets/WPdx_validation.md'))
+    parser.add_argument('--mapping-version', choices=['shared'], default='shared', help='Production water_core mapping; legacy v1 exports are no longer permitted')
+    parser.add_argument('--regions', type=Path, help='Shared world admin GeoParquet (iso,country,geometry)')
     args = parser.parse_args()
     paths = [p if p.is_absolute() else ROOT / p for p in (args.input, args.reference)]
     for path in paths:
@@ -390,19 +406,24 @@ def main():
             parser.error(f'File not found: {path}')
     if args.output and args.output.resolve() in [p.resolve() for p in paths]:
         parser.error('Output cannot overwrite input or reference')
-    with duckdb.connect(config={'memory_limit': '2GB', 'threads': 2}) as con:
+    spill = ROOT/'data/derived/wpdx/conversion_spill'
+    spill.mkdir(parents=True, exist_ok=True)
+    with duckdb.connect(config={'memory_limit': '2GB', 'threads': 2, 'temp_directory':str(spill)}) as con:
         selected_id = args.id_column
-        if args.output:
-            require(selected_id in (None, 'row_id'), 'Basic export requires row_id')
-            selected_id = 'row_id'
         stats = build_pipeline(con, *paths, id_column=selected_id)
         if args.output:
-            harmonize(con)
+            if args.mapping_version == 'shared':
+                from scripts.wpdx_mapping import harmonize_shared
+                region_candidates = [ROOT/'data/derived/regions/world.parquet', ROOT/'data/reference/world.parquet', Path('/work/courses/dslab/team-02/aulia/eawag-water/data/world.parquet')]
+                region_path = args.regions or next((p for p in region_candidates if p.is_file()), None)
+                require(region_path is not None, 'Provide --regions with the shared world admin boundaries')
+                if not region_path.is_absolute(): region_path = ROOT/region_path
+                harmonize_shared(con, region_path, id_column=selected_id)
             output = args.output if args.output.is_absolute() else ROOT / args.output
             report = args.report if args.report.is_absolute() else ROOT / args.report
             require(report.resolve() not in [p.resolve() for p in paths] + [output.resolve()],
                     'Report cannot overwrite data files')
-            export_and_validate(con, output, paths[1], stats, report)
+            export_and_validate(con, output, paths[1], stats, report, common_schema=args.mapping_version=='shared')
 
 
 if __name__ == '__main__':

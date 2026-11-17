@@ -8,3 +8,8 @@ ipykernel
 ipywidgets
 folium
 mapclassify
+duckdb
+rasterio
+scipy
+nbformat
+nbclient

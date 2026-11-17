@@ -69,7 +69,7 @@ class BasicCompatibilityTests(unittest.TestCase):
         self.assertEqual({row[0] for row in self.con.sql('SELECT lat_error FROM wpdx_rejected').fetchall()},
                          {'non-finite', 'nonnumeric', 'out-of-range', 'missing'})
 
-    def test_harmonized_export_roundtrip(self):
+    def test_legacy_prototype_cannot_be_exported_as_production(self):
         rows = [
             ['001', '1', '2', 'Protected Well', 'Hand Pump', 'Functional, needs repair'],
             ['002', '0', '0', 'Protected Well', 'Public Tapstand', 'Functional, not in use'],
@@ -97,15 +97,9 @@ class BasicCompatibilityTests(unittest.TestCase):
         ])
         output = Path(self.tmp.name) / 'export.parquet'
         report = Path(self.tmp.name) / 'report.md'
-        with contextlib.redirect_stdout(io.StringIO()):
-            result = export_and_validate(self.con, output, self.reference, stats, report)
-        self.assertEqual(result['rows'], 7)
-        self.assertEqual(self.con.execute(
-            "SELECT json_extract_string(raw, '$.row_id'), "
-            "json_extract_string(matched, '$.classification_rule'), ST_AsText(geometry) "
-            "FROM wpdx_exported WHERE feature_id='003'").fetchone(),
-            ('003', 'piped_public_tap', 'POINT (-180 -90)'))
-        self.assertTrue(report.is_file())
+        with self.assertRaisesRegex(ValueError, 'Pre-export schema differs'):
+            export_and_validate(self.con, output, self.reference, stats, report)
+        self.assertFalse(output.exists())
         self.assertEqual(self.con.execute('SELECT count(*) FROM wpdx_rejected').fetchone()[0], 1)
 
     def test_alias_collision_rejected(self):
