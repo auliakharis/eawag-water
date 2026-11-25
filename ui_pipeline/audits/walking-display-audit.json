@@ -1,0 +1,9 @@
+{
+  "old_tiles": 92845,
+  "new_tiles": 15079,
+  "ocean_tile_8_128_128": "was solid teal, now absent/transparent",
+  "geographic_mask_tiles_checked": 60,
+  "covered_pixel_centres_checked": 200048,
+  "all_inside_reporting_regions": true,
+  "all_administrative_statistics_preserved": true
+}

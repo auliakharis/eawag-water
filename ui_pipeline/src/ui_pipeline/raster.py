@@ -56,24 +56,55 @@ def tile(job: tuple[int, int, int]) -> bytes | None:
     """PNG of the tile, None if empty (nobody lives there / no class)."""
     z, x, y = job
     name, smod = grid_of(z), _grids["kind"] == "smod"
+    walking = _grids["kind"] == "walking"
     if name not in _grids:
         _grids[name] = rasterio.open(_grids["paths"][name])
     src = _grids[name]
     w, s, e, n = bounds(z, x, y)
     lat_rows = 1024
-    a = src.read(1, window=from_bounds(w, s, e, n, src.transform), out_shape=(lat_rows, 256), boundless=True,
-                 fill_value=0, resampling=Resampling.mode if smod else Resampling.average)  # fmt: skip
+    # max preserves isolated covered pixels at low zoom, so pruning empty parents is safe.
+    # Coverage is a single subtle colour, never a competing opaque gradient.
+    if walking:
+        from rasterio.transform import from_bounds as affine_bounds
+        from rasterio.warp import reproject
+        a = np.zeros((256, 256), np.uint8)
+        # Reproject directly to the tile's Web Mercator grid for accurate latitude placement.
+        from rasterio.warp import transform_bounds
+        reproject(rasterio.band(src, 1), a,
+                  dst_transform=affine_bounds(*transform_bounds("EPSG:4326", "EPSG:3857", w, s, e, n), 256, 256),
+                  dst_crs="EPSG:3857", src_nodata=255, dst_nodata=255, resampling=Resampling.max)
+        # Zero is valid uncovered data. Using it as destination NoData lets GDAL
+        # remap valid zeros to 1, painting the entire rectangular source extent.
+        idx = (a == 1).astype(np.uint8)
+        covered_before_clip = bool(idx.any())
+        if "clip" in _grids:
+            from rasterio.features import rasterize
+            import shapely
+            merc_bounds = transform_bounds("EPSG:4326", "EPSG:3857", w, s, e, n)
+            hits = _grids["clip_tree"].query(shapely.box(*merc_bounds), predicate="intersects")
+            if not len(hits):
+                return None
+            mask = rasterize(((shapely.clip_by_rect(_grids["clip"][i], *merc_bounds), 1) for i in hits),
+                             out_shape=(256, 256), transform=affine_bounds(*merc_bounds, 256, 256), dtype="uint8")
+            idx *= mask
+        palette, alphas = bytes([0, 0, 0, 15, 118, 110]), bytes([0, 90])
+    else:
+        a = src.read(1, window=from_bounds(w, s, e, n, src.transform), out_shape=(lat_rows, 256), boundless=True,
+                     fill_value=0, resampling=Resampling.mode if smod else Resampling.average)
     merc_y = (y + (np.arange(256) + 0.5) / 256) / (1 << z)
     lat = np.degrees(np.arctan(np.sinh(np.pi * (1 - 2 * merc_y))))
-    a = a[np.clip(((n - lat) / (n - s) * lat_rows).astype(int), 0, lat_rows - 1)]
+    if not walking:
+        a = a[np.clip(((n - lat) / (n - s) * lat_rows).astype(int), 0, lat_rows - 1)]
     if smod:
         idx = SMOD_INDEX[np.clip(a, 0, 255).astype(np.uint8)]
         palette, alphas = SMOD_PALETTE, bytes([0] + [217] * len(SMOD))
-    else:
+    elif not walking:
         lo, hi = math.log10(RAMP[0][0]), math.log10(RAMP[-1][0])
         idx = np.where(a >= RAMP[0][0], 1 + np.clip((np.log10(np.maximum(a, 1e-9)) - lo) / (hi - lo) * 254, 0, 254), 0)
         palette, alphas = PALETTE, ALPHAS
-    if not idx.any():
+    # A subpixel island may have no pixel centre inside its polygon at this zoom.
+    # Keep a transparent parent so its genuinely covered children are still visited.
+    if not idx.any() and not (walking and "clip" in _grids and covered_before_clip):
         return None
     img = Image.fromarray(idx.astype(np.uint8), "P")
     img.putpalette(palette)
@@ -87,9 +118,9 @@ def children(tiles: list[tuple[int, int, int]]) -> list[tuple[int, int, int]]:
 
 
 def write(grids: dict[str, Path], zooms: dict[str, tuple[int, int]], area_bounds, path: Path, kind: str = "density",
-          meta: dict | None = None) -> int:  # fmt: skip
-    """PMTiles of the grids (WGS84 GeoTIFFs), each drawn at its zooms: kind "density" (people per km2, log ramp) or
-    "smod" (GHS-SMOD classes); returns the number of tiles."""
+          meta: dict | None = None, clip=None) -> int:  # fmt: skip
+    """PMTiles of WGS84 grids: kind "density" (log ramp), "smod" (classes), or "walking"
+    (coverage 0/1, unknown 255, translucent teal). Returns the number of tiles."""
     lo, hi = min(z for z, _ in zooms.values()), max(z for _, z in zooms.values())
     n = 1 << lo
     w, s, e, nb = area_bounds
@@ -97,6 +128,9 @@ def write(grids: dict[str, Path], zooms: dict[str, tuple[int, int]], area_bounds
     ys = [int((1 - math.asinh(math.tan(math.radians(v))) / math.pi) / 2 * n) for v in (nb, s)]
     jobs, out = [(lo, x, y) for x in xs for y in range(ys[0], ys[1] + 1)], Writer(path)
     _grids.update(paths={k: str(v) for k, v in grids.items()}, zooms=zooms, kind=kind)
+    if clip is not None:
+        import shapely
+        _grids.update(clip=clip, clip_tree=shapely.STRtree(clip))
     try:
         with mp.get_context("fork").Pool(WORKERS, maxtasksperchild=2000) as pool:
             for _ in range(lo, hi + 1):

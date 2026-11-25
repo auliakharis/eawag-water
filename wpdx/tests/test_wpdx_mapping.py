@@ -1,6 +1,6 @@
 """Evidence-sensitive shared-schema mappings; no raw dataset needed."""
 import unittest
-from scripts.wpdx_mapping import classify, status_mapping
+from wpdx.scripts.wpdx_mapping import classify, status_mapping
 
 
 class SharedMappingTests(unittest.TestCase):
@@ -74,8 +74,8 @@ class SharedExportTests(unittest.TestCase):
         import tempfile
         from pathlib import Path
         import duckdb
-        from scripts.convert_wpdx import ROOT, build_pipeline, export_and_validate
-        from scripts.wpdx_mapping import harmonize_shared
+        from wpdx.scripts.convert_wpdx import ROOT, build_pipeline, export_and_validate
+        from wpdx.scripts.wpdx_mapping import harmonize_shared
         reference=ROOT/'data/reference/osm_world_drinking_water.parquet'
         if not reference.exists():self.skipTest('Local OSM reference unavailable')
         with tempfile.TemporaryDirectory() as tmp, duckdb.connect() as con:

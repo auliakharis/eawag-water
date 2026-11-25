@@ -133,3 +133,44 @@ def model(cells: np.ndarray, demand: np.ndarray | dict[str, np.ndarray], points:
                 out |= {f"off_{s}{v}": served, f"full_{s}{v}": np.where(in_reach, unmet, 0.0),
                         f"none_{s}{v}": np.where(in_reach, 0.0, unmet)}  # fmt: skip
     return out
+
+
+def walking_adjusted(fields: dict, fraction: np.ndarray) -> dict:
+    """Restrict existing off-premises service, without reallocating capacity or changing prem.
+
+    fraction is the HRSL-covered share of this SAME (res-9 cell, admin region).
+    Hybrid has no within-cell household assignment: distribute its served off-premises
+    people proportionally among that cell's HRSL pixels, then retain covered pixels.
+    Thus prem + off*fraction <= prem + off, with no double counting or country scaling.
+    Unknown raster population contributes zero to fraction, never removing prem.
+    """
+    fraction = np.asarray(fraction, float)
+    if not np.isfinite(fraction).all() or ((fraction < 0) | (fraction > 1)).any():
+        raise ValueError("walking fraction must be finite and in [0, 1]")
+    result = {}
+    for name, off in fields.items():
+        if name.startswith("pop_h_off_"):
+            if np.shape(off) != fraction.shape or not np.isfinite(off).all() or (off < 0).any():
+                raise ValueError("invalid original Hybrid off-premises counts")
+            result[name.replace("pop_h_off_", "pop_hw_off_")] = off * fraction
+    validate_walking({**fields, **result})
+    return result
+
+
+def validate_walking(fields):
+    """Assert population bounds for every scenario/uncertainty variant at any aggregation."""
+    den = np.asarray(fields["pop_jmp"], float)
+    for name in fields:
+        if not name.startswith("pop_hw_off_"):
+            continue
+        suffix = "_lo" if name.endswith("_lo") else "_hi" if name.endswith("_hi") else ""
+        prem = np.asarray(fields["pop_prem" + suffix], float)
+        off = np.asarray(fields[name.replace("pop_hw_off_", "pop_h_off_")], float)
+        adjusted = np.asarray(fields[name], float)
+        if not all(np.isfinite(x).all() for x in (den, prem, off, adjusted)):
+            raise ValueError("nonfinite Hybrid population")
+        # Floating accumulation tolerance only; no alteration to the original model.
+        tol = 1e-7 + den * 1e-12
+        if ((prem < -tol) | (adjusted < -tol) | (adjusted > off + tol)
+                | (prem + off > den + tol)).any():
+            raise ValueError("expected 0 <= walking-adjusted Hybrid <= Hybrid <= population")

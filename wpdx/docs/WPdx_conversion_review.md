@@ -1,4 +1,4 @@
-# WPdx conversion review against wpdx_issues.md
+# WPdx conversion review against wpdx/docs/wpdx_issues.md
 
 The current artifact is `data/wpdx_basic.parquet`. Earlier files under
 `data/processed/` are preserved for comparison and are not the corrected export.
@@ -60,13 +60,13 @@ mechanical condition or physical identity.
 ## Reproduce
 
 ```bash
-.venv/bin/python scripts/convert_wpdx.py \
+.venv/bin/python wpdx/scripts/convert_wpdx.py \
   --input data/raw/wpdx/wpdx_basic_global.csv \
   --reference data/reference/osm_world_drinking_water.parquet \
   --regions /work/courses/dslab/team-02/aulia/eawag-water/data/world.parquet \
   --output data/wpdx_basic.parquet \
-  --report docs/datasets/WPdx_validation.md
-.venv/bin/python scripts/audit_wpdx.py
+  --report wpdx/docs/WPdx_validation.md
+.venv/bin/python wpdx/scripts/audit_wpdx.py
 .venv/bin/python -m unittest discover -s tests -v
 ```
 
@@ -83,5 +83,5 @@ audit reflects 186,801 within-source links, 631,721 kept observations and 22
 unassigned regions. The team decisions above remain open; schema conformance
 does not settle object semantics or physical facility identity.
 
-Recovery logs and machine-readable results: `outputs/wpdx_mapping/recovery_summary.json`,
+Recovery logs and machine-readable results: `wpdx/reports/recovery_summary.json`,
 `recovery_validation.log`, `recovery_tests.log` and `notebook_execution.log`.

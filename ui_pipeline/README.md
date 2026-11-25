@@ -1,5 +1,9 @@
 # ui_pipeline
 
+Optional Africa-wide MAP-FS2019 walking accessibility: [method, required download, SLURM and UI commands](WALKING.md).
+For an existing bundle, use `python -m ui_pipeline.walking_pipeline --adjust-hybrid --area africa --data data` to regenerate only adjusted statistics and hex tiles from cached routes.
+Use `check --area africa --walking` and `run --area africa --walking` after obtaining the walking-only friction raster.
+
 Pre-tiles and pre-aggregates the merged drinking-water records for the static map in [`../ui/`](../ui/README.md)
 ([../README.md](../README.md)), with population and reference data, as map **layers**: vector and raster tiles,
 stats per region, hexagon and H3 cell.

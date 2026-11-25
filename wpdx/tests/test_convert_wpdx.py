@@ -7,7 +7,7 @@ import tempfile
 import unittest
 
 import duckdb
-from scripts.convert_wpdx import ROOT, build_pipeline, harmonize, export_and_validate
+from wpdx.scripts.convert_wpdx import ROOT, build_pipeline, harmonize, export_and_validate
 
 
 class BasicCompatibilityTests(unittest.TestCase):

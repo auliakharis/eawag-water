@@ -1,7 +1,7 @@
 # WPdx → common OSM/mWater mapping
 
-The shared-schema conversion is `scripts/wpdx_mapping.py`, called by the existing
-`scripts/convert_wpdx.py`. `water_core` owns the types, allowed values, WHO code
+The shared-schema conversion is `wpdx/scripts/wpdx_mapping.py`, called by the existing
+`wpdx/scripts/convert_wpdx.py`. `water_core` owns the types, allowed values, WHO code
 format and source resolver. The screenshot's required attributes use markers
 (`undetermined`, `conflicting`, `not_applicable`), not NULL. A marker fills the
 schema without establishing additional knowledge.
@@ -9,18 +9,18 @@ schema without establishing additional knowledge.
 - [Schema-shaped field documentation](WPdx_schema.md): every field, meaning,
   requirement, exact vocabulary and measured WPdx fill/support rate.
 - [Before/after audit](WPdx_mapping_audit.md): counts for all 29 fields. Complete
-  rules/reasons/confidence and unresolved combinations are in `outputs/wpdx_mapping/`.
-- Notebook: `notebooks/explore_wpdx_basic.ipynb`.
+  rules/reasons/confidence and unresolved combinations are in `wpdx/reports/`.
+- Notebook: `wpdx/exploratory/notebooks/explore_wpdx_basic.ipynb`.
 
 ## Reproduce
 
 ```bash
-.venv/bin/python scripts/convert_wpdx.py \
+.venv/bin/python wpdx/scripts/convert_wpdx.py \
   --input data/raw/wpdx/wpdx_basic_global.csv \
   --output data/wpdx_basic.parquet \
   --regions /work/courses/dslab/team-02/aulia/eawag-water/data/world.parquet \
-  --report docs/datasets/WPdx_validation.md
-.venv/bin/python scripts/audit_wpdx.py
+  --report wpdx/docs/WPdx_validation.md
+.venv/bin/python wpdx/scripts/audit_wpdx.py
 .venv/bin/python -m unittest discover -s tests -v
 ```
 
@@ -50,7 +50,7 @@ need a separate observation key. `raw` contains only non-null original survey
 survey fields. This makes the number of stated fields useful for duplicate priority.
 `wpdx_record` preserves the complete CSV row, including derived values, identifiers
 and nulls. Applied rules and their evidence are JSON in `evidence`.
-`matched` is OSM-only and is absent. `scripts/wpdx_schema.py` declares the WPdx
+`matched` is OSM-only and is absent. `wpdx/scripts/wpdx_schema.py` declares the WPdx
 extension: 28 shared production columns plus `wpdx_record`, in group order.
 
 `observed` is the parsed ISO report date. Installation year is not substituted.
@@ -107,7 +107,7 @@ The detailed cleaned category remains in wpdx_record/evidence: repair-needed and
 remain distinct details of functional reports; abandoned is recorded separately.
 An exact original status contradicting the cleaned state gives conflicting.
 `status_id` means water present at assessment, not mechanical condition. Following
-the explicit decision in `wpdx_issues.md`, when the original status is empty,
+the explicit decision in `wpdx/docs/wpdx_issues.md`, when the original status is empty,
 Yes/No supplies reported functional/non-functional availability. A cleaned
 Non-Functional with no original status is WPdx's default, not evidence; without
 usable presence it becomes undetermined. Contradictions with presence are flagged.

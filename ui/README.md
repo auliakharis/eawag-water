@@ -1,5 +1,7 @@
 # ui
 
+The optional [MAP-FS2019 walking extension](../ui_pipeline/WALKING.md) adds **Walking accessibility (MAP 2019)** to the left model selector. It preserves Hybrid v2 on-premises access and restricts only mapped-point service, using population-weighted coverage within each original H3 res-9 cell. The right panel compares the adjusted result with the same original Hybrid scenario and JMP. There is no standalone accessibility overlay.
+
 Static map of the merged drinking-water records and the access layers built on them (Vite + TypeScript + MapLibre GL JS + PMTiles + h3-js). No
 backend: everything is read from `data/` next to `index.html`, the output of `python -m ui_pipeline run --area
 <area>` ([../ui_pipeline/README.md](../ui_pipeline/README.md)). The full parquet is never loaded; the browser
@@ -68,3 +70,5 @@ SVG (`charts.ts`). All basemaps are keyless; mind their usage terms (Esri World 
 | `src/charts.ts` | SVG charts: ladder bar, distance curve, ranking |
 | `scripts/verify.ts` | TS model vs `regions.json` (`node --experimental-strip-types scripts/verify.ts <data> RW,KE,SZ lng,lat,km`) |
 | `src/vocab.ts` | attribute values and colours |
+
+The [previous display audit](../ui_pipeline/audits/WALKING_AUDIT.md) and corrected raster tiles remain available as historical artifacts. The active walking layer now uses the adjusted Hybrid hexagon statistics.

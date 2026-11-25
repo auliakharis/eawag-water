@@ -1,0 +1,139 @@
+{
+  "cache": "data/derived/ui/cache/africa/walking/f47c5dcb06",
+  "routes": [
+    {
+      "place": "Nairobi",
+      "cells_checked": 1024,
+      "eligible_points": 3020,
+      "seed_pixels": 362,
+      "covered_cells": 395,
+      "max_error_minutes": 4.753258444623043e-07,
+      "examples": [
+        {
+          "minutes": 11.057472403360553,
+          "cached": 11.057472229003906
+        },
+        {
+          "minutes": 11.057479816452934,
+          "cached": 11.057479858398438
+        },
+        {
+          "minutes": 11.057483373777552,
+          "cached": 11.057483673095703
+        }
+      ]
+    },
+    {
+      "place": "Lagos",
+      "cells_checked": 1024,
+      "eligible_points": 1335,
+      "seed_pixels": 691,
+      "covered_cells": 505,
+      "max_error_minutes": 4.51274923207734e-07,
+      "examples": [
+        {
+          "minutes": 11.057457574242424,
+          "cached": 11.05745792388916
+        },
+        {
+          "minutes": 14.063976738133903,
+          "cached": 14.063976287841797
+        },
+        {
+          "minutes": 0.0,
+          "cached": 0.0
+        }
+      ]
+    },
+    {
+      "place": "Cairo",
+      "cells_checked": 1024,
+      "eligible_points": 140,
+      "seed_pixels": 52,
+      "covered_cells": 185,
+      "max_error_minutes": 4.6675767606529917e-07,
+      "examples": [
+        {
+          "minutes": 14.68737993830919,
+          "cached": 14.687379837036133
+        },
+        {
+          "minutes": 0.0,
+          "cached": 0.0
+        },
+        {
+          "minutes": 14.696731265409639,
+          "cached": 14.696731567382812
+        }
+      ]
+    },
+    {
+      "place": "Atlantic",
+      "cells_checked": 1024,
+      "eligible_points": 0,
+      "seed_pixels": 0,
+      "covered_cells": 0,
+      "max_error_minutes": 0.0,
+      "examples": []
+    },
+    {
+      "place": "Africa edge",
+      "cells_checked": 1024,
+      "eligible_points": 1,
+      "seed_pixels": 1,
+      "covered_cells": 0,
+      "max_error_minutes": 0.0,
+      "examples": []
+    }
+  ],
+  "population": [
+    {
+      "place": "Nairobi",
+      "window": [
+        777600,
+        259200
+      ],
+      "pixels": 777042,
+      "hex_region_rows": 429,
+      "total": 9212276.250180274,
+      "covered": 5523805.784415156
+    },
+    {
+      "place": "Lagos",
+      "window": [
+        658800,
+        230400
+      ],
+      "pixels": 2229595,
+      "hex_region_rows": 463,
+      "total": 18171384.386761665,
+      "covered": 12954756.393501997
+    },
+    {
+      "place": "Cairo",
+      "window": [
+        759600,
+        147600
+      ],
+      "pixels": 1332014,
+      "hex_region_rows": 200,
+      "total": 24079739.100286126,
+      "covered": 3832247.1001256704
+    }
+  ],
+  "raster": {
+    "counts": {
+      "0": 109156426,
+      "1": 742396,
+      "255": 0
+    },
+    "max_minutes": 14.999931335449219
+  },
+  "totals": {
+    "pop_walk_total": 1241479403.4670196,
+    "pop_walk_covered": 313689225.29874766,
+    "pop_walk_uncovered": 927790178.1682718,
+    "pop_walk_unknown": 0.0
+  },
+  "administrative_rollups": "All country/admin total, covered and unknown counts match rounded cache sums"
+}

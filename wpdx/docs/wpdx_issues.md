@@ -1,6 +1,6 @@
 # WPdx parquet: issues to fix before merging (2026-11-01)
 
-Checked file: `data/wpdx_basic.parquet` (838,209 rows), produced by `scripts/convert_wpdx.py` on `origin/morris-branch`.
+Checked file: `data/wpdx_basic.parquet` (838,209 rows), produced by `wpdx/scripts/convert_wpdx.py` on `origin/morris-branch`.
 Reference: the production schema in `eawag-water/water_core` (`schema.DrinkingWater`, vocabularies in
 `drinking_water`). Evidence is in the CSVs next to this file (`conform_problems.csv`, `value_counts.csv`, …).
 

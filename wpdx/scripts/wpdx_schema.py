@@ -3,7 +3,7 @@
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'water_core/src'))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'water_core/src'))
 
 from water_core.columns import Column, Table
 from water_core.schema import DrinkingWater

@@ -36,4 +36,4 @@ Filled counts mean non-NULL. Supported counts exclude markers and check the shar
 | wpdx_record | 0 (0.0%) | 838,209 (100.0%) | 0 → 838,209 | 0 | 0 / 0 / 0 | high |
 | geometry | 838,209 (100.0%) | 838,209 (100.0%) | 838,209 → 838,209 | 0 | 0 / 0 / 0 | high |
 
-Full rules, remaining-NULL reasons and percentages: `outputs/wpdx_mapping/field_audit.csv`. Unresolved source/technology combinations, ordered by frequency: `outputs/wpdx_mapping/unresolved_combinations.csv`.
+Full rules, remaining-NULL reasons and percentages: `wpdx/reports/field_audit.csv`. Unresolved source/technology combinations, ordered by frequency: `wpdx/reports/unresolved_combinations.csv`.

@@ -11,7 +11,7 @@ import geopandas as gpd
 import pandas as pd
 import shapely
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / 'water_core/src'))
 from water_core.columns import Marker
@@ -163,7 +163,7 @@ def classify(source_clean=None, tech_clean=None, source_category=None, tech_cate
 
 
 def status_mapping(clean=None, raw=None, presence=None):
-    """Apply the presence fallback explicitly approved in wpdx_issues.md.
+    """Apply the presence fallback explicitly approved in wpdx/docs/wpdx_issues.md.
 
     This is reported availability on the visit date, not proof of present-day
     mechanical condition. An empty raw status makes cleaned Non-Functional
@@ -237,7 +237,7 @@ notes photo_lnk orig_lnk data_lnk country_id'''.split())
 
 def raw_expression(originals, alias='o'):
     """Sparse survey fields: nulls and processing-derived fields are not statements."""
-    from scripts.convert_wpdx import quote
+    from wpdx.scripts.convert_wpdx import quote
     hashed = any(name.startswith('#') for name in originals)
     fields = [name for name in originals if
               (name.startswith('#') and name not in DERIVED_HASH_FIELDS) or
@@ -285,7 +285,7 @@ def deduplicate_observations(con):
 
 def harmonize_shared(con, regions, id_column=None):
     """Add shared semantic mappings to the existing inspected/validated relation."""
-    from scripts.convert_wpdx import quote, require
+    from wpdx.scripts.convert_wpdx import quote, require
     fields = [r[0] for r in con.execute('DESCRIBE wpdx_normalized').fetchall()]
     absent = [n for n in EXTRA_FIELDS if n not in fields]
     if absent:
@@ -367,7 +367,7 @@ def harmonize_shared(con, regions, id_column=None):
         FROM wpdx_target_checked t JOIN wpdx_shared_input v USING (_input_row)
         JOIN wpdx_shared_selection d USING (_input_row) JOIN wpdx_original o USING (_input_row)""")
     deduplicate_observations(con)
-    from scripts.wpdx_schema import WPDX_NAMES
+    from wpdx.scripts.wpdx_schema import WPDX_NAMES
     projection = ','.join('l.duplicate_of' if n == 'duplicate_of' else 'l.dup_rule' if n == 'dup_rule'
                           else '(c.included AND l.duplicate_of IS NULL) AS kept' if n == 'kept'
                           else f'c.{quote(n)}' for n in WPDX_NAMES)
@@ -382,8 +382,8 @@ def validate_contract(con, view='wpdx_exported', conform=True):
     `Table.conform` sees every actual record, not just sampled rows. No complete
     WPdx GeoDataFrame is allocated. SQL also checks constraints across batches.
     """
-    from scripts.convert_wpdx import quote, require
-    from scripts.wpdx_schema import WpdxDrinkingWater, WPDX_NAMES
+    from wpdx.scripts.convert_wpdx import quote, require
+    from wpdx.scripts.wpdx_schema import WpdxDrinkingWater, WPDX_NAMES
     types = {row[0]:row[1] for row in con.execute(f'DESCRIBE {view}').fetchall()}
     names = list(types)
     require(names == WPDX_NAMES, 'WPdx columns/order must follow WpdxDrinkingWater, without OSM matched')

@@ -26,7 +26,8 @@ COUNTRIES = ["countries"]
 
 def metric(id, label, num, den, scale=100, unit="%", stops=PCT, ramp=SEQ, levels=ALL, note="", rng=None):  # noqa: A002
     """rng: (num at the low end, num at the high end) of a range around the value (same den)."""
-    return {"id": id, "label": label, "num": num, "den": den, "scale": scale, "unit": unit, "stops": stops,
+    bounded = unit == "%" and "pop_prem" in num and den == ["pop_jmp"]
+    return {**({"max": 100} if bounded else {}), "id": id, "label": label, "num": num, "den": den, "scale": scale, "unit": unit, "stops": stops,
             "ramp": ramp, "levels": levels, "note": note, **({"range": {"lo": rng[0], "hi": rng[1]}} if rng else {})}  # fmt: skip
 
 
@@ -130,6 +131,8 @@ LAYERS = [
         "(several countries: weighted by JMP's populations).",
         "metrics": [
             metric("basal", "At least basic", ["jmp_basal"], ["jmp_pop"], levels=COUNTRIES),
+            metric("lim", "Limited service (lim_t)", ["jmp_lim"], ["jmp_lim_pop"], levels=COUNTRIES,
+                   note="improved source requiring over 30 minutes for collection, including queueing"),
             metric("imp_prem", "Improved, on premises", ["jmp_imp_prem"], ["jmp_pop"], levels=COUNTRIES),
             metric("pip", "Piped (incl. public taps)", ["jmp_pip"], ["jmp_pop"], levels=COUNTRIES),
             metric("ns", "Surface water", ["jmp_ns"], ["jmp_pop"], stops=[0, 2, 5, 10, 20, 40], levels=COUNTRIES),
@@ -168,6 +171,36 @@ LAYERS = [
 ]  # fmt: skip
 
 
+# Optional: advertised only after real walking outputs have been generated.
+WALKING = {
+    "id": "walking", "kind": "model", "label": "Walking accessibility (MAP 2019)",
+    "inputs": ["jmp", "points", "hrsl", "smod"], "level": "hex", "compare": "covered",
+    "scenarios": HYBRID_LABELS,
+    "description": "Hybrid v2 with its on-premises component unchanged. Only service from mapped points is "
+    "restricted by MAP-FS2019 walking access (30-minute round trip). Within each original res-9 population "
+    "cell and administrative region, mapped-point service is multiplied by the HRSL-weighted fraction "
+    "inside cached walking coverage, before aggregation. This assumes proportional service within each "
+    "Hybrid cell; unknown walking coverage does not retain off-premises service. Original Hybrid capacity "
+    "and source assumptions remain in force. The result cannot exceed the corresponding original Hybrid.",
+    "metrics": [
+        metric("covered", "Walking-adjusted Hybrid coverage", ["pop_prem", "pop_hw_off_{s}"], ["pop_jmp"],
+               rng=(["pop_prem_lo", "pop_hw_off_{s}_lo"], ["pop_prem_hi", "pop_hw_off_{s}_hi"])),
+        metric("original", "Original Hybrid coverage", PREM["best"], ["pop_jmp"]),
+        metric("diff", "Adjusted Hybrid − JMP at least basic", ["pop_prem", "pop_hw_off_{s}", "-pop_jmp_basal"],
+               ["pop_jmp"], unit=" pp", stops=[-60,-30,-10,0,10,30,60], ramp=DIV, levels=COUNTRIES),
+    ],
+    "ladder": [
+        part("On premises (unchanged)", ["pop_prem"], "#084081"),
+        part("Mapped-point service within walking coverage", ["pop_hw_off_{s}"], "#43a2ca"),
+        part("Not covered by adjusted Hybrid", ["pop_jmp", "-pop_prem", "-pop_hw_off_{s}"], "#cbd5e1"),
+    ],
+}
+
+
+def layers(include_walking=False):
+    return [*LAYERS, *([WALKING] if include_walking else [])]
+
+
 def scenarios(layer: dict) -> list[str]:
     return list(layer.get("scenarios") or [""])
 
@@ -176,9 +209,9 @@ def fields(terms: list[str], s: str) -> list[str]:
     return [t.lstrip("-").format(s=s) for t in terms]
 
 
-def _metric_fields(levels: set[str] | None = None) -> set[str]:
+def _metric_fields(levels: set[str] | None = None, include_walking=False) -> set[str]:
     out = set()
-    for layer in LAYERS:
+    for layer in layers(include_walking):
         for s in scenarios(layer):
             for m in layer["metrics"]:
                 if "num" in m and (levels is None or levels & set(m["levels"])):
@@ -188,16 +221,16 @@ def _metric_fields(levels: set[str] | None = None) -> set[str]:
     return out
 
 
-def used() -> set[str]:
+def used(include_walking=False) -> set[str]:
     """Every field a metric or ladder reads."""
-    return _metric_fields() - {"area_km2"}
+    return _metric_fields(include_walking=include_walking) - {"area_km2"}
 
 
-def hex_fields() -> set[str]:
+def hex_fields(include_walking=False) -> set[str]:
     """The fields hex.pmtiles carries: those of the metrics defined on hexagons."""
-    return _metric_fields({"hex"}) - {"area_km2"}
+    return _metric_fields({"hex"}, include_walking) - {"area_km2"}
 
 
 def jmp_fields() -> list[str]:
     """Country fields of the JMP layer: population and people per indicator, total / urban / rural."""
-    return [f"jmp_{x}{k}" for x in ("pop", *JMP_INDICATORS) for k in ("", "_u", "_r")]
+    return [f"jmp_{x}{k}" for x in ("pop", *JMP_INDICATORS, "lim_pop") for k in ("", "_u", "_r")]

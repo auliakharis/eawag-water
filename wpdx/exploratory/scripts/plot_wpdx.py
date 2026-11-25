@@ -18,4 +18,4 @@ ax.set_ylabel("Number of Records")
 
 plt.xticks(rotation=35, ha="right")
 plt.tight_layout()
-plt.savefig("outputs/wpdx_source_categories.png", dpi=200)
+plt.savefig("wpdx/exploratory/wpdx/exploratory/outputs/wpdx_source_categories.png", dpi=200)

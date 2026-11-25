@@ -11,7 +11,7 @@ from pathlib import Path
 
 import duckdb
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 TARGET_NAMES = '''source feature_id name observed feature_type layer potable
@@ -295,8 +295,8 @@ def harmonize(con):
 
 def export_and_validate(con, output, reference, stats, report, common_schema=True):
     """Write the production WPdx table and validate every actual exported record."""
-    from scripts.wpdx_mapping import validate_contract, VERSION
-    from scripts.wpdx_schema import WPDX_NAMES, WpdxDrinkingWater
+    from wpdx.scripts.wpdx_mapping import validate_contract, VERSION
+    from wpdx.scripts.wpdx_schema import WPDX_NAMES, WpdxDrinkingWater
     require(common_schema, 'Legacy prototype exports are not production conformant; use shared mapping')
     output, reference, report = Path(output), Path(reference), Path(report)
     require(output.resolve() != reference.resolve(), 'Output must not overwrite the reference.')
@@ -396,7 +396,7 @@ def main():
     parser.add_argument('--reference', type=Path, default=Path('data/reference/osm_world_drinking_water.parquet'))
     parser.add_argument('--id-column', help='Normalized identifier column; requires complete, unique values')
     parser.add_argument('--output', type=Path, help='Enable Basic harmonization and GeoParquet export')
-    parser.add_argument('--report', type=Path, default=Path('docs/datasets/WPdx_validation.md'))
+    parser.add_argument('--report', type=Path, default=Path('wpdx/docs/WPdx_validation.md'))
     parser.add_argument('--mapping-version', choices=['shared'], default='shared', help='Production water_core mapping; legacy v1 exports are no longer permitted')
     parser.add_argument('--regions', type=Path, help='Shared world admin GeoParquet (iso,country,geometry)')
     args = parser.parse_args()
@@ -413,7 +413,7 @@ def main():
         stats = build_pipeline(con, *paths, id_column=selected_id)
         if args.output:
             if args.mapping_version == 'shared':
-                from scripts.wpdx_mapping import harmonize_shared
+                from wpdx.scripts.wpdx_mapping import harmonize_shared
                 region_candidates = [ROOT/'data/derived/regions/world.parquet', ROOT/'data/reference/world.parquet', Path('/work/courses/dslab/team-02/aulia/eawag-water/data/world.parquet')]
                 region_path = args.regions or next((p for p in region_candidates if p.is_file()), None)
                 require(region_path is not None, 'Provide --regions with the shared world admin boundaries')

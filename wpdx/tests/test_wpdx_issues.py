@@ -1,4 +1,4 @@
-"""Regressions from wpdx_issues.md, checked against the actual production table."""
+"""Regressions from wpdx/docs/wpdx_issues.md, checked against the actual production table."""
 
 import contextlib
 import csv
@@ -10,9 +10,9 @@ from pathlib import Path
 
 import duckdb
 
-from scripts.convert_wpdx import TARGET_NAMES, build_pipeline, export_and_validate
-from scripts.wpdx_mapping import classify, harmonize_shared, status_mapping, validate_contract
-from scripts.wpdx_schema import WPDX_NAMES
+from wpdx.scripts.convert_wpdx import TARGET_NAMES, build_pipeline, export_and_validate
+from wpdx.scripts.wpdx_mapping import classify, harmonize_shared, status_mapping, validate_contract
+from wpdx.scripts.wpdx_schema import WPDX_NAMES
 
 
 class IssueRulesTests(unittest.TestCase):

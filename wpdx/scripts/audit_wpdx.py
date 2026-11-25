@@ -7,11 +7,11 @@ from pathlib import Path
 import duckdb
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT))
-from scripts.convert_wpdx import quote
-from scripts.wpdx_mapping import VERSION, SOURCE, RAW_SOURCE, TECH_CODES
-from scripts.wpdx_schema import WpdxDrinkingWater, WPDX_NAMES as TARGET_NAMES
+from wpdx.scripts.convert_wpdx import quote
+from wpdx.scripts.wpdx_mapping import VERSION, SOURCE, RAW_SOURCE, TECH_CODES
+from wpdx.scripts.wpdx_schema import WpdxDrinkingWater, WPDX_NAMES as TARGET_NAMES
 from water_core.columns import Marker
 from water_core.drinking_water import FeatureType
 from water_core.who import Who, COMPONENTS
@@ -146,8 +146,8 @@ def audit(before,after,out,docs):
         '|---|---:|---:|---:|---:|---|---|']
     for r in rows:
         audit_lines.append(f"| {r['field']} | {r['before_mapped']:,} ({r['before_mapped_pct']:.1f}%) | {r['after_mapped']:,} ({r['after_mapped_pct']:.1f}%) | {r['before_supported_value']:,} → {r['after_supported_value']:,} | {r['remaining_null']:,} | {r['undetermined']:,} / {r['conflicting']:,} / {r['not_applicable']:,} | {r['confidence']} |")
-    audit_lines+=['','Full rules, remaining-NULL reasons and percentages: `outputs/wpdx_mapping/field_audit.csv`. '
-                  'Unresolved source/technology combinations, ordered by frequency: `outputs/wpdx_mapping/unresolved_combinations.csv`.']
+    audit_lines+=['','Full rules, remaining-NULL reasons and percentages: `wpdx/reports/field_audit.csv`. '
+                  'Unresolved source/technology combinations, ordered by frequency: `wpdx/reports/unresolved_combinations.csv`.']
     (docs/'WPdx_mapping_audit.md').write_text('\n'.join(audit_lines)+'\n')
     # Schema-shaped documentation, with precisely the same required flags/vocabularies as code.
     schema=['# WPdx fit to the common OSM/mWater schema','',
@@ -208,8 +208,8 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--before',type=Path,default=ROOT/'data/processed/wpdx_basic.parquet')
     p.add_argument('--after',type=Path,default=ROOT/'data/wpdx_basic.parquet')
-    p.add_argument('--out',type=Path,default=ROOT/'outputs/wpdx_mapping')
-    a=p.parse_args();audit(a.before,a.after,a.out,ROOT/'docs/datasets')
+    p.add_argument('--out',type=Path,default=ROOT/'wpdx/reports')
+    a=p.parse_args();audit(a.before,a.after,a.out,ROOT/'wpdx/docs')
 
 
 if __name__=='__main__':main()

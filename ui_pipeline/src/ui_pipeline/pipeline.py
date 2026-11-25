@@ -81,6 +81,8 @@ def country_names(path: Path, codes) -> dict[str, str]:
 def stats(t: pd.DataFrame, info: pd.DataFrame) -> dict:
     """{id: {info..., fields...}} with population rounded."""
     t = t.round().astype("int64")
+    if "pop_walk_total" in t:
+        t["pop_walk_uncovered"] = t.pop_walk_total - t.pop_walk_covered
     return {k: {**info.loc[k].to_dict(), **t.loc[k].to_dict()} for k in t.index}
 
 
@@ -182,8 +184,12 @@ def hybrid_fields(cells: np.ndarray, pts: np.ndarray, records: pd.DataFrame, pop
     return {f"pop_h_{k}": np.where(pop_jmp > 0, v, 0.0) for k, v in m.items()}, info
 
 
-def run(data: Data, area: Area) -> Path:
+def run(data: Data, area: Area, include_walking=False) -> Path:
     paths, dest, tmp = inputs(data, area), out(data, area), cache(data, area)
+    walk_stats, walk_grid, walk_meta = None, None, None
+    if include_walking:
+        from . import walking_pipeline
+        walk_stats, walk_grid, walk_meta = walking_pipeline.prepare(data, area, read_regions(paths["regions"], area))
     with timed("read"):
         records, regions = read_records(paths["water"], area), read_regions(paths["regions"], area)
         table = jmp.read(paths["jmp"])
@@ -218,6 +224,10 @@ def run(data: Data, area: Area) -> Path:
         h, hybrid_info = hybrid_fields(cells, pts, records, pop, fields["pop_jmp"], prem)
         hybrid_info["downscaling"] = fit.info() | {"by_density": by_density(z, pop, prem["pop_prem"])}
         fields |= h
+        if include_walking:
+            fields |= walking_pipeline.adjust_hybrid(units, fields, paths, regions, walk_grid.parent)
+            walk_meta = dict(walk_meta, model="hybrid-v2-restricted",
+                             integration="unchanged prem + original off * HRSL-covered fraction per res-9 cell/region")
         del cells, pts, legacy, h
 
     region = pd.Index(regions.iso).get_indexer(records.region)
@@ -228,13 +238,19 @@ def run(data: Data, area: Area) -> Path:
         count_cols = aggregate.counts(records, sources, since)
         t = aggregate.table(units, fields, records, region, count_cols, bands, ghs)
         del fields, bands
-        if missing := sorted(catalog.used() - set(t.columns) - set(catalog.jmp_fields())):
+        if walk_stats is not None:
+            t = t.join(walk_stats, how="outer").fillna(0.0)
+            walking_pipeline.validate_stats(t, t["pop"])
+        if missing := sorted(catalog.used(include_walking) - set(t.columns) - set(catalog.jmp_fields())):
             raise ValueError(f"catalogue fields not computed: {missing}")
         reg, cell = t.index.get_level_values("region"), t.index.get_level_values("cell")
         by_region = aggregate.rollup(t, regions.iso.to_numpy()[reg])
         by_country = aggregate.rollup(t, regions.country.to_numpy()[reg])
-        hexes = t[sorted(catalog.hex_fields() & set(t.columns))]
+        hexes = t[sorted(catalog.hex_fields(include_walking) & set(t.columns))]
         levels = {res: (aggregate.rollup(hexes, aggregate.parent(cell, res)), z) for res, z in HEX.items()}
+    if include_walking:
+        for frame in (t, by_region, by_country, *(x[0] for x in levels.values())):
+            hybrid.validate_walking(frame)
     check_jmp(by_country, table)
     people = jmp.people(table, catalog.JMP_INDICATORS)  # the JMP layer: per country, JMP's own population
     by_country = by_country.join(people.reindex(by_country.index).fillna(0)[catalog.jmp_fields()])
@@ -246,6 +262,8 @@ def run(data: Data, area: Area) -> Path:
     countries["name"] = countries.country.map(country_names(paths["names"], countries.country))
     countries["area_km2"] = countries.country.map(regions.groupby("country").area_km2.sum())
     totals = by_country.sum().round().astype("int64").to_dict()
+    if include_walking:
+        totals["pop_walk_uncovered"] = totals["pop_walk_total"] - totals["pop_walk_covered"]
     known = table.reindex(sorted(set(regions.country)))
     meta = {
         "area": area.name, "generated": dt.date.today().isoformat(), "fields": list(by_country.columns), "sources": sources,
@@ -255,12 +273,14 @@ def run(data: Data, area: Area) -> Path:
         "availability": list(AVAILABILITY), "jmp": list(JMP), "recent_since": since, "pop_res": POP_RES,
         "chunk_res": CHUNK_RES, "hex": {str(r): z for r, z in HEX.items()}, "population_ramp": raster.RAMP,
         "bounds": list(regions.total_bounds), "totals": totals, "kept_records": len(records),
-        "regions": regions.iso.tolist(), "layers": catalog.LAYERS, "hybrid": hybrid_info,
+        "regions": regions.iso.tolist(), "layers": catalog.layers(include_walking), "hybrid": hybrid_info,
         "jmp_source": {"file": paths["jmp"].name, "total_only": jmp.total_only(known, "basal"),
                        "missing": sorted(known.index[known.basal_t.isna()]),
                        "countries": {c: {"year": int(r.year), "pop_t": round(r.pop_t), "prop_u": round(r.prop_u, 1)}
                                      for c, r in known.dropna(subset=["basal_t"]).iterrows()}},
     }  # fmt: skip
+    if walk_meta is not None:
+        meta["walking"] = walk_meta
     with timed("files"):
         cell_rows = pd.DataFrame({"chunk": aggregate.parent(units.cell, CHUNK_RES), "key": keys(units.cell),
                                   "pop": units["pop"], "region": units.region, "lon": lon, "lat": lat})  # fmt: skip
@@ -273,8 +293,6 @@ def run(data: Data, area: Area) -> Path:
         del cell_rows, point_rows
         doc = {"meta": meta, "countries": stats(by_country, countries.set_index("iso")[["name", "bbox", "area_km2"]]),
                "adm1": stats(by_region, regions.set_index("iso")[["name", "country", "bbox", "area_km2"]])}  # fmt: skip
-        with atomic(dest / "regions.json") as f:
-            f.write_text(json.dumps(doc, separators=(",", ":"), ensure_ascii=False, allow_nan=False))
         tiles.regions(regions, countries, dest / "regions.pmtiles", tmp)
         tiles.hexagons(levels, dest / "hex.pmtiles", tmp)
         tiles.points(records, dest / "water.pmtiles", tmp)
@@ -289,6 +307,9 @@ def run(data: Data, area: Area) -> Path:
             n = raster.write({"smod": smod}, config.SMOD_ZOOMS, regions.total_bounds, f, kind="smod", meta={
                 "name": "GHS-SMOD 2025", "attribution": "GHS-SMOD R2023A © European Commission, JRC"})  # fmt: skip
         log.info("smod.pmtiles: %d tiles", n)
+        # Advertise the new catalogue/metrics only after every referenced tile archive is complete.
+        with atomic(dest / "regions.json") as f:
+            f.write_text(json.dumps(doc, separators=(",", ":"), ensure_ascii=False, allow_nan=False))
     for p in sorted(dest.glob("*")):
         size = sum(f.stat().st_size for f in p.rglob("*")) if p.is_dir() else p.stat().st_size
         log.info("%s: %.1f MB", p.name, size / 2**20)

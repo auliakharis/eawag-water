@@ -18,6 +18,8 @@ export interface Meta extends WorkerMeta {
   totals: Stats;
   regions: string[]; // adm1 ids by region row (chunk files)
   layers: Layer[]; // the layer catalogue (ui_pipeline/catalog.py)
+  hex_tiles?: string;
+  walking?: { model?: string; overlay: string; asset: string; one_way_minutes: number; round_trip_minutes: number; cache_key: string };
   hybrid: {
     reach_m: Record<string, number>; capacity: Record<string, number>; rounds: number; shrink: number; walk: Record<string, Record<string, number>>;
     downscaling: { b: number; b_lo: number; b_hi: number; rmse_pp: number; rmse_flat_pp: number; tolerance: number; by_density: [number | null, number | null][] };

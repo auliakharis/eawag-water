@@ -1,3 +1,4 @@
+import { selectableLayers } from "./accessibility";
 // Selection stats: the active layer's value, the access estimates compared (models and JMP data, each only at the levels
 // it is defined), the active layer's ladder, distance curve (nearest point v1), ranking of sub-regions by the active
 // metric, collapsible details (mapped points, method), CSV.
@@ -30,7 +31,7 @@ const scenLabel = (l: Layer, s: string) => (l.scenarios ? l.scenarios[s] : "");
 // one row per compared layer: its metric if defined at the selection's level, else its finer one (compare_fine), else
 // "–"; JMP also its own urban / rural (national definitions)
 function compareTable(meta: Meta, v: View, s: Stats): string {
-  const rows = meta.layers.filter((l) => l.compare).map((l) => {
+  const rows = selectableLayers(meta.layers).filter((l) => l.compare).map((l) => {
     const sc = scen(v, l);
     const main = metricOf(l, l.compare), fine = l.compare_fine ? metricOf(l, l.compare_fine) : undefined;
     const m = allowed(main, v.level) ? main : fine && allowed(fine, v.level) ? fine : undefined;
@@ -51,7 +52,7 @@ function ladder(v: View, s: Stats, w: number): string {
   const total = values.reduce((a, p) => a + p.value, 0);
   if (!Number.isFinite(total)) return "";
   const whole = parts.length === v.layer.ladder!.length;
-  const title = whole ? "Population by service level" : "People without water on premises";
+  const title = v.layer.id === "walking" ? "Population by adjusted service level" : whole ? "Population by service level" : "People without water on premises";
   return `<h3>${title} · ${v.layer.label}</h3>${coverage(w, `${v.layer.label}: ${title.toLowerCase()}`, values, total)}`;
 }
 
@@ -65,6 +66,23 @@ function bars(title: string, attr: string, prefix: string, values: string[], s: 
     })
     .join("");
   return `<h3>${title}</h3>${rows}`;
+}
+
+// Available for precomputed administrative selections only; never infer national JMP for an admin region.
+export function walkingStats(meta: Meta, v: View, s: Stats): string {
+  if (meta.walking?.model !== "hybrid-v2-restricted" || !["countries", "adm1"].includes(v.level)) return "";
+  const total = s.pop_jmp;
+  if (!(total > 0)) return '<h3>Walking-adjusted Hybrid</h3><p class="callout">No comparable Hybrid estimate for this selection.</p>';
+  const scenario = v.scenarios.walking || "main";
+  const row = (title: string, n: number, den = total) => `<tr><th>${title}</th><td>${pct(Math.min(n, den), den)}<br><span class="rng">${fmt.format(n)} people</span></td></tr>`;
+  return `<h3>Walking-adjusted Hybrid</h3><table class="cmp">
+    ${row("Adjusted coverage", s.pop_prem + s[`pop_hw_off_${scenario}`])}
+    ${row("Original Hybrid coverage", s.pop_prem + s[`pop_h_off_${scenario}`])}
+    ${row("On premises (unchanged)", s.pop_prem)}</table>
+    ${v.level === "countries" && s.jmp_pop > 0 ? `<h3>JMP 2025 · country estimates</h3><table class="cmp">
+      ${row("At least basic", s.jmp_basal, s.jmp_pop)}
+      ${s.jmp_lim_pop > 0 ? row("Limited service (lim_t)", s.jmp_lim, s.jmp_lim_pop) : ""}</table>`
+      : '<p class="detail">JMP comparisons are available for whole countries only.</p>'}`;
 }
 
 export function assumptionsText(meta: Meta, a: Assumptions): string {
@@ -131,6 +149,7 @@ export function render(el: HTMLElement, meta: Meta, sel: Selection, v: View, a: 
     ${why ? `<p class="callout">${why}</p>` : ""}
     <h3>Access to drinking water</h3>
     ${compareTable(meta, v, s)}
+    ${walkingStats(meta, v, s)}
     ${ladder(v, s, w)}
     ${v.layer.id === "legacy" && Number.isFinite(curves[0].perBand[0]) ? `<h3>Distance to the nearest point</h3>
     ${distance(w, "Share of the population whose nearest eligible access point / enabled infrastructure facility lies within a distance", meta.bands, s.pop, curves, meta.ap_classes.map((c) => a[c].radius))}` : ""}
