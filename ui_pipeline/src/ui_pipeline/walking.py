@@ -5,8 +5,8 @@ WGS84 geodesic distance. No diagonal corner cutting through masked/water pixels.
 The source pixel starts at zero: this is a ~1 km raster proxy, not a footpath router.
 """
 
-import heapq
 import hashlib
+import heapq
 import json
 import logging
 import math
@@ -59,23 +59,33 @@ def eligible(records: pd.DataFrame) -> np.ndarray:
     infrastructure (including spring boxes), non-functional and explicitly non-potable
     records are excluded. The merged `kept` flag remains authoritative.
     """
-    direct = records.feature_type.isin([
-        "drinking_water_point", "water_point", "water_tap", "water_well", "spring", "other_with_drinking_water",
-    ])
+    direct = records.feature_type.isin(
+        [
+            "drinking_water_point",
+            "water_point",
+            "water_tap",
+            "water_well",
+            "spring",
+            "other_with_drinking_water",
+        ]
+    )
     fountain = (records.feature_type == "fountain") & records.potable.isin(["yes", "conditional"])
-    return (records.kept.fillna(False) & (records.layer == "access_point") & (direct | fountain)
-            & ~records.availability.isin(["non_functional", "conflicting"])
-            & ~records.potable.isin(["no", "conflicting"])).to_numpy(bool)
+    return (
+        records.kept.fillna(False)
+        & (records.layer == "access_point")
+        & (direct | fountain)
+        & ~records.availability.isin(["non_functional", "conflicting"])
+        & ~records.potable.isin(["no", "conflicting"])
+    ).to_numpy(bool)
 
 
 def edge_lengths(transform, height: int) -> np.ndarray:
     """Metres for each row and each neighbour on a north-up EPSG:4326 grid."""
     lat = transform.f + (np.arange(height) + 0.5) * transform.e
     lon = np.zeros(height)
-    return np.column_stack([
-        GEOD.inv(lon, lat, lon + dc * transform.a, lat + dr * transform.e)[2]
-        for dr, dc in DIRECTIONS
-    ])
+    return np.column_stack(
+        [GEOD.inv(lon, lat, lon + dc * transform.a, lat + dr * transform.e)[2] for dr, dc in DIRECTIONS]
+    )
 
 
 def halo_pixels(lengths: np.ndarray, threshold=THRESHOLD, minimum=MIN_FRICTION) -> int:
@@ -90,8 +100,7 @@ def halo_pixels(lengths: np.ndarray, threshold=THRESHOLD, minimum=MIN_FRICTION) 
     return math.floor(threshold / (minimum * shortest)) + 1
 
 
-def accumulated_cost(friction: np.ndarray, sources: np.ndarray, lengths: np.ndarray,
-                     threshold=THRESHOLD) -> np.ndarray:
+def accumulated_cost(friction: np.ndarray, sources: np.ndarray, lengths: np.ndarray, threshold=THRESHOLD) -> np.ndarray:
     """Multi-source Dijkstra on an implicit 8-neighbour graph; inf means not reached
     within threshold, including barriers. Only the local tile and heap are allocated.
     NaN/inf/nonpositive friction is impassable. Sources: (row, col) pairs.
@@ -135,8 +144,9 @@ def windows(width, height, size=TILE):
 
 
 def expand(win, halo, width, height):
-    return Window(win.col_off - halo, win.row_off - halo, win.width + 2 * halo,
-                  win.height + 2 * halo).intersection(Window(0, 0, width, height))
+    return Window(win.col_off - halo, win.row_off - halo, win.width + 2 * halo, win.height + 2 * halo).intersection(
+        Window(0, 0, width, height)
+    )
 
 
 def inspect(path: Path, bounds) -> dict:
@@ -160,8 +170,11 @@ def inspect(path: Path, bounds) -> dict:
         if src.scales != (1.0,) or src.offsets != (0.0,):
             raise ValueError("friction must contain unscaled min/m values")
         native = record.get("transform", [])
-        if (record.get("crs") not in (None, "EPSG:4326") or len(native) != 6
-                or not np.allclose([t.a, t.b, t.d, t.e], np.asarray(native)[[0, 1, 3, 4]], rtol=0, atol=1e-10)):
+        if (
+            record.get("crs") not in (None, "EPSG:4326")
+            or len(native) != 6
+            or not np.allclose([t.a, t.b, t.d, t.e], np.asarray(native)[[0, 1, 3, 4]], rtol=0, atol=1e-10)
+        ):
             raise ValueError("sidecar must contain the original Earth Engine projection transform")
         offsets = [(t.c - native[2]) / t.a, (t.f - native[5]) / t.e]
         if not np.allclose(offsets, np.round(offsets), rtol=0, atol=1e-6):
@@ -169,8 +182,12 @@ def inspect(path: Path, bounds) -> dict:
         lengths = edge_lengths(t, src.height)
         halo = halo_pixels(lengths)
         core = aligned_window(t, bounds)
-        if (core.col_off < halo or core.row_off < halo or core.col_off + core.width + halo > src.width
-                or core.row_off + core.height + halo > src.height):
+        if (
+            core.col_off < halo
+            or core.row_off < halo
+            or core.col_off + core.width + halo > src.width
+            or core.row_off + core.height + halo > src.height
+        ):
             raise ValueError(f"friction extent must enclose all Africa bounds {list(bounds)} plus {halo} native pixels")
         # Deterministic small-window checks, not a continental cost computation.
         height, width = min(128, int(core.height)), min(128, int(core.width))
@@ -178,8 +195,13 @@ def inspect(path: Path, bounds) -> dict:
             for c in np.linspace(core.col_off, core.col_off + core.width - width, 5).astype(int):
                 win = Window(c, r, width, height)
                 validate_values(src.read(1, window=win, masked=True))
-        return {"halo": halo, "core": list(core.flatten()), "shape": [src.height, src.width],
-                "pixel_degrees": t.a, "provenance": record}
+        return {
+            "halo": halo,
+            "core": list(core.flatten()),
+            "shape": [src.height, src.width],
+            "pixel_degrees": t.a,
+            "provenance": record,
+        }
 
 
 def validate_values(values):

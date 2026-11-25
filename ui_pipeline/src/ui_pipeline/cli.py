@@ -49,6 +49,7 @@ def main() -> None:
     issues = problems(where)
     if a.walking:
         from .walking_pipeline import problems as walking_problems
+
         issues.extend(walking_problems(where, ar))
     if issues:
         for issue in issues:

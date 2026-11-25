@@ -188,6 +188,7 @@ def run(where: Paths, area: Area, include_walking=False) -> Path:
     walk_stats, walk_grid, walk_meta = None, None, None
     if include_walking:
         from . import walking_pipeline
+
         walk_stats, walk_grid, walk_meta = walking_pipeline.prepare(where, area, read_regions(paths["regions"], area))
     with timed("read"):
         records, regions = read_records(paths["water"], area), read_regions(paths["regions"], area)
@@ -225,8 +226,11 @@ def run(where: Paths, area: Area, include_walking=False) -> Path:
         fields |= h
         if include_walking:
             fields |= walking_pipeline.adjust_hybrid(units, fields, paths, regions, walk_grid.parent)
-            walk_meta = dict(walk_meta, model="hybrid-v2-restricted",
-                             integration="unchanged prem + original off * HRSL-covered fraction per res-9 cell/region")
+            walk_meta = dict(
+                walk_meta,
+                model="hybrid-v2-restricted",
+                integration="unchanged prem + original off * HRSL-covered fraction per res-9 cell/region",
+            )
         del cells, pts, legacy, h
 
     region = pd.Index(regions.iso).get_indexer(records.region)
@@ -240,7 +244,7 @@ def run(where: Paths, area: Area, include_walking=False) -> Path:
         if walk_stats is not None:
             t = t.join(walk_stats, how="outer").fillna(0.0)
             walking_pipeline.validate_stats(t, t["pop"])
-        if missing := sorted(catalog.used(include_walking) - set(t.columns) - set(catalog.jmp_fields())):
+        if missing := sorted(catalog.used(include_walking) - set(t.columns) - set(catalog.jmp_fields(include_walking))):
             raise ValueError(f"catalogue fields not computed: {missing}")
         reg, cell = t.index.get_level_values("region"), t.index.get_level_values("cell")
         by_region = aggregate.rollup(t, regions.iso.to_numpy()[reg])
@@ -252,7 +256,7 @@ def run(where: Paths, area: Area, include_walking=False) -> Path:
             hybrid.validate_walking(frame)
     check_jmp(by_country, table)
     people = jmp.people(table, catalog.JMP_INDICATORS)  # the JMP layer: per country, JMP's own population
-    by_country = by_country.join(people.reindex(by_country.index).fillna(0)[catalog.jmp_fields()])
+    by_country = by_country.join(people.reindex(by_country.index).fillna(0)[catalog.jmp_fields(include_walking)])
 
     regions["bbox"] = [[round(v, 4) for v in b] for b in regions.geometry.bounds.to_numpy()]
     countries = regions.dissolve("country", as_index=False)  # not a clean coverage: no method="coverage"
@@ -312,6 +316,9 @@ def run(where: Paths, area: Area, include_walking=False) -> Path:
         if (csv := paths.get("vlm")) and csv.is_file():
             vlm.write(csv, paths["water"], area, dest)
         if include_walking:
+            from . import walking_report
+
+            walking_report.write(by_country, table, countries.set_index("iso").name.to_dict(), dest)
             with atomic(dest / "regions.json") as f:
                 f.write_text(json.dumps(doc, separators=(",", ":"), ensure_ascii=False, allow_nan=False))
     for p in sorted(dest.glob("*")):

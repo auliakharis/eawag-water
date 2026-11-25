@@ -28,9 +28,16 @@ def pixel_table(lon, lat, region, pop, status, res=None) -> pd.DataFrame:
     """
     cell = np.fromiter(map(h3.latlng_to_cell, lat, lon, [config.POP_RES] * len(lat)), np.uint64, len(lat))
     covered = pop * (status == 1)
-    df = pd.DataFrame({"cell": aggregate.parent(cell, max(config.HEX) if res is None else res), "region": region,
-                       "pop_walk_total": pop, "pop_walk_covered": covered,
-                       "pop_walk_uncovered": pop - covered, "pop_walk_unknown": pop * (status == walking.UNKNOWN)})
+    df = pd.DataFrame(
+        {
+            "cell": aggregate.parent(cell, max(config.HEX) if res is None else res),
+            "region": region,
+            "pop_walk_total": pop,
+            "pop_walk_covered": covered,
+            "pop_walk_uncovered": pop - covered,
+            "pop_walk_unknown": pop * (status == walking.UNKNOWN),
+        }
+    )
     return df.groupby(["cell", "region"], sort=False)[walking.FIELDS].sum()
 
 
@@ -75,8 +82,12 @@ def _window(job):
             status = sample(s["coverage"], lon, lat)
             result = pixel_table(lon, lat, reg[rr, cc] - 1, weights, status, s["res"])
             # Independent direct raster sums versus H3/region bins for every window.
-            direct = [weights.sum(), weights[status == 1].sum(), weights[status != 1].sum(),
-                      weights[status == walking.UNKNOWN].sum()]
+            direct = [
+                weights.sum(),
+                weights[status == 1].sum(),
+                weights[status != 1].sum(),
+                weights[status == walking.UNKNOWN].sum(),
+            ]
             np.testing.assert_allclose(result.sum().to_numpy(float), direct, rtol=1e-10, atol=1e-5)
     with atomic(dest) as tmp:
         result.to_parquet(tmp)
@@ -91,7 +102,14 @@ def run(hrsl, regions, coverage, cache: Path, workers: int, res=None) -> pd.Data
             raise ValueError("HRSL must use the existing north-up WGS84 pixel grid")
         c, r, w, h = population.extent(src.transform, regions.total_bounds)
     jobs = [(x, y) for y in range(r, r + h, config.WINDOW) for x in range(c, c + w, config.WINDOW)]
-    _state.update(res=max(config.HEX) if res is None else res, hrsl=hrsl, coverage_path=coverage, shapes=shapes, tree=shapely.STRtree(shapes), cache=cache)
+    _state.update(
+        res=max(config.HEX) if res is None else res,
+        hrsl=hrsl,
+        coverage_path=coverage,
+        shapes=shapes,
+        tree=shapely.STRtree(shapes),
+        cache=cache,
+    )
     parts = []
     last_log = time.monotonic()
     try:

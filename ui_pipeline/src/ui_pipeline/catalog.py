@@ -170,8 +170,12 @@ LAYERS = [
 
 # Optional: advertised only after real walking outputs have been generated.
 WALKING = {
-    "id": "walking", "kind": "model", "label": "Walking accessibility (MAP 2019)",
-    "inputs": ["jmp", "points", "hrsl", "smod"], "level": "hex", "compare": "covered",
+    "id": "walking",
+    "kind": "model",
+    "label": "Walking accessibility (MAP 2019)",
+    "inputs": ["jmp", "points", "hrsl", "smod"],
+    "level": "hex",
+    "compare": "covered",
     "scenarios": HYBRID_LABELS,
     "description": "Hybrid v2 with its on-premises component unchanged. Only service from mapped points is "
     "restricted by MAP-FS2019 walking access (30-minute round trip). Within each original res-9 population "
@@ -180,11 +184,24 @@ WALKING = {
     "Hybrid cell; unknown walking coverage does not retain off-premises service. Original Hybrid capacity "
     "and source assumptions remain in force. The result cannot exceed the corresponding original Hybrid.",
     "metrics": [
-        metric("covered", "Walking-adjusted Hybrid coverage", ["pop_prem", "pop_hw_off_{s}"], ["pop_jmp"],
-               rng=(["pop_prem_lo", "pop_hw_off_{s}_lo"], ["pop_prem_hi", "pop_hw_off_{s}_hi"])),
+        metric(
+            "covered",
+            "Walking-adjusted Hybrid coverage",
+            ["pop_prem", "pop_hw_off_{s}"],
+            ["pop_jmp"],
+            rng=(["pop_prem_lo", "pop_hw_off_{s}_lo"], ["pop_prem_hi", "pop_hw_off_{s}_hi"]),
+        ),
         metric("original", "Original Hybrid coverage", PREM["best"], ["pop_jmp"]),
-        metric("diff", "Adjusted Hybrid − JMP at least basic", ["pop_prem", "pop_hw_off_{s}", "-pop_jmp_basal"],
-               ["pop_jmp"], unit=" pp", stops=[-60,-30,-10,0,10,30,60], ramp=DIV, levels=COUNTRIES),
+        metric(
+            "diff",
+            "Adjusted Hybrid − JMP at least basic",
+            ["pop_prem", "pop_hw_off_{s}", "-pop_jmp_basal"],
+            ["pop_jmp"],
+            unit=" pp",
+            stops=[-60, -30, -10, 0, 10, 30, 60],
+            ramp=DIV,
+            levels=COUNTRIES,
+        ),
     ],
     "ladder": [
         part("On premises (unchanged)", ["pop_prem"], "#084081"),
@@ -233,6 +250,11 @@ def hex_fields(include_walking=False) -> set[str]:
     return _metric_fields({"hex"}, include_walking) - {"area_km2"}
 
 
-def jmp_fields() -> list[str]:
-    """Country fields of the JMP layer: population and people per indicator, total / urban / rural."""
-    return [f"jmp_{x}{k}" for x in ("pop", *JMP_INDICATORS, "lim_pop") for k in ("", "_u", "_r")]
+def jmp_fields(include_walking=False) -> list[str]:
+    """Country fields of the JMP layer: population and people per indicator, total / urban / rural (with walking also
+    jmp_lim_pop: the population of the countries with a limited-service estimate)."""
+    return [
+        f"jmp_{x}{k}"
+        for x in ("pop", *JMP_INDICATORS, *(["lim_pop"] if include_walking else []))
+        for k in ("", "_u", "_r")
+    ]

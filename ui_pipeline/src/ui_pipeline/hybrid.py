@@ -134,6 +134,7 @@ def model(cells: np.ndarray, demand: np.ndarray | dict[str, np.ndarray], points:
                         f"none_{s}{v}": np.where(in_reach, 0.0, unmet)}  # fmt: skip
     return out
 
+
 def walking_adjusted(fields: dict, fraction: np.ndarray) -> dict:
     """Restrict existing off-premises service, without reallocating capacity or changing prem.
 
@@ -170,6 +171,5 @@ def validate_walking(fields):
             raise ValueError("nonfinite Hybrid population")
         # Floating accumulation tolerance only; no alteration to the original model.
         tol = 1e-7 + den * 1e-12
-        if ((prem < -tol) | (adjusted < -tol) | (adjusted > off + tol)
-                | (prem + off > den + tol)).any():
+        if ((prem < -tol) | (adjusted < -tol) | (adjusted > off + tol) | (prem + off > den + tol)).any():
             raise ValueError("expected 0 <= walking-adjusted Hybrid <= Hybrid <= population")
