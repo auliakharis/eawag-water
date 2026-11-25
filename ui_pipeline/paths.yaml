@@ -28,6 +28,10 @@ inputs:
   jmp: jmp/JMP_WASH_HH_2025_by_country.xlsx
   # optional: country names
   names: population/worldbank_population.csv
+  # optional: MAP walking-only cost grid; required only with --walking
+  friction:
+    - accessibility/map_fs2019/2020_walking_only_friction_surface.geotiff
+    - accessibility/map_fs2019/2019_v5_1_walking_only.tif
   # optional: photo checks of mWater records by a vision-language model (vlm.py)
   vlm: vlm_results.csv
 

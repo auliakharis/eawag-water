@@ -59,9 +59,9 @@ const fadeIn: ExpressionSpecification = ["interpolate", ["linear"], ["zoom"], HE
 
 export const nativeId = (layer: Layer) => `native-${layer.id}`;
 
-export function addLayers(map: MlMap, catalog: Layer[]) {
+export function addLayers(map: MlMap, catalog: Layer[], hexTiles = "hex.pmtiles") {
   const pm = (f: string) => `pmtiles://${dataUrl(f)}`;
-  map.addSource("hex", { type: "vector", url: pm("hex.pmtiles") });
+  map.addSource("hex", { type: "vector", url: pm(hexTiles) });
   map.addSource("regions", { type: "vector", url: pm("regions.pmtiles"), promoteId: { countries: "iso", adm1: "iso" } });
   map.addSource("water", { type: "vector", url: pm("water.pmtiles") });
   map.addSource("radius", { type: "geojson", data: { type: "FeatureCollection", features: [] } });

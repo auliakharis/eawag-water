@@ -9,6 +9,7 @@ export type Level = "native" | "hex" | "adm1" | "countries";
 export interface Metric {
   id: string; label: string; levels: Level[]; note?: string;
   num: string[]; den: string[]; scale: number; unit: string; stops: number[]; ramp: "seq" | "div";
+  max?: number; // optional metric display bound; existing metrics remain unchanged
   categories?: [label: string, color: string][];
   range?: { lo: string[]; hi: string[] }; // numerators at the ends of an uncertainty range (same den)
 }
@@ -40,7 +41,7 @@ export const allowed = (m: Metric, level: Level) => m.levels.includes(level);
 export function value(m: Metric, s: string, get: Getter): number {
   if (!numeric(m)) return NaN;
   const den = sum(m.den, s, get);
-  return den > 0 ? (m.scale * sum(m.num, s, get)) / den : NaN;
+  return den > 0 ? Math.min(m.max ?? Infinity, (m.scale * sum(m.num, s, get)) / den) : NaN;
 }
 
 // the ends of the metric's range, lowest first (undefined if it has none)
@@ -69,7 +70,8 @@ export const metricOf = (layer: Layer, id?: string) => layer.metrics.find((m) =>
 export function expr(m: Metric, s: string): ExpressionSpecification {
   const terms = (ts: string[]): ExpressionSpecification =>
     ["+", 0, ...ts.map((t): ExpressionSpecification => ["*", sign(t), ["coalesce", ["get", field(t, s)], 0]])] as ExpressionSpecification;
-  return ["case", [">", terms(m.den), 0], ["*", m.scale, ["/", terms(m.num), terms(m.den)]], NONE];
+  const ratio: ExpressionSpecification = ["*", m.scale, ["/", terms(m.num), terms(m.den)]];
+  return ["case", [">", terms(m.den), 0], m.max === undefined ? ratio : ["min", m.max, ratio], NONE];
 }
 
 export const stateValue: ExpressionSpecification = ["coalesce", ["feature-state", "v"], NONE];

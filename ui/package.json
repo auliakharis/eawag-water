@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "verify:walking": "esbuild scripts/verify-walking.ts --bundle --platform=node --format=esm --packages=external --outfile=node_modules/.cache/verify-walking.mjs && node node_modules/.cache/verify-walking.mjs"
   },
   "dependencies": {
     "h3-js": "4.4.0",

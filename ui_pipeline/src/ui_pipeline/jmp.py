@@ -70,4 +70,6 @@ def people(jmp: pd.DataFrame, indicators) -> pd.DataFrame:
         out[f"jmp_pop{k}"] = p.where(split, 0)
         for i in indicators:
             out[f"jmp_{i}{k}"] = (p * jmp[f"{i}_{col}"] / 100).where(split, 0)
+            if i == "lim":  # walking comparison: population of countries with a limited-service estimate
+                out[f"jmp_lim_pop{k}"] = p.where(split & jmp[f"lim_{col}"].notna(), 0)
     return pd.DataFrame(out).fillna(0)

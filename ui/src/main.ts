@@ -61,6 +61,7 @@ function levelOf(l: Layer): Level {
 function view(): View {
   const layer = layerOf();
   const scenarios = Object.fromEntries(data.meta.layers.map((l) => [l.id, scenarioOf(l, state.scenario[l.id])]));
+  if (layer.id === "walking") scenarios.hybrid = scenarios.walking;
   return { layer, metric: metricOf(layer, state.metric[layer.id]), scenarios, level: selectionLevel(), labels: Object.fromEntries(data.meta.layers.map((l) => [l.id, l.label])) };
 }
 
@@ -543,7 +544,7 @@ async function start() {
   rowOf = new Map(meta.regions.map((iso, i) => [iso, i]));
   restoreOpen(document);
   document.addEventListener("toggle", saveOpen, true); // toggle does not bubble
-  addLayers(map, meta.layers);
+  addLayers(map, meta.layers, meta.hex_tiles);
   buildLayerList();
   buildFilters(data);
   buildAssumptions();
