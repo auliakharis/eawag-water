@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wpdx_pipeline"
+version = "0.1.0"
+description = "Water Point Data Exchange (WPdx-Basic) -> shared drinking-water table, with mapping audit tables"
+requires-python = ">=3.12"
+dependencies = ["water_core", "duckdb>=2.0", "geopandas>=1.0", "pandas>=3.0", "shapely>=2.0", "pyarrow", "pycountry"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

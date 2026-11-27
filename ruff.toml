@@ -1,5 +1,6 @@
 line-length = 120
 src = ["*/src"]  # first-party: water_core and every pipeline
+extend-exclude = ["wpdx_pipeline/archive"]  # historical WPdx notebooks and scripts, kept as they were
 
 [lint]
 select = ["E", "F", "I", "UP", "B"]

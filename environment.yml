@@ -13,6 +13,7 @@ dependencies:
   - shapely=2.1
   - pandas=3.0
   - pyarrow=25
+  - python-duckdb=2.0  # wpdx_pipeline: out-of-core harmonization of the WPdx CSV
   - pyogrio
   - pyproj
   - numpy
