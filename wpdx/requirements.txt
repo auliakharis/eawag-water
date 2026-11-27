@@ -1,0 +1,6 @@
+# Install from the repository root: python -m pip install -r wpdx/requirements.txt
+-e ./water_core
+duckdb==2.0.0
+pycountry
+matplotlib
+pytest

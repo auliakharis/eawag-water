@@ -11,3 +11,6 @@ dependencies = ["water_core", "geopandas>=1.0", "pandas>=3.0", "numpy", "scipy",
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+ui_pipeline = ["map_walking_2020.json"]

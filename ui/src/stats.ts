@@ -51,7 +51,7 @@ function ladder(v: View, s: Stats, w: number): string {
   const total = values.reduce((a, p) => a + p.value, 0);
   if (!Number.isFinite(total)) return "";
   const whole = parts.length === v.layer.ladder!.length;
-  const title = whole ? "Population by service level" : "People without water on premises";
+  const title = v.layer.id === "walking" ? "Population by adjusted service level" : whole ? "Population by service level" : "People without water on premises";
   return `<h3>${title} · ${v.layer.label}</h3>${coverage(w, `${v.layer.label}: ${title.toLowerCase()}`, values, total)}`;
 }
 
@@ -65,6 +65,23 @@ function bars(title: string, attr: string, prefix: string, values: string[], s: 
     })
     .join("");
   return `<h3>${title}</h3>${rows}`;
+}
+
+// Available for precomputed administrative selections only; never infer national JMP for an admin region.
+export function walkingStats(meta: Meta, v: View, s: Stats): string {
+  if (v.layer.id !== "walking" || meta.walking?.model !== "hybrid-v2-restricted" || !["countries", "adm1"].includes(v.level)) return "";
+  const total = s.pop_jmp;
+  if (!(total > 0)) return '<h3>Walking-adjusted Hybrid</h3><p class="callout">No comparable Hybrid estimate for this selection.</p>';
+  const scenario = v.scenarios.walking || "main";
+  const row = (title: string, n: number, den = total) => `<tr><th>${title}</th><td>${pct(Math.min(n, den), den)}<br><span class="rng">${fmt.format(n)} people</span></td></tr>`;
+  return `<h3>Walking-adjusted Hybrid</h3><table class="cmp">
+    ${row("Adjusted coverage", s.pop_prem + s[`pop_hw_off_${scenario}`])}
+    ${row("Original Hybrid coverage", s.pop_prem + s[`pop_h_off_${scenario}`])}
+    ${row("On premises (unchanged)", s.pop_prem)}</table>
+    ${v.level === "countries" && s.jmp_pop > 0 ? `<h3>JMP 2025 · country estimates</h3><table class="cmp">
+      ${row("At least basic", s.jmp_basal, s.jmp_pop)}
+</table>`
+      : '<p class="detail">JMP comparisons are available for whole countries only.</p>'}`;
 }
 
 export function assumptionsText(meta: Meta, a: Assumptions): string {
@@ -131,6 +148,7 @@ export function render(el: HTMLElement, meta: Meta, sel: Selection, v: View, a: 
     ${why ? `<p class="callout">${why}</p>` : ""}
     <h3>Access to drinking water</h3>
     ${compareTable(meta, v, s)}
+    ${walkingStats(meta, v, s)}
     ${ladder(v, s, w)}
     ${v.layer.id === "legacy" && Number.isFinite(curves[0].perBand[0]) ? `<h3>Distance to the nearest point</h3>
     ${distance(w, "Share of the population whose nearest eligible access point / enabled infrastructure facility lies within a distance", meta.bands, s.pop, curves, meta.ap_classes.map((c) => a[c].radius))}` : ""}
