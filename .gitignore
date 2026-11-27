@@ -1,25 +1,6 @@
-# Python virtual environment
-.venv/
-
-# Python cache
-__pycache__/
-*.pyc
-
-# Local datasets and generated outputs
-data/
-outputs/
-
-# macOS
-.DS_Store
-
-# VS Code local settings
-.vscode/
 data/
 logs/
 __pycache__/
 *.egg-info/
 .pytest_cache/
 .ruff_cache/
-
-# DuckDB temporary spill files
-.tmp/
