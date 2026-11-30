@@ -30,6 +30,8 @@ inputs:
   names: population/worldbank_population.csv
   # optional: photo checks of mWater records by a vision-language model (vlm.py)
   vlm: vlm_results.csv
+  # optional: ThinkHazard! levels per GAUL unit (World Bank Data Catalog 0060151, ThinkHazard!_ranks.xlsx; hazard.py)
+  hazard: hazard/thinkhazard/ThinkHazard_ranks.xlsx
 
 outputs:
   # the map's files (ui/public/data links here)

@@ -24,7 +24,7 @@ import pandas as pd
 from water_core.config import Area
 from water_core.utils import atomic, digest, fingerprint, timed
 
-from . import access, aggregate, catalog, config, downscale, hybrid, jmp, population, raster, tiles, vlm
+from . import access, aggregate, catalog, config, downscale, hazard, hybrid, jmp, population, raster, tiles, vlm
 from .config import (
     AVAILABILITY,
     BANDS,
@@ -186,6 +186,7 @@ def run(where: Paths, area: Area) -> Path:
     with timed("read"):
         records, regions = read_records(paths["water"], area), read_regions(paths["regions"], area)
         table = jmp.read(paths["jmp"])
+        hz, hazard_info = hazard.levels(paths.get("hazard"), regions)
     code = records.code.to_numpy()
     log.info("%d kept records, %d regions, model types %s", len(records), len(regions),
              dict(zip(TYPES, np.bincount(code, minlength=len(TYPES)).tolist(), strict=True)))  # fmt: skip
@@ -210,7 +211,7 @@ def run(where: Paths, area: Area) -> Path:
         cells, pts = access.xyz(lon, lat), access.xyz(records.lon, records.lat)
         fields = {"pop": pop}
         legacy, bands = legacy_fields(cells, pop, pts, records)
-        fields |= legacy | jmp_fields(pop, country, table)
+        fields |= legacy | jmp_fields(pop, country, table) | hazard.pop_fields(pop, units.region.to_numpy(), hz)
         z = downscale.density(tmp / "density_30s.tif", lon, lat)
         prem, fit = prem_fields(z, pop, country, fields["pop_jmp"], table)
         fields |= prem
@@ -224,7 +225,7 @@ def run(where: Paths, area: Area) -> Path:
         raise ValueError(f"{(region < 0).sum()} records outside the regions, e.g. {records.region[region < 0][:3]}")
     since, sources = aggregate.recent_since(dt.date.today()), sorted(records.source.unique())
     with timed("stats"):
-        count_cols = aggregate.counts(records, sources, since)
+        count_cols = aggregate.counts(records, sources, since).join(hazard.point_counts(records, region, hz))
         t = aggregate.table(units, fields, records, region, count_cols, bands, ghs)
         del fields, bands
         if missing := sorted(catalog.used() - set(t.columns) - set(catalog.jmp_fields())):
@@ -254,7 +255,7 @@ def run(where: Paths, area: Area) -> Path:
         "availability": list(AVAILABILITY), "jmp": list(JMP), "recent_since": since, "pop_res": POP_RES,
         "chunk_res": CHUNK_RES, "hex": {str(r): z for r, z in HEX.items()}, "population_ramp": raster.RAMP,
         "bounds": list(regions.total_bounds), "totals": totals, "kept_records": len(records),
-        "regions": regions.iso.tolist(), "layers": catalog.LAYERS, "hybrid": hybrid_info,
+        "regions": regions.iso.tolist(), "layers": catalog.LAYERS, "hybrid": hybrid_info, "hazard": hazard_info,
         "jmp_source": {"file": paths["jmp"].name, "total_only": jmp.total_only(known, "basal"),
                        "missing": sorted(known.index[known.basal_t.isna()]),
                        "countries": {c: {"year": int(r.year), "pop_t": round(r.pop_t), "prop_u": round(r.prop_u, 1)}

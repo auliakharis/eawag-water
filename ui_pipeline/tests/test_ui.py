@@ -84,7 +84,8 @@ def synthetic(n=400, seed=0):
                            "layer": rng.choice(["access_point", "infrastructure"], 20, p=[0.8, 0.2]),
                            "feature_type": "water_tower",
                            "availability": rng.choice(["functional", "non_functional", "undetermined"], 20),
-                           "jmp_class": "improved", "observed": rng.choice(["2025-01-02", "2015", None], 20)})  # fmt: skip
+                           "jmp_class": "improved", "observed": rng.choice(["2025-01-02", "2015", None], 20),
+                           "photo_check": rng.choice(["verified", "flagged", None], 20)})  # fmt: skip
     region = rng.integers(0, 3, 20)
     bands = {f"{k}_{s}": rng.integers(0, len(BANDS) + 1, n) for s in SCENARIOS for k in ("ap", "inf")}
     extra = pd.DataFrame({"cell": aggregate.parent(units.cell[:5], 6), "region": units.region[:5], "pop_ghs": 1.0})
