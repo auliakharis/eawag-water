@@ -21,10 +21,11 @@ Three areas, each with one job; both side panels collapse (the map takes their p
 
 - **Left panel: what the map shows.** One layer at a time from the catalogue (`regions.json` → `meta.layers`, see
   [../ui_pipeline/README.md](../ui_pipeline/README.md#layers-catalogpy)), in two groups: **Models & estimates**
-  (ours, combining datasets: hybrid v2, nearest point v1, points per person, HRSL vs GHS-POP; each lists its inputs)
+  (ours, combining datasets: hybrid v2, walking-adjusted hybrid if built with `--walking`, nearest point v1, points per
+  person, HRSL vs GHS-POP, verified photos; each lists its inputs)
   and **Data** (existing datasets as published: mapped water points (its card: the points' colour by availability,
   type, JMP class, photo check or source, and filters on each, e.g. only functional points, or points with a verified
-  photo), JMP 2025, HRSL, GHS-POP, GHS-SMOD; each lists
+  photo), natural hazards (ThinkHazard!, one hazard at a time), JMP 2025, HRSL, GHS-POP, GHS-SMOD; each lists
   source and resolution). Only the active layer opens a card: metric, scenario (if any), the levels **that metric
   is defined at** (native raster; hexagons: `hex.pmtiles`, H3 res 4 / 5 / 6 up to z5 / z7 / z8, fading out by z9;
   admin 1 / countries: `regions.pmtiles` coloured by feature-state from `regions.json`; JMP and the hybrid's at least

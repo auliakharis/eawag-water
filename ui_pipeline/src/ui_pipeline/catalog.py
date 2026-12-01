@@ -27,10 +27,11 @@ HAZARD_LEVELS = ["adm1", "countries"]  # ThinkHazard! is per province: nothing f
 HAZARD_LABELS = dict(HAZARDS)
 
 
-def metric(id, label, num, den, scale=100, unit="%", stops=PCT, ramp=SEQ, levels=ALL, note="", rng=None):  # noqa: A002
-    """rng: (num at the low end, num at the high end) of a range around the value (same den)."""
+def metric(id, label, num, den, scale=100, unit="%", stops=PCT, ramp=SEQ, levels=ALL, note="", rng=None, max=None):  # noqa: A002
+    """rng: (num at the low end, num at the high end) of a range around the value (same den); max: display cap."""
     return {"id": id, "label": label, "num": num, "den": den, "scale": scale, "unit": unit, "stops": stops,
-            "ramp": ramp, "levels": levels, "note": note, **({"range": {"lo": rng[0], "hi": rng[1]}} if rng else {})}  # fmt: skip
+            "ramp": ramp, "levels": levels, "note": note, **({"range": {"lo": rng[0], "hi": rng[1]}} if rng else {}),
+            **({"max": max} if max is not None else {})}  # fmt: skip
 
 
 def part(label, terms, color, levels=ALL):
@@ -156,6 +157,7 @@ LAYERS = [
             metric("fallback", "People with the country's level only", ["pop_hz_fallback"], ["pop"],
                    levels=HAZARD_LEVELS, note="provinces not matched to a ThinkHazard! province"),
         ],
+        "ladder_title": "Population by hazard level",
         "ladder": [
             part("High", ["pop_hz_{s}_hig"], "#b91c1c", HAZARD_LEVELS),
             part("Medium", ["pop_hz_{s}_med"], "#f59e0b", HAZARD_LEVELS),
@@ -210,6 +212,37 @@ LAYERS = [
 ]  # fmt: skip
 
 
+# optional (run --walking, WALKING.md): the hybrid with its mapped-point service restricted to a 30-minute round trip
+# over the MAP friction surface; capped at 100 % so that rounded counts never show more than everyone
+WALKED = ["pop_prem", "pop_hw_off_{s}"]
+WALKING = {
+    "id": "walking", "kind": "model", "label": "Walking accessibility (MAP 2019)",
+    "inputs": ["jmp", "points", "hrsl", "smod"], "level": "hex", "compare": "covered", "scenarios": HYBRID_LABELS,
+    "description": "Hybrid v2 with its on-premises part unchanged and only its service by mapped points restricted to "
+    "a 30-minute round trip over the MAP 2019 walking-only friction surface (GHS-SMOD open water a barrier). Within "
+    "each res-9 cell and region, the people served by a point are multiplied by the HRSL-weighted share of the cell "
+    "within reach, so the result never exceeds the hybrid; where walking access is unknown, the point service is "
+    "dropped. The hybrid's capacities and other assumptions stay as they are.",
+    "metrics": [
+        metric("covered", "Walking-adjusted at least basic", WALKED, ["pop_jmp"], max=100,
+               rng=(["pop_prem_lo", "pop_hw_off_{s}_lo"], ["pop_prem_hi", "pop_hw_off_{s}_hi"])),
+        metric("original", "Hybrid at least basic (unadjusted)", PREM["best"], ["pop_jmp"], max=100),
+        metric("diff", "Walking-adjusted − JMP at least basic", [*WALKED, "-pop_jmp_basal"], ["pop_jmp"], unit=" pp",
+               stops=[-60, -30, -10, 0, 10, 30, 60], ramp=DIV, levels=COUNTRIES),
+    ],
+    "ladder_title": "Population by adjusted service level",
+    "ladder": [
+        part("On premises (downscaled JMP)", ["pop_prem"], "#084081"),
+        part("Served by a mapped point within a 30-min walk", ["pop_hw_off_{s}"], "#43a2ca"),
+        part("Not served", ["pop_jmp", "-pop_prem", "-pop_hw_off_{s}"], "#cbd5e1"),
+    ],
+}  # fmt: skip
+
+
+def layers(include_walking=False):
+    return [*LAYERS, *([WALKING] if include_walking else [])]
+
+
 def scenarios(layer: dict) -> list[str]:
     return list(layer.get("scenarios") or [""])
 
@@ -218,9 +251,9 @@ def fields(terms: list[str], s: str) -> list[str]:
     return [t.lstrip("-").format(s=s) for t in terms]
 
 
-def _metric_fields(levels: set[str] | None = None) -> set[str]:
+def _metric_fields(levels: set[str] | None = None, include_walking=False) -> set[str]:
     out = set()
-    for layer in LAYERS:
+    for layer in layers(include_walking):
         for s in scenarios(layer):
             for m in layer["metrics"]:
                 if "num" in m and (levels is None or levels & set(m["levels"])):
@@ -230,16 +263,21 @@ def _metric_fields(levels: set[str] | None = None) -> set[str]:
     return out
 
 
-def used() -> set[str]:
+def used(include_walking=False) -> set[str]:
     """Every field a metric or ladder reads."""
-    return _metric_fields() - {"area_km2"}
+    return _metric_fields(include_walking=include_walking) - {"area_km2"}
 
 
-def hex_fields() -> set[str]:
+def hex_fields(include_walking=False) -> set[str]:
     """The fields hex.pmtiles carries: those of the metrics defined on hexagons."""
-    return _metric_fields({"hex"}) - {"area_km2"}
+    return _metric_fields({"hex"}, include_walking) - {"area_km2"}
 
 
-def jmp_fields() -> list[str]:
-    """Country fields of the JMP layer: population and people per indicator, total / urban / rural."""
-    return [f"jmp_{x}{k}" for x in ("pop", *JMP_INDICATORS) for k in ("", "_u", "_r")]
+def jmp_fields(include_walking=False) -> list[str]:
+    """Country fields of the JMP layer: population and people per indicator, total / urban / rural (with walking also
+    jmp_lim_pop: the population of the countries with a limited-service estimate)."""
+    return [
+        f"jmp_{x}{k}"
+        for x in ("pop", *JMP_INDICATORS, *(["lim_pop"] if include_walking else []))
+        for k in ("", "_u", "_r")
+    ]
