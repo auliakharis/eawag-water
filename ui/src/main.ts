@@ -1,7 +1,7 @@
 import maplibregl, { type MapGeoJSONFeature, type MapMouseEvent } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { Protocol } from "pmtiles";
-import { allowed, fmtRange, getter, KINDS, LEVELS, metricOf, numeric, RAMPS, scenarioOf, tick, value, type Layer, type Level } from "./catalog";
+import { allowed, fmtRange, getter, KINDS, LEVELS, metricOf, numeric, RAMPS, scenarioName, scenarioOf, tick, value, type Layer, type Level } from "./catalog";
 import { compute, LIVE_MB, loadRegions, plan, sum, type RegionEntry, type Regions } from "./data";
 import { addLayers, BASEMAPS, circle, CHORO, HEX_FADE, hexOpacity, nativeId, paintMetric, pointColor, pointFilter, setBasemap } from "./layers";
 import type { Assumptions } from "./model";
@@ -74,7 +74,10 @@ function buildLayerList() {
   $("layer-list").addEventListener("change", (e) => {
     const t = e.target as HTMLInputElement | HTMLSelectElement;
     if (t.name === "layer") pickLayer(t.value);
-    else if (t.dataset.k === "metric") { state.metric[state.layer] = t.value; layerControls(); applyLayer(); updateStats(); }
+    else if (t.dataset.k === "metric" || t.dataset.k === "scenario") {
+      state[t.dataset.k as "metric" | "scenario"][state.layer] = t.value;
+      layerControls(); applyLayer(); updateStats();
+    }
   });
   $("layer-list").addEventListener("input", (e) => {
     const t = e.target as HTMLInputElement;
@@ -114,7 +117,8 @@ function layerControls() {
     const origin = l.kind === "model" ? `Combines ${(l.inputs ?? []).map(name).join(", ")}.` : `${[l.source, l.resolution].filter(Boolean).join(", ")}.`;
     el.hidden = false;
     el.innerHTML = `${l.metrics.length > 1 ? `<select data-k="metric" aria-label="Metric">${l.metrics.map((x) => `<option value="${x.id}" ${x.id === m.id ? "selected" : ""}>${x.label}</option>`).join("")}</select>` : `<b class="one">${m.label}</b>`}
-      ${l.scenarios ? seg("scenario", l.scenarios, s) : ""}
+      ${!l.scenarios ? "" : Object.keys(l.scenarios).length <= 3 ? seg("scenario", l.scenarios, s)
+        : `<select data-k="scenario" aria-label="Scenario">${Object.entries(l.scenarios).map(([v, t]) => `<option value="${v}" ${v === s ? "selected" : ""}>${t}</option>`).join("")}</select>`}
       ${seg("level", levels, lv)}
       <label class="row">Opacity <input type="range" data-k="opacity" min="0" max="1" step="0.05" value="${state.opacity}" /></label>
       <details class="about" data-key="about"><summary>About</summary><div class="about-body"><p>${origin}</p><p>${l.description}</p>${m.note ? `<p>${m.label}: ${m.note}.</p>` : ""}</div></details>`;
@@ -124,6 +128,7 @@ function layerControls() {
 }
 
 function applyLayer() {
+  $("tooltip").hidden = true; // stale until the mouse moves
   const v = view(), s = v.scenarios[v.layer.id], lv = levelOf(v.layer);
   paintMetric(map, v.metric, s);
   const shown = lv === "native" ? nativeId(v.layer) : lv === "hex" ? "hex" : `choro-${lv}`;
@@ -201,8 +206,7 @@ function pickLayer(id: string) {
 function legend() {
   const z = map.getZoom(), v = view(), m = v.metric, lv = levelOf(v.layer);
   const parts: string[] = [];
-  const sl = v.layer.scenarios?.[v.scenarios[v.layer.id]];
-  const head = `<h4>${m.label}${sl && sl !== Object.values(v.layer.scenarios!)[0] ? ` (${sl.toLowerCase()})` : ""}</h4>`;
+  const head = `<h4>${m.label}${scenarioName(v.layer, m, v.scenarios[v.layer.id])}</h4>`;
   if (m.categories) parts.push(head + m.categories.map(([t, c]) => `<div class="li"><i class="sq" style="background:${c}"></i>${t}</div>`).join(""));
   else if (lv === "native") {
     const r = data.meta.population_ramp;
@@ -505,7 +509,7 @@ function tooltip(e: MapMouseEvent) {
     if (entry) { stats = entry; name = `<b>${entry.name}</b> · `; }
   }
   if (!stats) { tip.hidden = true; return; }
-  tip.innerHTML = `${name}${v.metric.label}: <b>${fmtRange(v.metric, s, getter(stats))}</b><br>${Math.round(stats.pop ?? 0).toLocaleString("en")} people`;
+  tip.innerHTML = `${name}${v.metric.label}${scenarioName(v.layer, v.metric, s)}: <b>${fmtRange(v.metric, s, getter(stats))}</b><br>${Math.round(stats.pop ?? 0).toLocaleString("en")} people`;
   tip.style.left = `${e.originalEvent.clientX + 12}px`;
   tip.style.top = `${e.originalEvent.clientY + 12}px`;
   tip.hidden = false;
@@ -544,7 +548,7 @@ async function start() {
   rowOf = new Map(meta.regions.map((iso, i) => [iso, i]));
   restoreOpen(document);
   document.addEventListener("toggle", saveOpen, true); // toggle does not bubble
-  addLayers(map, meta.layers, meta.hex_tiles);
+  addLayers(map, meta.layers);
   buildLayerList();
   buildFilters(data);
   buildAssumptions();

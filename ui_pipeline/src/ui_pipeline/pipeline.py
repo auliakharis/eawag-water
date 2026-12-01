@@ -24,7 +24,7 @@ import pandas as pd
 from water_core.config import Area
 from water_core.utils import atomic, digest, fingerprint, timed
 
-from . import access, aggregate, catalog, config, downscale, hybrid, jmp, population, raster, tiles, vlm
+from . import access, aggregate, catalog, config, downscale, hazard, hybrid, jmp, population, raster, tiles, vlm
 from .config import (
     AVAILABILITY,
     BANDS,
@@ -185,14 +185,15 @@ def hybrid_fields(cells: np.ndarray, pts: np.ndarray, records: pd.DataFrame, pop
 
 def run(where: Paths, area: Area, include_walking=False) -> Path:
     paths, dest, tmp = where.inputs, where.out, where.cache
-    walk_stats, walk_grid, walk_meta = None, None, None
-    if include_walking:
-        from . import walking_pipeline
-
-        walk_stats, walk_grid, walk_meta = walking_pipeline.prepare(where, area, read_regions(paths["regions"], area))
     with timed("read"):
         records, regions = read_records(paths["water"], area), read_regions(paths["regions"], area)
         table = jmp.read(paths["jmp"])
+        hz, hazard_info = hazard.levels(paths.get("hazard"), regions)
+    walk_stats = walk_meta = None
+    if include_walking:  # routing over the MAP friction surface (cached), before the models
+        from . import walking_pipeline, walking_report
+
+        walk_stats, walk_grid, walk_meta = walking_pipeline.prepare(where, area, regions)
     code = records.code.to_numpy()
     log.info("%d kept records, %d regions, model types %s", len(records), len(regions),
              dict(zip(TYPES, np.bincount(code, minlength=len(TYPES)).tolist(), strict=True)))  # fmt: skip
@@ -217,7 +218,7 @@ def run(where: Paths, area: Area, include_walking=False) -> Path:
         cells, pts = access.xyz(lon, lat), access.xyz(records.lon, records.lat)
         fields = {"pop": pop}
         legacy, bands = legacy_fields(cells, pop, pts, records)
-        fields |= legacy | jmp_fields(pop, country, table)
+        fields |= legacy | jmp_fields(pop, country, table) | hazard.pop_fields(pop, units.region.to_numpy(), hz)
         z = downscale.density(tmp / "density_30s.tif", lon, lat)
         prem, fit = prem_fields(z, pop, country, fields["pop_jmp"], table)
         fields |= prem
@@ -226,11 +227,10 @@ def run(where: Paths, area: Area, include_walking=False) -> Path:
         fields |= h
         if include_walking:
             fields |= walking_pipeline.adjust_hybrid(units, fields, paths, regions, walk_grid.parent)
-            walk_meta = dict(
-                walk_meta,
-                model="hybrid-v2-restricted",
-                integration="unchanged prem + original off * HRSL-covered fraction per res-9 cell/region",
-            )
+            walk_meta |= {
+                "model": "hybrid-v2-restricted",
+                "integration": "unchanged prem + original off * HRSL-covered fraction per res-9 cell/region",
+            }
         del cells, pts, legacy, h
 
     region = pd.Index(regions.iso).get_indexer(records.region)
@@ -238,7 +238,7 @@ def run(where: Paths, area: Area, include_walking=False) -> Path:
         raise ValueError(f"{(region < 0).sum()} records outside the regions, e.g. {records.region[region < 0][:3]}")
     since, sources = aggregate.recent_since(dt.date.today()), sorted(records.source.unique())
     with timed("stats"):
-        count_cols = aggregate.counts(records, sources, since)
+        count_cols = aggregate.counts(records, sources, since).join(hazard.point_counts(records, region, hz))
         t = aggregate.table(units, fields, records, region, count_cols, bands, ghs)
         del fields, bands
         if walk_stats is not None:
@@ -277,6 +277,7 @@ def run(where: Paths, area: Area, include_walking=False) -> Path:
         "chunk_res": CHUNK_RES, "hex": {str(r): z for r, z in HEX.items()}, "population_ramp": raster.RAMP,
         "bounds": list(regions.total_bounds), "totals": totals, "kept_records": len(records),
         "regions": regions.iso.tolist(), "layers": catalog.layers(include_walking), "hybrid": hybrid_info,
+        "hazard": hazard_info,
         "jmp_source": {"file": paths["jmp"].name, "total_only": jmp.total_only(known, "basal"),
                        "missing": sorted(known.index[known.basal_t.isna()]),
                        "countries": {c: {"year": int(r.year), "pop_t": round(r.pop_t), "prop_u": round(r.prop_u, 1)}
@@ -296,9 +297,6 @@ def run(where: Paths, area: Area, include_walking=False) -> Path:
         del cell_rows, point_rows
         doc = {"meta": meta, "countries": stats(by_country, countries.set_index("iso")[["name", "bbox", "area_km2"]]),
                "adm1": stats(by_region, regions.set_index("iso")[["name", "country", "bbox", "area_km2"]])}  # fmt: skip
-        if not include_walking:
-            with atomic(dest / "regions.json") as f:
-                f.write_text(json.dumps(doc, separators=(",", ":"), ensure_ascii=False, allow_nan=False))
         tiles.regions(regions, countries, dest / "regions.pmtiles", tmp)
         tiles.hexagons(levels, dest / "hex.pmtiles", tmp)
         tiles.points(records, dest / "water.pmtiles", tmp)
@@ -316,11 +314,9 @@ def run(where: Paths, area: Area, include_walking=False) -> Path:
         if (csv := paths.get("vlm")) and csv.is_file():
             vlm.write(csv, paths["water"], area, dest)
         if include_walking:
-            from . import walking_report
-
             walking_report.write(by_country, table, countries.set_index("iso").name.to_dict(), dest)
-            with atomic(dest / "regions.json") as f:
-                f.write_text(json.dumps(doc, separators=(",", ":"), ensure_ascii=False, allow_nan=False))
+        with atomic(dest / "regions.json") as f:  # last: the map reads the other files through it
+            f.write_text(json.dumps(doc, separators=(",", ":"), ensure_ascii=False, allow_nan=False))
     for p in sorted(dest.glob("*")):
         size = sum(f.stat().st_size for f in p.rglob("*")) if p.is_dir() else p.stat().st_size
         log.info("%s: %.1f MB", p.name, size / 2**20)

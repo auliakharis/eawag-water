@@ -18,6 +18,8 @@ population/ghsl/pop/GHS_POP_E2025_GLOBE_R2023A_4326_30ss_V1_0.tif     GHS-POP 20
 jmp/JMP_WASH_HH_2025_by_country.xlsx                             WHO/UNICEF JMP 2025 country file (sheet wat)
 population/worldbank_population.csv                              country names (optional)
 vlm_results.csv                                                  photo checks of mWater records (optional)
+hazard/thinkhazard/ThinkHazard_ranks.xlsx                        ThinkHazard! levels per GAUL unit (optional)
+accessibility/map_fs2019/2020_walking_only_friction_surface.geotiff  MAP walking friction (only with --walking)
   ──HRSL pass──▶ population cells (30 m pixels summed per H3 res-9 cell and region)
   ──models─────▶ nearest point (v1), hybrid (v2: JMP's national on-premises share + points)
   ──rollups────▶ derived/ui/<area>/   water.pmtiles hex.pmtiles population.pmtiles smod.pmtiles regions.pmtiles regions.json chunks/ vlm/
@@ -28,13 +30,16 @@ vlm_results.csv                                                  photo checks of
 python -m ui_pipeline check --area africa   # paths.yaml, inputs, tippecanoe, writable folders, free space
 python -m ui_pipeline run --area africa     # UI_WORKERS=4 processes by default
 python -m ui_pipeline vlm --area africa     # only vlm/ from inputs.vlm (seconds; also part of run)
+python -m ui_pipeline run --area africa --walking   # + the walking-adjusted hybrid (WALKING.md; hours, cached)
 bash slurm/submit.sh ui_pipeline/slurm/pipeline.sbatch   # on the cluster ($WATER_AREA)
 ```
 
 Needs tippecanoe (≥ 2.17, for PMTiles output), rasterio, h3 (v4), Pillow, openpyxl, pycountry. GHS data (JRC, open,
 attribution): `https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/` → `GHS_SMOD_GLOBE_R2023A/GHS_SMOD_E2025_GLOBE_R2023A_54009_1000/V2-0/`
 (30 MB zip) and `GHS_POP_GLOBE_R2023A/GHS_POP_E2025_GLOBE_R2023A_4326_30ss/V1-0/` (484 MB zip), unzipped in place.
-JMP: <https://washdata.org/data/downloads> (country files, CC BY 4.0).
+JMP: <https://washdata.org/data/downloads> (country files, CC BY 4.0). ThinkHazard!: World Bank Data Catalog
+[0060151](https://datacatalog.worldbank.org/search/dataset/0060151) (`ThinkHazard!_ranks.xlsx`, CC BY 4.0), saved as
+`ThinkHazard_ranks.xlsx`. MAP friction surface: [WALKING.md](WALKING.md).
 
 ## Layers (`catalog.py`)
 
@@ -56,7 +61,10 @@ plus a catalogue entry.
 | `legacy` Nearest point (v1) | model | points, HRSL | all | served in total; by access points; within reach |
 | `per_person` Water points per person | model | points, HRSL | all | access points per 1,000 people |
 | `pop_compare` HRSL vs GHS-POP | model | HRSL, GHS-POP | all | HRSL as % of GHS-POP |
+| `photos` Verified photos | model | points (photo checks) | all | verified photos per 100 km²; share of access points with one; verified among checked |
+| `walking` Walking accessibility (MAP 2019) | model, only with `--walking` ([WALKING.md](WALKING.md)) | JMP, points, HRSL, GHS-SMOD, MAP friction | all; − JMP: countries | walking-adjusted at least basic (with range); hybrid unadjusted; − JMP (pp); scenarios as the hybrid |
 | `points` Mapped water points | data | OSM, mWater, WPdx (merged) | all | access points, infrastructure per 100 km² |
+| `hazard` Natural hazards (ThinkHazard!) | data | GFDRR 2021, province (GAUL 2015), else country (`hazard.py`) | admin 1, countries | people in high / medium-or-high hazard provinces; access points in high; people with the country's level only; scenario: the hazard (river / coastal flood, water scarcity, extreme heat, cyclone, landslide) |
 | `jmp` JMP 2025 | data | WHO/UNICEF, national (urban / rural by national definitions) | countries | at least basic; on premises; piped; surface water |
 | `hrsl` Population (HRSL) | data | Meta / CIESIN, 30 m | native raster, all | people per km² |
 | `ghs_pop` Population (GHS-POP 2025) | data | JRC, 1 km | all | people per km² |

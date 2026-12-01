@@ -53,10 +53,12 @@ Afterwards, without routing or rerunning the models:
 
 ```bash
 python -m ui_pipeline.walking_report --area africa [--out DIR]   # walking-jmp.* again from regions.json + JMP
-python -m ui_pipeline.walking_pipeline --adjust-hybrid --area africa   # adjusted Hybrid only, from an existing
-#   walking cache, onto a published bundle: separate hex-walking-hybrid-<key>.pmtiles (meta.hex_tiles)
 ```
+
+A rerun of `run --walking` reuses the cached routes (and HRSL accounting) as long as the inputs and the walking code
+are unchanged.
 
 ## Checks
 
-`pytest ui_pipeline/tests/test_walking.py`; in `ui/`: `npm run verify:walking` (reads `public/data/regions.json`).
+`pytest ui_pipeline/tests/test_walking.py`; in `ui/`: `npm run verify:walking [layers.json]` (the catalogue: a JSON
+list of layers, else `public/data/regions.json`'s `meta.layers`, which needs a `--walking` bundle).

@@ -9,7 +9,7 @@ export type Level = "native" | "hex" | "adm1" | "countries";
 export interface Metric {
   id: string; label: string; levels: Level[]; note?: string;
   num: string[]; den: string[]; scale: number; unit: string; stops: number[]; ramp: "seq" | "div";
-  max?: number; // optional metric display bound; existing metrics remain unchanged
+  max?: number; // display cap (rounded counts)
   categories?: [label: string, color: string][];
   range?: { lo: string[]; hi: string[] }; // numerators at the ends of an uncertainty range (same den)
 }
@@ -18,6 +18,7 @@ export interface Layer {
   id: string; kind: "data" | "model"; label: string; level: Level; description: string; metrics: Metric[];
   source?: string; resolution?: string; inputs?: string[]; native?: { tiles: string; label: string };
   scenarios?: Record<string, string>; compare?: string; compare_fine?: string; live?: boolean; ladder?: Part[];
+  ladder_title?: string; // heading of the ladder bar, else by service level
 }
 
 export const RAMPS = {
@@ -64,6 +65,13 @@ export function fmtRange(m: Metric, s: string, get: Getter): string {
 export const getter = (stats: Record<string, number>, suffix = ""): Getter => (f) => stats[`${f}${suffix}`] ?? 0;
 
 export const scenarioOf = (layer: Layer, chosen?: string) => chosen ?? Object.keys(layer.scenarios ?? { "": "" })[0];
+// the scenario a metric's heading names: a data layer's always (which hazard), a model's unless it is the first
+// (estimated); none for a metric that does not vary with it
+export const scenarioName = (layer: Layer, m: Metric, s: string) => {
+  const n = layer.scenarios?.[s];
+  if (!n || !(m.num ?? []).some((t) => t.includes("{s}"))) return "";
+  return layer.kind === "data" || s !== scenarioOf(layer) ? ` (${n.toLowerCase()})` : "";
+};
 export const metricOf = (layer: Layer, id?: string) => layer.metrics.find((m) => m.id === id) ?? layer.metrics[0];
 
 // MapLibre expression of the metric on a hexagon's properties (zeros are omitted from the tiles)

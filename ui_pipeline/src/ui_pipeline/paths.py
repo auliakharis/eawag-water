@@ -12,7 +12,7 @@ from water_core.config import Area
 
 DEFAULT = Path(__file__).resolve().parents[2] / "paths.yaml"
 REQUIRED = ("water", "regions", "hrsl", "smod", "ghs_pop", "jmp")
-OPTIONAL = ("names", "vlm", "friction")  # the pipeline runs without them
+OPTIONAL = ("names", "vlm", "friction", "hazard")  # the pipeline runs without them
 OUTPUTS = ("map", "cache")
 _VAR = re.compile(r"\$\{(\w+)(?::-([^}]*))?\}")
 

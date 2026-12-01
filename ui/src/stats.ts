@@ -2,7 +2,7 @@
 // it is defined), the active layer's ladder, distance curve (nearest point v1), ranking of sub-regions by the active
 // metric, collapsible details (mapped points, method), CSV.
 import { coverage, distance, ranking, SERIES } from "./charts";
-import { allowed, fmt as fmtMetric, fmtRange, getter, metricOf, numeric, scenarioOf, sum, value, type Layer, type Level, type Metric } from "./catalog";
+import { allowed, fmt as fmtMetric, fmtRange, getter, metricOf, numeric, scenarioName, scenarioOf, sum, value, type Layer, type Level, type Metric } from "./catalog";
 import type { Meta, Stats } from "./data";
 import type { Assumptions } from "./model";
 import { AVAILABILITY, colorOf, INFRASTRUCTURE, JMP, label } from "./vocab";
@@ -51,7 +51,7 @@ function ladder(v: View, s: Stats, w: number): string {
   const total = values.reduce((a, p) => a + p.value, 0);
   if (!Number.isFinite(total)) return "";
   const whole = parts.length === v.layer.ladder!.length;
-  const title = v.layer.id === "walking" ? "Population by adjusted service level" : whole ? "Population by service level" : "People without water on premises";
+  const title = v.layer.ladder_title ?? (whole ? "Population by service level" : "People without water on premises");
   return `<h3>${title} · ${v.layer.label}</h3>${coverage(w, `${v.layer.label}: ${title.toLowerCase()}`, values, total)}`;
 }
 
@@ -67,9 +67,10 @@ function bars(title: string, attr: string, prefix: string, values: string[], s: 
   return `<h3>${title}</h3>${rows}`;
 }
 
-// Available for precomputed administrative selections only; never infer national JMP for an admin region.
+// the walking-adjusted hybrid next to the hybrid and, for whole countries, JMP's at least basic and limited service
+// (improved, but more than 30 minutes round trip); region selections only (precomputed)
 export function walkingStats(meta: Meta, v: View, s: Stats): string {
-  if (v.layer.id !== "walking" || meta.walking?.model !== "hybrid-v2-restricted" || !["countries", "adm1"].includes(v.level)) return "";
+  if (v.layer.id !== "walking" || !meta.walking || !["countries", "adm1"].includes(v.level)) return "";
   const total = s.pop_jmp;
   if (!(total > 0)) return '<h3>Walking-adjusted Hybrid</h3><p class="callout">No comparable Hybrid estimate for this selection.</p>';
   const scenario = v.scenarios.walking || "main";
@@ -80,7 +81,7 @@ export function walkingStats(meta: Meta, v: View, s: Stats): string {
     ${row("On premises (unchanged)", s.pop_prem)}</table>
     ${v.level === "countries" && s.jmp_pop > 0 ? `<h3>JMP 2025 · country estimates</h3><table class="cmp">
       ${row("At least basic", s.jmp_basal, s.jmp_pop)}
-      ${s.jmp_lim_pop > 0 ? row("Limited service (lim_t)", s.jmp_lim, s.jmp_lim_pop) : ""}</table>`
+      ${s.jmp_lim_pop > 0 ? row("Limited service (over 30 min)", s.jmp_lim, s.jmp_lim_pop) : ""}</table>`
       : '<p class="detail">JMP comparisons are available for whole countries only.</p>'}`;
 }
 
@@ -142,7 +143,7 @@ export function render(el: HTMLElement, meta: Meta, sel: Selection, v: View, a: 
     ${sel.prompt ? `<p class="prompt">${sel.prompt}</p>` : ""}
     ${sel.note ? `<p class="callout">${sel.note}</p>` : ""}
     <div class="figures">
-      ${numeric(v.metric) ? `<div class="lead"><b>${main}</b><span>${v.metric.label}</span></div>` : ""}
+      ${numeric(v.metric) ? `<div class="lead"><b>${main}</b><span>${v.metric.label}${scenarioName(v.layer, v.metric, v.scenarios[v.layer.id])}</span></div>` : ""}
       <div><b>${compact.format(s.pop)}</b><span>people</span></div>
     </div>
     ${why ? `<p class="callout">${why}</p>` : ""}

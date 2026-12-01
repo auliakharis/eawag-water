@@ -15,6 +15,7 @@ there). `range`: numerators at the ends of an uncertainty range (e.g. the hybrid
 """
 
 from .config import HYBRID_SCENARIOS, SCENARIOS
+from .hazard import HAZARDS
 from .raster import SMOD
 
 SEQ = "seq"  # 6 stops, light to dark
@@ -22,12 +23,15 @@ DIV = "div"  # 7 stops, the middle one neutral
 PCT = [0, 20, 40, 60, 80, 100]
 ALL = ["hex", "adm1", "countries"]
 COUNTRIES = ["countries"]
+HAZARD_LEVELS = ["adm1", "countries"]  # ThinkHazard! is per province: nothing finer
+HAZARD_LABELS = dict(HAZARDS)
 
 
-def metric(id, label, num, den, scale=100, unit="%", stops=PCT, ramp=SEQ, levels=ALL, note="", rng=None):  # noqa: A002
-    """rng: (num at the low end, num at the high end) of a range around the value (same den)."""
+def metric(id, label, num, den, scale=100, unit="%", stops=PCT, ramp=SEQ, levels=ALL, note="", rng=None, max=None):  # noqa: A002
+    """rng: (num at the low end, num at the high end) of a range around the value (same den); max: display cap."""
     return {"id": id, "label": label, "num": num, "den": den, "scale": scale, "unit": unit, "stops": stops,
-            "ramp": ramp, "levels": levels, "note": note, **({"range": {"lo": rng[0], "hi": rng[1]}} if rng else {})}  # fmt: skip
+            "ramp": ramp, "levels": levels, "note": note, **({"range": {"lo": rng[0], "hi": rng[1]}} if rng else {}),
+            **({"max": max} if max is not None else {})}  # fmt: skip
 
 
 def part(label, terms, color, levels=ALL):
@@ -108,6 +112,20 @@ LAYERS = [
         "metrics": [metric("ratio", "HRSL as % of GHS-POP", ["pop"], ["pop_ghs"], stops=[25, 50, 80, 100, 125, 200, 400],
                            ramp=DIV)],
     },
+    {
+        "id": "photos", "kind": "model", "label": "Verified photos", "inputs": ["points"], "level": "hex",
+        "description": "Mapped access points with a photo that a vision-language model judged to show a water point "
+        "(photo check verified: mWater photos, also on the OSM / WPdx points merged with them). Darker: more verified "
+        "photos. Only mWater records have photos, so few or none elsewhere says nothing about the points themselves.",
+        "metrics": [
+            metric("density", "Verified photos per 100 km²", ["n_photo_verified"], ["area_km2"], unit="",
+                   stops=[0.01, 0.05, 0.2, 1, 5, 20]),
+            metric("share", "Access points with a verified photo", ["n_photo_verified"], ["n"],
+                   stops=[0.5, 1, 2, 5, 10, 25]),
+            metric("checked_ok", "Verified among checked photos", ["n_photo_verified"], ["n_photo_checked"],
+                   stops=[80, 90, 95, 97, 98, 99]),
+        ],
+    },
     # ---- data: existing datasets as published
     {
         "id": "points", "kind": "data", "label": "Mapped water points", "source": "OSM, mWater, WPdx (merged)",
@@ -120,6 +138,32 @@ LAYERS = [
                    stops=[0.1, 0.5, 2, 10, 50, 200]),
             metric("inf_density", "Infrastructure per 100 km²", ["n_inf_ok_{s}"], ["area_km2"], unit="",
                    stops=[0.01, 0.05, 0.2, 1, 5, 20]),
+        ],
+    },
+    {
+        "id": "hazard", "kind": "data", "label": "Natural hazards (ThinkHazard!)", "source": "GFDRR ThinkHazard! 2021",
+        "resolution": "province (FAO GAUL 2015), else country", "level": "adm1", "scenarios": HAZARD_LABELS,
+        "description": "Hazard level of each province (very low to high) from ThinkHazard!: the highest level anywhere "
+        "in the province, so a high province may be high only in part. Matched to our provinces by name; where the "
+        "units were redrawn since 2015 (e.g. Kenya's counties, the DR Congo's provinces) the province takes its "
+        "country's level, again the highest anywhere in it (see the share at country level). Shares count the people "
+        "(HRSL) and mapped access points in provinces at each level.",
+        "metrics": [
+            metric("high", "People in high-hazard provinces", ["pop_hz_{s}_hig"], ["pop"], levels=HAZARD_LEVELS),
+            metric("medhigh", "People in medium- or high-hazard provinces", ["pop_hz_{s}_hig", "pop_hz_{s}_med"],
+                   ["pop"], levels=HAZARD_LEVELS),
+            metric("points_high", "Access points in high-hazard provinces", ["n_hz_{s}_hig"], ["n"],
+                   levels=HAZARD_LEVELS),
+            metric("fallback", "People with the country's level only", ["pop_hz_fallback"], ["pop"],
+                   levels=HAZARD_LEVELS, note="provinces not matched to a ThinkHazard! province"),
+        ],
+        "ladder_title": "Population by hazard level",
+        "ladder": [
+            part("High", ["pop_hz_{s}_hig"], "#b91c1c", HAZARD_LEVELS),
+            part("Medium", ["pop_hz_{s}_med"], "#f59e0b", HAZARD_LEVELS),
+            part("Low", ["pop_hz_{s}_low"], "#fde68a", HAZARD_LEVELS),
+            part("Very low", ["pop_hz_{s}_vlo"], "#d9f99d", HAZARD_LEVELS),
+            part("No data", ["pop_hz_{s}_nd"], "#cbd5e1", HAZARD_LEVELS),
         ],
     },
     {
@@ -168,52 +212,31 @@ LAYERS = [
 ]  # fmt: skip
 
 
-# Optional: advertised only after real walking outputs have been generated.
+# optional (run --walking, WALKING.md): the hybrid with its mapped-point service restricted to a 30-minute round trip
+# over the MAP friction surface; capped at 100 % so that rounded counts never show more than everyone
+WALKED = ["pop_prem", "pop_hw_off_{s}"]
 WALKING = {
-    "id": "walking",
-    "kind": "model",
-    "label": "Walking accessibility (MAP 2019)",
-    "inputs": ["jmp", "points", "hrsl", "smod"],
-    "level": "hex",
-    "compare": "covered",
-    "scenarios": HYBRID_LABELS,
-    "description": "Hybrid v2 with its on-premises component unchanged. Only service from mapped points is "
-    "restricted by MAP-FS2019 walking access (30-minute round trip). Within each original res-9 population "
-    "cell and administrative region, mapped-point service is multiplied by the HRSL-weighted fraction "
-    "inside cached walking coverage, before aggregation. This assumes proportional service within each "
-    "Hybrid cell; unknown walking coverage does not retain off-premises service. Original Hybrid capacity "
-    "and source assumptions remain in force. The result cannot exceed the corresponding original Hybrid.",
+    "id": "walking", "kind": "model", "label": "Walking accessibility (MAP 2019)",
+    "inputs": ["jmp", "points", "hrsl", "smod"], "level": "hex", "compare": "covered", "scenarios": HYBRID_LABELS,
+    "description": "Hybrid v2 with its on-premises part unchanged and only its service by mapped points restricted to "
+    "a 30-minute round trip over the MAP 2019 walking-only friction surface (GHS-SMOD open water a barrier). Within "
+    "each res-9 cell and region, the people served by a point are multiplied by the HRSL-weighted share of the cell "
+    "within reach, so the result never exceeds the hybrid; where walking access is unknown, the point service is "
+    "dropped. The hybrid's capacities and other assumptions stay as they are.",
     "metrics": [
-        metric(
-            "covered",
-            "Walking-adjusted Hybrid coverage",
-            ["pop_prem", "pop_hw_off_{s}"],
-            ["pop_jmp"],
-            rng=(["pop_prem_lo", "pop_hw_off_{s}_lo"], ["pop_prem_hi", "pop_hw_off_{s}_hi"]),
-        ),
-        metric("original", "Original Hybrid coverage", PREM["best"], ["pop_jmp"]),
-        metric(
-            "diff",
-            "Adjusted Hybrid − JMP at least basic",
-            ["pop_prem", "pop_hw_off_{s}", "-pop_jmp_basal"],
-            ["pop_jmp"],
-            unit=" pp",
-            stops=[-60, -30, -10, 0, 10, 30, 60],
-            ramp=DIV,
-            levels=COUNTRIES,
-        ),
+        metric("covered", "Walking-adjusted at least basic", WALKED, ["pop_jmp"], max=100,
+               rng=(["pop_prem_lo", "pop_hw_off_{s}_lo"], ["pop_prem_hi", "pop_hw_off_{s}_hi"])),
+        metric("original", "Hybrid at least basic (unadjusted)", PREM["best"], ["pop_jmp"], max=100),
+        metric("diff", "Walking-adjusted − JMP at least basic", [*WALKED, "-pop_jmp_basal"], ["pop_jmp"], unit=" pp",
+               stops=[-60, -30, -10, 0, 10, 30, 60], ramp=DIV, levels=COUNTRIES),
     ],
+    "ladder_title": "Population by adjusted service level",
     "ladder": [
-        part("On premises (unchanged)", ["pop_prem"], "#084081"),
-        part("Mapped-point service within walking coverage", ["pop_hw_off_{s}"], "#43a2ca"),
-        part("Not covered by adjusted Hybrid", ["pop_jmp", "-pop_prem", "-pop_hw_off_{s}"], "#cbd5e1"),
+        part("On premises (downscaled JMP)", ["pop_prem"], "#084081"),
+        part("Served by a mapped point within a 30-min walk", ["pop_hw_off_{s}"], "#43a2ca"),
+        part("Not served", ["pop_jmp", "-pop_prem", "-pop_hw_off_{s}"], "#cbd5e1"),
     ],
-}
-
-
-for _metric in WALKING["metrics"]:
-    if _metric["unit"] == "%":
-        _metric["max"] = 100  # only the optional walking model; original Hybrid display is unchanged
+}  # fmt: skip
 
 
 def layers(include_walking=False):

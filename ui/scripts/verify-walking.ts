@@ -19,7 +19,7 @@ assert.ok(Number.isNaN(value(metric, "main", getter({}))));
 const country = walkingStats(meta, view, stats);
 assert.match(country, /55 %/); assert.match(country, /70 %/); assert.match(country, /140 people/);
 assert.match(country, /On premises \(unchanged\)/);
-assert.match(country, /Limited service \(lim_t\)/); assert.match(country, /10 %/);
+assert.match(country, /Limited service \(over 30 min\)/); assert.match(country, /10 %/);
 assert.doesNotMatch(country, /HRSL denominator|15 minutes each way|queueing and capacity are not modelled/);
 assert.match(walkingStats(meta, { ...view, scenarios: { walking: "upper" } }, stats), /60 %/);
 const region = walkingStats(meta, { ...view, level: "adm1" }, stats);
@@ -40,8 +40,8 @@ Object.assign(globalThis, { document: { baseURI: "http://localhost/" }, Worker: 
 const { addLayers } = await import("../src/layers");
 const sources: Record<string, any> = {}, layers: Record<string, any> = {};
 const map = {getStyle: () => ({layers: []}), addSource: (id: string,s: any) => {sources[id]=s;}, addLayer: (l: any) => {layers[l.id]=l;}};
-addLayers(map as any, [layer], "hex-walking-hybrid-test.pmtiles");
-assert.equal(sources.hex.url, "pmtiles://http://localhost/data/hex-walking-hybrid-test.pmtiles");
+addLayers(map as any, [layer]);
+assert.equal(sources.hex.url, "pmtiles://http://localhost/data/hex.pmtiles");
 assert.equal(sources["walking-coverage"], undefined); assert.equal(layers["walking-hex"], undefined);
 assert.ok(layers.hex && layers.points && layers["countries-hit"] && layers["adm1-hit"]);
 assert.ok(sources["point-sel"]); // upstream clicked-point highlighting survives

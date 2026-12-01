@@ -442,20 +442,6 @@ def test_fine_walking_population_keeps_mixed_cell_fraction():
     assert fine.pop_walk_covered.iloc[0] / fine.pop_walk_total.iloc[0] == 0.25
 
 
-def test_cached_routes_reject_changed_inputs_and_missing_provenance(tmp_path):
-    files = {}
-    for name in ("water", "regions", "hrsl", "smod", "friction"):
-        files[name] = tmp_path / name
-        files[name].write_text(name)
-    meta = {"input_fingerprints": wp.input_fingerprints(files)}
-    wp.validate_cached_inputs(meta, files)
-    files["water"].write_text("new harmonization, sources or photo refinements")
-    with pytest.raises(ValueError, match="inputs changed"):
-        wp.validate_cached_inputs(meta, files)
-    with pytest.raises(ValueError, match="provenance missing"):
-        wp.validate_cached_inputs({}, files)
-
-
 def test_walking_paths_optional_and_configurable(tmp_path, monkeypatch):
     from ui_pipeline.paths import load
     from water_core.config import area

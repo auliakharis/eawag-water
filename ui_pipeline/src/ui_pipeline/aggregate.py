@@ -18,7 +18,8 @@ def recent_since(today: dt.date) -> str:
 
 def counts(points: pd.DataFrame, sources: list[str], since: str) -> pd.DataFrame:
     """Per kept record, its count columns. Access points: n, n_src_*, n_av_*, n_jmp_*, n_recent (observed on or after
-    `since`; a partial date such as 2021 counts only if after since's year). Infrastructure per type: n_inf_<type>,
+    `since`; a partial date such as 2021 counts only if after since's year), n_photo_verified, n_photo_checked
+    (verified or flagged photo check). Infrastructure per type: n_inf_<type>,
     n_inf_nf_<type> (non-functional). Per scenario: n_ok_<s> access points, n_inf_ok_<s> infrastructure of the
     INF_COUNTED types (without non-functional ones in excl_nf)."""
     ap = (points.layer == "access_point").to_numpy()
@@ -28,6 +29,9 @@ def counts(points: pd.DataFrame, sources: list[str], since: str) -> pd.DataFrame
             raise ValueError(f"{col} values outside {values}: {sorted(unknown)}")
         cols |= {f"n_{name}_{v}": (ap & (points[col] == v)).to_numpy(float) for v in values}
     cols["n_recent"] = (ap & (points.observed.fillna("").str[:10] >= since)).to_numpy(float)
+    photo = points.photo_check  # merge_pipeline: verified (a photo shows a water point) / flagged / none
+    cols["n_photo_verified"] = (ap & (photo == "verified")).to_numpy(float)
+    cols["n_photo_checked"] = (ap & photo.isin(["verified", "flagged"])).to_numpy(float)
     nf = (points.availability == "non_functional").to_numpy()
     for t in INFRA:  # per type, so the map counts only the enabled types
         cols[f"n_inf_{t}"] = (~ap & (points.feature_type == t).to_numpy()).astype(float)

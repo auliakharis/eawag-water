@@ -8,7 +8,7 @@ dataset, all writing the same schema so they can be combined.
 | `water_core/` | shared by every pipeline: **`schema`** (the output tables, every column), built with `columns` (`Column`, `Table`, `Marker`) from the vocabularies `drinking_water` (feature types, sources and JMP, potable, availability; `attributes`; dedup rules) and `who` (WHO template); finishing a dataset (`dataset`), study areas and data layout (`config`), admin regions (`regions`), duplicate detection (`dedup`), helpers (`utils`) |
 | `osm_pipeline/` | OpenStreetMap: rule-based classification of OSM tags; also builds the shared admin regions ([README](osm_pipeline/README.md)) |
 | `merge_pipeline/` | links the sources' datasets into one table, flagging duplicates across sources ([README](merge_pipeline/README.md)) |
-| `ui_pipeline/` | pre-tiles and aggregates the merged table with population (HRSL, GHS-POP), settlement (GHS-SMOD) and JMP for the map: points, hexagons, regions, and the layers (access models v1 and hybrid v2, JMP, context) ([README](ui_pipeline/README.md)) |
+| `ui_pipeline/` | pre-tiles and aggregates the merged table with population (HRSL, GHS-POP), settlement (GHS-SMOD) and JMP for the map: points, hexagons, regions, and the layers (access models v1, hybrid v2 and its walking-adjusted variant, JMP, natural hazards, photo checks, context) ([README](ui_pipeline/README.md)) |
 | `ui/` | static map (Vite, MapLibre, PMTiles) reading `ui_pipeline`'s output ([README](ui/README.md)) |
 | `slurm/` | cluster setup and submission, shared by all pipelines; job scripts live in `<pipeline>/slurm/` |
 
