@@ -89,6 +89,16 @@ function method(meta: Meta, v: View, a: Assumptions, s: Stats): string {
       Walk of a 30-minute round trip as a straight line: ${reach}. Capacity (Sphere): ${Object.entries(h.capacity).map(([c, n]) => `${label(c)} ${n}`).join(", ")} people,
       times the probability of being functional and improved (stated, else estimated per country and class with
       ${h.shrink} pseudo-records of shrinkage). Floating catchments with Gaussian decay; ${h.rounds} allocation rounds.`;
+  } else if (l.id === "uncertainty" && meta.uncertainty) {
+    const u = meta.uncertainty, w = u.walk, comp = Object.values(u.completeness), cr = comp.filter((c) => c.method === "chapman");
+    const tri = (k: string, unit: string) => `${w[k][0]}–${w[k][2]}${unit} (mode ${w[k][1]})`;
+    const missing = cr.reduce((x, c) => x + (c.missing ?? 0), 0), mapped = cr.reduce((x, c) => x + c.mapped, 0);
+    extra = `${u.draws} draws. Steepness ${u.b[0]}–${u.b[1]} (uniform); walk speed ${tri("speed_kmh", " km/h")}, queuing
+      ${tri("queue_min", " min")}, detour ${tri("detour", "")} (triangular): ${fmt.format(u.reach_m[0])}–${fmt.format(u.reach_m[1])} m;
+      capacities ×${u.capacity[0]}–${u.capacity[1]} (log-uniform). Unmapped access points by capture–recapture (Chapman) in
+      ${cr.length} of ${comp.length} countries with at least ${u.min_overlap} points shared by two sources: ${fmt.format(missing)} besides
+      ${fmt.format(mapped)} mapped there (at most ${u.max_missing}× the mapped); the others take the ratio of one of these.
+      This selection: ${fmt.format(s.n ?? 0)} mapped access points, ${fmt.format(s.n_mc_missing ?? 0)} estimated unmapped.`;
   } else if (l.id === "legacy") extra = assumptionsText(meta, a);
   else if (l.id === "jmp") extra = `File: ${meta.jmp_source.file}. No estimate: ${meta.jmp_source.missing.join(", ") || "none"}; no urban / rural split: ${meta.jmp_source.total_only.join(", ") || "none"}.`;
   const what = l.kind === "model"

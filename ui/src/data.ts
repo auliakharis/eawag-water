@@ -22,6 +22,11 @@ export interface Meta extends WorkerMeta {
     reach_m: Record<string, number>; capacity: Record<string, number>; rounds: number; shrink: number; walk: Record<string, Record<string, number>>;
     downscaling: { b: number; b_lo: number; b_hi: number; rmse_pp: number; rmse_flat_pp: number; tolerance: number; by_density: [number | null, number | null][] };
   };
+  uncertainty?: {
+    draws: number; seed: number; walk: Record<string, [number, number, number]>; reach_m: [number, number];
+    capacity: [number, number]; b: [number, number]; min_overlap: number; max_missing: number;
+    completeness: Record<string, { mapped: number; pair: [string, string] | null; n_a: number; n_b: number; m: number; missing: number | null; method: "chapman" | "pooled" }>;
+  };
   jmp_source: { file: string; total_only: string[]; missing: string[]; countries: Record<string, { year: number; pop_t: number; prop_u: number }> };
 }
 

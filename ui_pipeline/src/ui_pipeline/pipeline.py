@@ -7,6 +7,9 @@ regions.pmtiles     countries and adm1 regions (layers countries, adm1)
 regions.json        stats per country and adm1, settings, the layer catalogue, totals and the chunk index (meta)
 chunks/<id>.bin.gz  population cells and modelled points per H3 res-3 parent, for the browser recompute
 vlm/                photo checks of mWater records, by map point (vlm.py; if vlm_results.csv exists)
+
+The uncertainty layer (uncertainty.py) adds Monte Carlo draws of the hybrid to the stats table: additive per draw,
+their quantiles computed per unit after every rollup.
 """
 
 import datetime as dt
@@ -24,7 +27,21 @@ import pandas as pd
 from water_core.config import Area
 from water_core.utils import atomic, digest, fingerprint, timed
 
-from . import access, aggregate, catalog, config, downscale, hazard, hybrid, jmp, population, raster, tiles, vlm
+from . import (
+    access,
+    aggregate,
+    catalog,
+    config,
+    downscale,
+    hazard,
+    hybrid,
+    jmp,
+    population,
+    raster,
+    tiles,
+    uncertainty,
+    vlm,
+)
 from .config import (
     AVAILABILITY,
     BANDS,
@@ -47,14 +64,19 @@ COLUMNS = ["feature_id", "source", "feature_type", "layer", "availability", "jmp
 
 
 def read_records(path: Path, area: Area) -> pd.DataFrame:
-    """Kept records of the area, with members (ids of the cross-source duplicates they represent), model type code
-    and default capacity."""
+    """Kept records of the area, with members (ids of the cross-source duplicates they represent), seen (`;`-joined
+    sources of the record and its members: the capture history of uncertainty.completeness), model type code and
+    default capacity."""
     filters = [("country", "in", sorted(area.countries))] if area.countries else None
     df = pd.read_parquet(path, columns=COLUMNS, filters=filters)
     cross = df[df.dup_rule.str.startswith("cross_source", na=False)]
     members = cross.groupby("duplicate_of").feature_id.agg(lambda s: ";".join(sorted(s)[:10]))
+    others = cross.groupby("duplicate_of").source.agg(set).to_dict()
     kept = df[df.kept].drop(columns=["kept", "duplicate_of", "dup_rule"]).reset_index(drop=True)
     kept["members"] = kept.feature_id.map(members)
+    kept["seen"] = [
+        ";".join(sorted({s, *others.get(f, ())})) for s, f in zip(kept.source, kept.feature_id, strict=True)
+    ]
     kept["observed"] = kept.observed.str[:10]
     kept["name"] = kept.name.str[:80]
     kept["code"] = access.type_code(kept)
@@ -218,7 +240,12 @@ def run(where: Paths, area: Area) -> Path:
         h, hybrid_info = hybrid_fields(cells, pts, records, pop, fields["pop_jmp"], prem)
         hybrid_info["downscaling"] = fit.info() | {"by_density": by_density(z, pop, prem["pop_prem"])}
         fields |= h
-        del cells, pts, legacy, h
+    with timed(f"uncertainty ({config.UNC_DRAWS} draws)"):
+        row_of, row_index = uncertainty.rows(units.cell.to_numpy(), units.region.to_numpy(), max(HEX))
+        unc, unc_info = uncertainty.run(cells, pts, records, pop, country, z, fields["pop_jmp"], table, fit, row_of,
+                                        len(row_index))  # fmt: skip
+        unc = pd.DataFrame(unc, index=row_index)
+        del cells, pts, legacy, h, row_of
 
     region = pd.Index(regions.iso).get_indexer(records.region)
     if (region < 0).any():
@@ -226,15 +253,19 @@ def run(where: Paths, area: Area) -> Path:
     since, sources = aggregate.recent_since(dt.date.today()), sorted(records.source.unique())
     with timed("stats"):
         count_cols = aggregate.counts(records, sources, since).join(hazard.point_counts(records, region, hz))
-        t = aggregate.table(units, fields, records, region, count_cols, bands, ghs)
-        del fields, bands
-        if missing := sorted(catalog.used() - set(t.columns) - set(catalog.jmp_fields())):
+        t = aggregate.table(units, fields, records, region, count_cols, bands, ghs.join(unc, how="outer"))
+        del fields, bands, unc
+        derived = set(uncertainty.QUANT)  # per unit, after the rollups
+        if missing := sorted(
+            (catalog.used() | set(uncertainty.DRAWS)) - set(t.columns) - set(catalog.jmp_fields()) - derived
+        ):
             raise ValueError(f"catalogue fields not computed: {missing}")
         reg, cell = t.index.get_level_values("region"), t.index.get_level_values("cell")
-        by_region = aggregate.rollup(t, regions.iso.to_numpy()[reg])
-        by_country = aggregate.rollup(t, regions.country.to_numpy()[reg])
-        hexes = t[sorted(catalog.hex_fields() & set(t.columns))]
-        levels = {res: (aggregate.rollup(hexes, aggregate.parent(cell, res)), z) for res, z in HEX.items()}
+        by_region = uncertainty.quantiles(aggregate.rollup(t, regions.iso.to_numpy()[reg]))
+        by_country = uncertainty.quantiles(aggregate.rollup(t, regions.country.to_numpy()[reg]))
+        hexes = t[sorted(((catalog.hex_fields() - derived) | set(uncertainty.DRAWS)) & set(t.columns))]
+        levels = {res: (uncertainty.quantiles(aggregate.rollup(hexes, aggregate.parent(cell, res)), drop=True), z)
+                  for res, z in HEX.items()}  # fmt: skip
     check_jmp(by_country, table)
     people = jmp.people(table, catalog.JMP_INDICATORS)  # the JMP layer: per country, JMP's own population
     by_country = by_country.join(people.reindex(by_country.index).fillna(0)[catalog.jmp_fields()])
@@ -245,7 +276,8 @@ def run(where: Paths, area: Area) -> Path:
     countries["iso"] = countries.country
     countries["name"] = countries.country.map(country_names(paths.get("names"), countries.country))
     countries["area_km2"] = countries.country.map(regions.groupby("country").area_km2.sum())
-    totals = by_country.sum().round().astype("int64").to_dict()
+    whole = uncertainty.quantiles(by_country.drop(columns=list(uncertainty.QUANT)).sum().to_frame().T)
+    totals = whole.iloc[0].round().astype("int64").to_dict()
     known = table.reindex(sorted(set(regions.country)))
     meta = {
         "area": area.name, "generated": dt.date.today().isoformat(), "fields": list(by_country.columns), "sources": sources,
@@ -256,6 +288,7 @@ def run(where: Paths, area: Area) -> Path:
         "chunk_res": CHUNK_RES, "hex": {str(r): z for r, z in HEX.items()}, "population_ramp": raster.RAMP,
         "bounds": list(regions.total_bounds), "totals": totals, "kept_records": len(records),
         "regions": regions.iso.tolist(), "layers": catalog.LAYERS, "hybrid": hybrid_info, "hazard": hazard_info,
+        "uncertainty": unc_info,
         "jmp_source": {"file": paths["jmp"].name, "total_only": jmp.total_only(known, "basal"),
                        "missing": sorted(known.index[known.basal_t.isna()]),
                        "countries": {c: {"year": int(r.year), "pop_t": round(r.pop_t), "prop_u": round(r.prop_u, 1)}
@@ -329,5 +362,7 @@ def summary(totals: dict) -> None:
     for s in HYBRID_SCENARIOS:
         log.info("hybrid (v2) %s: at least basic %.1f %% (on premises %.1f %%)", s,
                  jmp_pct("pop_prem") + jmp_pct(f"pop_h_off_{s}"), jmp_pct("pop_prem"))  # fmt: skip
+    log.info("uncertainty: at least basic %.1f %% (90 %% interval %.1f-%.1f %%), estimated unmapped access points %d",
+             *(jmp_pct(q) for q in ("pop_mc_q50", "pop_mc_q05", "pop_mc_q95")), totals[uncertainty.MISSING])  # fmt: skip
     log.info("JMP at least basic %.1f %% (HRSL-weighted), %.1f %% (JMP-weighted); access points %d, infrastructure %s", jmp_pct("pop_jmp_basal"),
              100 * totals["jmp_basal"] / max(totals["jmp_pop"], 1), totals["n"], {t: totals[f"n_inf_{t}"] for t in INFRA})  # fmt: skip

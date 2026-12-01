@@ -10,13 +10,18 @@ Metrics are ratios of additive fields (`value = scale x sum(num) / sum(den)`; a 
 layer's scenario), so every unit gives the population-weighted value of its parts (never an average of rates).
 `levels`: where a metric is defined (native, hex, adm1, countries). Ladder: parts of the population, in order.
 `compare`: the metric in the access comparison table (`compare_fine` below country level if it is not defined
-there). `range`: numerators at the ends of an uncertainty range (e.g. the hybrid's downscaling). Written to regions.json
+there). `range`: numerators at the ends of an uncertainty range (e.g. the hybrid's downscaling). `draws`: the metric is
+a statistic of Monte Carlo draws (uncertainty.py): `fields` (one additive numerator per draw, same den), `q` (the
+quantile shown) or `width` (q_hi - q_lo), `range` (quantiles in brackets). The map computes it from the draws where a
+unit has them (regions.json: exact for any selection) and from `num` elsewhere (hexagons: the unit's own quantiles,
+precomputed). Written to regions.json
 (meta.layers); the map builds its layer list, colours and stats from it (ui/src/catalog.ts).
 """
 
 from .config import HYBRID_SCENARIOS, SCENARIOS
 from .hazard import HAZARDS
 from .raster import SMOD
+from .uncertainty import DRAWS, MISSING
 
 SEQ = "seq"  # 6 stops, light to dark
 DIV = "div"  # 7 stops, the middle one neutral
@@ -27,10 +32,18 @@ HAZARD_LEVELS = ["adm1", "countries"]  # ThinkHazard! is per province: nothing f
 HAZARD_LABELS = dict(HAZARDS)
 
 
-def metric(id, label, num, den, scale=100, unit="%", stops=PCT, ramp=SEQ, levels=ALL, note="", rng=None):  # noqa: A002
-    """rng: (num at the low end, num at the high end) of a range around the value (same den)."""
+def metric(id, label, num, den, scale=100, unit="%", stops=PCT, ramp=SEQ, levels=ALL, note="", rng=None,  # noqa: A002
+           draws=None):  # fmt: skip
+    """rng: (num at the low end, num at the high end) of a range around the value (same den); draws: see above."""
     return {"id": id, "label": label, "num": num, "den": den, "scale": scale, "unit": unit, "stops": stops,
-            "ramp": ramp, "levels": levels, "note": note, **({"range": {"lo": rng[0], "hi": rng[1]}} if rng else {})}  # fmt: skip
+            "ramp": ramp, "levels": levels, "note": note, **({"range": {"lo": rng[0], "hi": rng[1]}} if rng else {}),
+            **({"draws": draws} if draws else {})}  # fmt: skip
+
+
+def mc(q=None, width=None, rng=None) -> dict:
+    """draws of a metric: quantile q, or the width between two quantiles; rng: quantiles in brackets."""
+    return {"fields": DRAWS, **({"q": q} if q is not None else {}), **({"width": width} if width else {}),
+            **({"range": rng} if rng else {})}  # fmt: skip
 
 
 def part(label, terms, color, levels=ALL):
@@ -75,6 +88,30 @@ LAYERS = [
             part("Served by a mapped point", ["pop_h_off_{s}"], "#43a2ca"),
             part("Improved point in reach, full", ["pop_h_full_{s}"], "#f59e0b"),
             part("No improved point in reach", ["pop_h_none_{s}"], "#cbd5e1"),
+        ],
+    },
+    {
+        "id": "uncertainty", "kind": "model", "label": "Uncertainty of hybrid access (Monte Carlo)",
+        "inputs": ["jmp", "points", "hrsl"], "level": "adm1", "compare": "median",
+        "description": "The hybrid (v2) rerun with every uncertain input drawn at once: steepness of the on-premises "
+        "downscaling (its range), walk (speed, queuing, detour: 417-1,042 m), Sphere capacities (x0.8-1.25), "
+        "functionality and JMP class of the points stating none (their group's rate drawn from its posterior, then each "
+        "point), and access points no source mapped, estimated per country by capture-recapture of the two most "
+        "overlapping sources and placed where people lack water on premises. Median and 90 % interval of the draws. "
+        "The sources share surveys, so the unmapped count is a lower bound and the interval too narrow; JMP's own "
+        "uncertainty is not included.",
+        "metrics": [
+            metric("median", "At least basic (median, 90 % interval)", ["pop_mc_q50"], ["pop_jmp"],
+                   rng=(["pop_mc_q05"], ["pop_mc_q95"]), draws=mc(0.5, rng=[0.05, 0.95])),
+            metric("width", "Width of the 90 % interval", ["pop_mc_q95", "-pop_mc_q05"], ["pop_jmp"], unit=" pp",
+                   stops=[0, 2, 5, 10, 20, 40], draws=mc(width=[0.05, 0.95]),
+                   note="95th minus 5th percentile of at least basic across the draws: how far the figure can move"),
+            metric("lo", "At least basic, 5th percentile", ["pop_mc_q05"], ["pop_jmp"], draws=mc(0.05)),
+            metric("hi", "At least basic, 95th percentile", ["pop_mc_q95"], ["pop_jmp"], draws=mc(0.95)),
+            metric("mapped", "Mapped share of the estimated access points", ["n"], ["n", MISSING],
+                   stops=[20, 40, 60, 80, 90, 100],
+                   note="mapped access points over mapped + estimated unmapped (mean of the draws, placed where people "
+                   "lack water on premises)"),
         ],
     },
     {

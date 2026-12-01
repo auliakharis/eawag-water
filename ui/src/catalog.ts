@@ -2,7 +2,9 @@
 // its native resolution or summed into coarser units) and model (our estimates, combining datasets). A metric is a
 // ratio of additive fields of the stats, so a hexagon, region or selection gives the population-weighted value of its
 // cells: value = scale x sum(num) / sum(den); a term "-f" subtracts f; "{s}" is the layer's scenario. `levels`: where
-// it is defined. A categorical metric (native raster only) has `categories` instead.
+// it is defined. A categorical metric (native raster only) has `categories` instead. A metric with `draws` is a
+// statistic of Monte Carlo draws (one additive numerator per draw): computed from the draws where a unit has them
+// (regions.json: exact for any selection), else from `num` (hexagons: the unit's own precomputed quantiles).
 import type { ExpressionSpecification } from "maplibre-gl";
 
 export type Level = "native" | "hex" | "adm1" | "countries";
@@ -11,7 +13,10 @@ export interface Metric {
   num: string[]; den: string[]; scale: number; unit: string; stops: number[]; ramp: "seq" | "div";
   categories?: [label: string, color: string][];
   range?: { lo: string[]; hi: string[] }; // numerators at the ends of an uncertainty range (same den)
+  draws?: Draws;
 }
+// fields: numerator per draw (same den); q: the quantile shown, or width: q_hi - q_lo; range: quantiles in brackets
+export interface Draws { fields: string[]; q?: number; width?: [number, number]; range?: [number, number] }
 export interface Part { label: string; terms: string[]; color: string; levels: Level[] }
 export interface Layer {
   id: string; kind: "data" | "model"; label: string; level: Level; description: string; metrics: Metric[];
@@ -40,13 +45,31 @@ export const allowed = (m: Metric, level: Level) => m.levels.includes(level);
 export function value(m: Metric, s: string, get: Getter): number {
   if (!numeric(m)) return NaN;
   const den = sum(m.den, s, get);
-  return den > 0 ? (m.scale * sum(m.num, s, get)) / den : NaN;
+  if (!(den > 0)) return NaN;
+  const d = drawn(m, s, get, den);
+  if (d) return m.draws!.width ? quantile(d, m.draws!.width[1]) - quantile(d, m.draws!.width[0]) : quantile(d, m.draws!.q ?? 0.5);
+  return (m.scale * sum(m.num, s, get)) / den;
+}
+
+// the metric's value in every draw, sorted (undefined if the unit has no draws: all read 0)
+function drawn(m: Metric, s: string, get: Getter, den: number): number[] | undefined {
+  if (!m.draws) return undefined;
+  const v = m.draws.fields.map((f) => get(f.replace("{s}", s)));
+  return v.some((x) => x !== 0) ? v.map((x) => (m.scale * x) / den).sort((a, b) => a - b) : undefined;
+}
+
+// linear interpolation between order statistics (numpy's default), of sorted values
+export function quantile(sorted: number[], q: number): number {
+  const h = (sorted.length - 1) * q, i = Math.floor(h);
+  return i + 1 < sorted.length ? sorted[i] + (h - i) * (sorted[i + 1] - sorted[i]) : sorted[i];
 }
 
 // the ends of the metric's range, lowest first (undefined if it has none)
 export function bounds(m: Metric, s: string, get: Getter): [number, number] | undefined {
+  const den = sum(m.den, s, get), d = m.draws?.range && den > 0 ? drawn(m, s, get, den) : undefined;
+  if (d) return [quantile(d, m.draws!.range![0]), quantile(d, m.draws!.range![1])];
   if (!m.range) return undefined;
-  const [a, b] = [m.range.lo, m.range.hi].map((num) => value({ ...m, num, range: undefined }, s, get));
+  const [a, b] = [m.range.lo, m.range.hi].map((num) => value({ ...m, num, range: undefined, draws: undefined }, s, get));
   return Number.isFinite(a) && Number.isFinite(b) ? [Math.min(a, b), Math.max(a, b)] : undefined;
 }
 

@@ -26,6 +26,22 @@ HYBRID_SCENARIOS = {"main": (None, WALK), "upper": (1.0, WALK_FAR), "lower": (0.
 SHRINK = 50  # pseudo-records pulling a country's functional / improved rate to the class-wide one
 ROUNDS = 3  # allocation rounds: unmet demand offered again to points with spare capacity
 DOWNSCALE_TOLERANCE = 1.25  # downscale.py: steepness range = fits within 1.25 x the best RMSE of JMP's urban / rural
+# uncertainty layer (uncertainty.py): Monte Carlo draws of the hybrid. Walk: triangular (min, mode, max), the mode the
+# hybrid's, the ends those of its lower / upper scenarios and beyond (417-1,042 m); capacity: one log-uniform factor
+# on the Sphere capacities per draw; unmapped points: Chapman capture-recapture of the two most overlapping sources per
+# country, trusted from MIN_OVERLAP shared points, at most MAX_MISSING x the mapped points
+UNC_DRAWS = int(os.environ.get("UI_UNC_DRAWS", 30))
+UNC_SEED = 20261201
+UNC_WALK = {
+    "round_trip_min": (30, 30, 30),
+    "queue_min": (0, 5, 10),
+    "speed_kmh": (3.5, 4.0, 5.0),
+    "detour": (1.2, 1.3, 1.4),
+}
+UNC_CAPACITY = (0.8, 1.25)
+UNC_MIN_OVERLAP = 7
+UNC_MAX_MISSING = 3.0
+UNC_QUANTILES = {"q05": 0.05, "q50": 0.5, "q95": 0.95}
 BANDS = (100, 250, 500, 1000, 2000, 5000, 10000)  # m, distance bands to the nearest access point / facility
 POP_RES = 9  # H3 cells of the population (model units and chunk files)
 CHUNK_RES = 3  # H3 parents of the chunk files (chunks/<id>.bin.gz)

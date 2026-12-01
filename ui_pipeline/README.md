@@ -53,6 +53,7 @@ plus a catalogue entry.
 | Layer | Kind | Inputs / source | Levels | Metrics |
 |---|---|---|---|---|
 | `hybrid` Hybrid access (v2) | model | JMP, points, HRSL | all (default admin 1); hybrid − JMP: countries | at least basic (est., with its downscaling range); no water on premises: served by a mapped point / no improved point in reach; downscaling range (pp); hybrid − JMP (pp); scenarios estimated / upper / lower |
+| `uncertainty` Uncertainty of hybrid access (Monte Carlo) | model | JMP, points, HRSL | all (default admin 1) | at least basic: median with 90 % interval, 5th / 95th percentile; interval width (pp); mapped share of the estimated access points |
 | `legacy` Nearest point (v1) | model | points, HRSL | all | served in total; by access points; within reach |
 | `per_person` Water points per person | model | points, HRSL | all | access points per 1,000 people |
 | `pop_compare` HRSL vs GHS-POP | model | HRSL, GHS-POP | all | HRSL as % of GHS-POP |
@@ -117,6 +118,25 @@ people without water on premises have no mapped improved point within 641 m; cap
 walk barely helps (1.5 km: +2 pp), so the remaining gap is mostly points that are not mapped, the next step
 (completeness from source overlap, `modeling_approach.md` §3).
 
+### Uncertainty (Monte Carlo, `uncertainty.py`)
+
+The hybrid rerun `UNC_DRAWS` times (default 30, `UI_UNC_DRAWS`; seeded), every uncertain input drawn at once:
+
+| Input | Draw |
+|---|---|
+| downscaling steepness | uniform on the hybrid's range [b_lo, b_hi]; country levels solved again (JMP's national share kept) |
+| walk | triangular: speed 3.5-4-5 km/h, queuing 0-5-10 min, detour 1.2-1.3-1.4 → reach 417-1,042 m |
+| capacity | one factor ×0.8-1.25 (log-uniform) on the Sphere capacities |
+| status not stated | group rate (class / feature type × country) from its beta posterior (hybrid's prior, 50 pseudo-records), then each point functional and improved or not |
+| unmapped access points | per country, Chapman capture-recapture of the two sources sharing the most points (`seen`: a record and its cross-source duplicates), N(N̂, sd), at most 3× the mapped; fewer than 7 shared points: the missing ratio of a drawn capture-recapture country. Placed on cells in proportion to the people without water on premises, like a mapped point of the country |
+
+Fields per stats row: `pop_mc_dNN` (at least basic in draw NN, people; additive, so `regions.json` gives any selection
+its exact quantiles), `n_mc_missing` (estimated unmapped access points, mean of the draws). Every rollup adds its own
+`pop_mc_q05`, `_q50`, `_q95` (not additive; `hex.pmtiles` carries these, not the draws). `meta.uncertainty`: settings,
+parameters per draw, capture-recapture per country. Limits: the sources share surveys (WPdx ingests mWater), so the
+overlap is inflated and the unmapped count is a **lower bound**; places no source surveyed are not counted; JMP's and
+HRSL's own errors are not drawn (see `pop_compare`).
+
 ### Nearest point (v1, `access.py`)
 
 - **Access points**: kept records with `layer == access_point`, by class (radius, capacity in people; Sphere
@@ -174,6 +194,7 @@ the user's assumptions). `node --experimental-strip-types ui/scripts/verify.ts <
   (nearest point within m metres and beyond the previous band; not in `hex.pmtiles`);
 - hybrid: `pop_jmp` (population of the countries with a JMP estimate), `pop_jmp_basal` (national share), `pop_prem`
   and `pop_prem_<lo|hi>` (downscaled on premises); per scenario `pop_h_<off|full|none>_<s>` and `pop_h_off_<s>_<lo|hi>`;
+- uncertainty: `pop_mc_dNN` per draw, `pop_mc_<q05|q50|q95>` (the unit's own), `n_mc_missing`;
 - countries only: `jmp_pop`, `jmp_<basal|lim|unimp|ns|imp_prem|pip>` and their `_u` / `_r` (JMP's population).
 
 One table with a row per (H3 res-6 cell, admin region) holds them; hexagons, adm1, countries and `totals` are sums
@@ -191,6 +212,7 @@ population in the region of its pixel.
 | `access.py` | v1: model types, nearest point within its radius, `served`, the two stages |
 | `downscale.py` | v2: JMP's national on-premises share along population density: pooled steepness, its range, country levels |
 | `hybrid.py` | v2: reach of a walk, supply (capacity × functional × improved), floating-catchment allocation |
+| `uncertainty.py` | Monte Carlo of v2: drawn inputs, completeness by capture-recapture, quantiles per unit |
 | `aggregate.py` | the stats table and its rollups |
 | `tiles.py` | tippecanoe: points, hexagons, regions |
 | `raster.py`, `pmtiles.py` | raster PNG tiles (population density, GHS-SMOD classes), PMTiles v3 writer |
