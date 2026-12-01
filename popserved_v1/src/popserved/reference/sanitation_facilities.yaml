@@ -1,0 +1,117 @@
+# Harmonised sanitation facility types.
+#
+# Sources
+#   [CQ]  JMP (2018) Core questions, question S1 (response codes), Table 3 (monitoring definitions).
+#   [M17] JMP (2018) Methodology: 2017 update & SDG baselines, Table 4.
+#
+# Fields
+#   containment   sewer | onsite | none  (on-site storage triggers S4/S5 emptying questions,
+#                 CQ footnote 11: codes 12, 13, 22, 23, 31, 32, 33)
+#   ladder_floor  improved | unimproved | open_defecation
+
+facilities:
+  - {id: flush_to_sewer, cq_code: 11, label: Flush to piped sewer system, improved: true, containment: sewer,
+     ladder_floor: improved,
+     definition: "Toilet flushing excreta to a system of sewer pipes designed to collect excreta and wastewater and remove them from the household environment. [CQ]",
+     synonyms: [flush to piped sewer system, flush to sewer, sewer, sewerage, connected to sewer, pour flush to sewer]}
+  - {id: flush_to_septic_tank, cq_code: 12, label: Flush to septic tank, improved: true, containment: onsite,
+     ladder_floor: improved,
+     definition: "Toilet flushing to a water-tight container, normally buried, designed to separate liquids from solids. [CQ]",
+     synonyms: [flush to septic tank, septic tank, pour flush to septic tank]}
+  - {id: flush_to_pit, cq_code: 13, label: Flush to pit latrine, improved: true, containment: onsite,
+     ladder_floor: improved,
+     definition: "Toilet flushing excreta to a covered pit which retains solids. [CQ]",
+     synonyms: [flush to pit latrine, flush to pit, pour flush to pit, pour flush latrine]}
+  - {id: flush_to_open_drain, cq_code: 14, label: Flush to open drain, improved: false, containment: none,
+     ladder_floor: unimproved,
+     definition: "Toilet discharging into uncovered drains which do not effectively contain excreta. [CQ]",
+     synonyms: [flush to open drain, flush to elsewhere, flush to somewhere else, flush to drain]}
+  - {id: flush_unknown_destination, cq_code: 18, label: Flush to don't know where, improved: true, containment: unknown,
+     ladder_floor: improved,
+     definition: "Improved facility whose destination (sewer, septic tank or pit) is unknown to the respondent. [CQ]",
+     synonyms: [flush to don't know where, flush don't know where, flush to unknown place, flush - dk]}
+  - {id: vip_latrine, cq_code: null, label: Ventilated improved pit latrine, improved: true, containment: onsite,
+     ladder_floor: improved,
+     definition: "Dry pit latrine with ventilation pipe. Not a separate 2018 core category (ventilation is not part of the definition, CQ Table 3 note 5) but common in DHS/MICS; improved per [M17 Table 4].",
+     synonyms: [vip, ventilated improved pit latrine, vip latrine, ventilated improved pit]}
+  - {id: pit_latrine_with_slab, cq_code: 22, label: Pit latrine with slab, improved: true, containment: onsite,
+     ladder_floor: improved,
+     definition: "Dry pit covered by a durable, easy-to-clean squatting slab or platform with a drop hole or seat. [CQ]",
+     synonyms: [pit latrine with slab, pit with slab, latrine with slab, improved latrine]}
+  - {id: pit_latrine_without_slab, cq_code: 23, label: Pit latrine without slab / open pit, improved: false, containment: onsite,
+     ladder_floor: unimproved,
+     definition: "Dry pit without a squatting slab, platform or seat; includes slabs that only partially cover the pit or are made of mud/earth. [CQ]",
+     synonyms: [pit latrine without slab, pit latrine without slab/open pit, open pit, traditional pit latrine, pit without slab]}
+  - {id: twin_pit_with_slab, cq_code: 31, label: Twin pit with slab, improved: true, containment: onsite,
+     ladder_floor: improved,
+     definition: "Alternating pits so excreta are treated in situ before safe removal; dry (double VIP, fossa alterna) or wet. [CQ]",
+     synonyms: [twin pit with slab, double pit, fossa alterna, twin pit]}
+  - {id: twin_pit_without_slab, cq_code: 32, label: Twin pit without slab, improved: false, containment: onsite,
+     ladder_floor: unimproved,
+     definition: "Twin pit without a slab. Classified unimproved by analogy with pit latrines (the slab is the principal difference, CQ Table 3 note 4).",
+     synonyms: [twin pit without slab]}
+  - {id: composting_toilet, cq_code: 33, label: Other composting toilet, improved: true, containment: onsite,
+     ladder_floor: improved,
+     definition: "Dry toilet into which carbon-rich material is added to produce inoffensive compost; may have urine separation. [CQ]",
+     synonyms: [composting toilet, other composting toilet, ecosan, urine diverting dry toilet, uddt]}
+  - {id: bucket, cq_code: 41, label: Bucket, improved: false, containment: none,
+     ladder_floor: unimproved,
+     definition: "Bucket or other open container emptied periodically; unsealed containers collected daily by informal providers are unimproved. [CQ]",
+     synonyms: [bucket, bucket toilet, bucket latrine, pan]}
+  - {id: container_based, cq_code: 42, label: Container based sanitation, improved: true, containment: onsite,
+     ladder_floor: improved,
+     definition: "Toilets collecting excreta in sealable, removable containers regularly collected by service providers and delivered to treatment. [CQ]",
+     synonyms: [container based sanitation, container-based sanitation, cbs]}
+  - {id: hanging_latrine, cq_code: 51, label: Hanging toilet / hanging latrine, improved: false, containment: none,
+     ladder_floor: unimproved,
+     definition: "Toilet built over the sea, a river or other body of water into which excreta drop directly. [CQ]",
+     synonyms: [hanging toilet, hanging latrine, hanging toilet/hanging latrine, overhung latrine]}
+  - {id: no_facility, cq_code: 95, label: No facility / bush / field, improved: false, containment: none,
+     ladder_floor: open_defecation,
+     definition: "Defecation in bush, field, ditch, surface water, beaches or other open spaces, or wrapped and disposed with solid waste. [CQ]",
+     synonyms: [no facility, bush, field, no facility/bush/field, open defecation, open field, none]}
+  - {id: other_improved, cq_code: null, label: Other improved facility, improved: true, containment: unknown,
+     ladder_floor: improved, definition: "'Other' responses resolved as improved by the JMP [M17 Table 4].",
+     synonyms: [other improved]}
+  - {id: other_unimproved, cq_code: null, label: Other unimproved facility, improved: false, containment: unknown,
+     ladder_floor: unimproved, definition: "'Other' responses resolved as unimproved by the JMP [M17 Table 4].",
+     synonyms: [other unimproved]}
+  - {id: dk_missing, cq_code: null, label: "Don't know / missing", improved: false, containment: unknown,
+     ladder_floor: null, definition: "No usable response; listed with unimproved in [M17 Table 4], excluded from denominators by default.",
+     synonyms: [dk, don't know, missing, not stated]}
+  - {id: other, cq_code: 96, label: Other (specify), improved: null, containment: unknown,
+     ladder_floor: null,
+     definition: "Residual; resolve to 'other improved' or 'other unimproved' from the specified text [M17 Table 4].",
+     synonyms: [other]}
+
+# S5 disposal of excreta from on-site facilities [CQ]. `safe` = counts towards safely managed:
+# either disposed in situ, or removed and delivered to treatment. (Removed to "don't know where"
+# is not counted as safe.)
+emptying_disposal:
+  - {cq_code: 1, id: removed_to_treatment_plant, label: "Removed by service provider to a treatment plant", safe: true, pathway: offsite_treated}
+  - {cq_code: 2, id: removed_buried_covered_pit, label: "Removed by service provider, buried in a covered pit", safe: true, pathway: in_situ}
+  - {cq_code: 3, id: removed_unknown, label: "Removed by service provider to don't know where", safe: false, pathway: unknown}
+  - {cq_code: 4, id: household_buried_covered_pit, label: "Emptied by household, buried in a covered pit", safe: true, pathway: in_situ}
+  - {cq_code: 5, id: household_uncovered_or_open, label: "Emptied by household to uncovered pit, open ground, water body or elsewhere", safe: false, pathway: discharged_locally}
+  - {cq_code: 6, id: other, label: "Other", safe: null, pathway: unknown}
+  - {cq_code: 8, id: dk, label: "Don't know", safe: null, pathway: unknown}
+
+match_rules:
+  - {pattern: "^(dk|don ?t know|missing|no response|not stated)$", id: dk_missing}
+  - {pattern: "\\b(sewer|sewage|sewerage|public network|drainage system|piped system)\\b", id: flush_to_sewer}
+  - {pattern: "\\bseptic\\b", id: flush_to_septic_tank}
+  - {pattern: "\\b(flush|pour)\\b.*\\b(don ?t know|dk|unknown|not sure)\\b", id: flush_unknown_destination}
+  - {pattern: "\\b(flush|pour)\\b.*\\b(elsewhere|open drain|drain|ditch|somewhere else|street|river|open ground|outside)\\b", id: flush_to_open_drain}
+  - {pattern: "\\b(flush|pour)\\b.*\\b(pit|latrine|soak)\\b", id: flush_to_pit}
+  - {pattern: "\\bcontainer based\\b|\\bcbs\\b", id: container_based}
+  - {pattern: "\\btwin pit\\b.*\\bwithout\\b", id: twin_pit_without_slab}
+  - {pattern: "\\btwin pit\\b|\\bdouble pit\\b|\\bfossa alterna\\b", id: twin_pit_with_slab}
+  - {pattern: "\\bvip\\b|\\bventilated\\b", id: vip_latrine}
+  - {pattern: "\\bhanging\\b|\\boverhang|\\bover (the )?water\\b|\\bon water\\b", id: hanging_latrine}
+  - {pattern: "\\b(pit|latrine)\\b.*\\b(without|no) (slab|platform|cover)\\b|\\bopen pit\\b|\\btraditional pit\\b|\\b(uncovered|open|unimproved)\\b.*\\b(pit|latrine)\\b", id: pit_latrine_without_slab}
+  - {pattern: "\\b(pit|latrine)\\b.*\\b(with slab|slab|platform|covered|improved)\\b|\\b(covered|improved|slab)\\b.*\\b(pit|latrine)\\b", id: pit_latrine_with_slab}
+  - {pattern: "\\bcompost|\\becosan\\b|\\burine divert|\\buddt\\b|\\bdry toilet\\b", id: composting_toilet}
+  - {pattern: "\\bbucket\\b|\\bpan\\b", id: bucket}
+  - {pattern: "\\bno (facility|toilet|latrine)\\b|\\bbush\\b|\\bfield\\b|\\bopen (air|defecation|space|land)\\b|^open$|\\bnone\\b|\\bnature\\b|\\bbeach\\b", id: no_facility}
+  - {pattern: "\\b(flush|pour flush|toilet)\\b", id: flush_unknown_destination}
+  - {pattern: "\\bothers?\\b", id: other}

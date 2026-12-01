@@ -1,0 +1,117 @@
+# Default parameters for system-level population-served estimation (systems.py).
+#
+# Every number carries its source. `basis: assumption` marks values chosen by this project where no
+# published figure exists; these are the first candidates for country-specific calibration.
+#
+# Sources
+#   [WC]  WHO (2025) Compendium of drinking-water systems and technologies from source to consumer
+#   [SPH] Sphere Association (2018) The Sphere Handbook, Water supply standard 2.1 (guidance notes):
+#         max. 250 people/tap (7.5 L/min), 500/handpump (16.6 L/min), 400/single-user open well (12.5 L/min),
+#         assuming ~8 h/day access and >= 15 L/person/day.
+#   [WPDX] Water Point Data Exchange WPdx+ `usage_cap` field (country-specific; 300 for Kenyan boreholes)
+
+# Maximum (design) number of users per water point. Population served by a functional point is
+# min(capacity, people living in its catchment), see systems.py. Values are per point (per tap for taps).
+capacity_per_point:
+  public_tap:
+    central: 250
+    low: 250
+    high: 250
+    sources: ["[SPH] 250 people per tap"]
+    unit: per tap
+  handpump:
+    central: 300
+    low: 300
+    high: 500
+    sources: ["[WC] A.3 direct action pump, p. 91 (PDF page): community installation for up to 300 users",
+              "[SPH] 500 people per handpump", "[WPDX] usage_cap 300 (Kenya)"]
+  manual_suction_pump:
+    central: 100
+    low: 50
+    high: 100
+    sources: ["[WC] A.2, p. 89 (PDF page): small communities of 50-100 people"]
+  motorized_pump:
+    central: 1000
+    low: 1000
+    high: 1000
+    basis: upper bound
+    sources: ["[WC] A.2, p. 89 (PDF page): mechanized suction pumps sometimes serve communities of up to 1000 people at 25 L/person/day"]
+  open_well:
+    central: 400
+    low: 400
+    high: 400
+    sources: ["[SPH] 400 people per single-user open well"]
+  water_kiosk:
+    central: 775
+    low: 200
+    high: 3000
+    basis: assumption (central = geometric mean of the WHO range)
+    sources: ["[WC] D.3, p. 160 (PDF page): usually a population of 200-3000 people can be served with one water kiosk"]
+  protected_spring:
+    central: 400
+    low: 250
+    high: 500
+    basis: assumption (spring boxes with tap outlets; bounded by Sphere tap/handpump figures)
+    sources: ["[SPH]"]
+
+# Mapping from harmonised technology/source labels to the capacity classes above.
+technology_capacity_class:
+  hand pump: handpump
+  handpump: handpump
+  direct action pump: handpump
+  piston pump: handpump
+  rope and washer pump: handpump
+  rope pump: handpump
+  manual suction pump: manual_suction_pump
+  suction pump: manual_suction_pump
+  motorized pump: motorized_pump
+  submersible pump: motorized_pump
+  solar pump: motorized_pump
+  electric pump: motorized_pump
+  diesel pump: motorized_pump
+  mechanized: motorized_pump
+  public tap: public_tap
+  tap: public_tap
+  standpipe: public_tap
+  kiosk: water_kiosk
+  water kiosk: water_kiosk
+  open well: open_well
+  bucket: open_well
+  rope and bucket: open_well
+  spring: protected_spring
+  protected spring: protected_spring
+
+# Litres per person per day by service type, used to convert volumes to people.
+per_capita_consumption_lpcd:
+  standpipe:
+    central: 25
+    low: 20
+    high: 30
+    sources: ["[WC] D.4: consumption at standpipes usually varies between 20-30 L per person per day"]
+  household_connection:
+    central: 150
+    low: 100
+    high: 400
+    basis: assumption (central); range from WHO
+    sources: ["[WC] D.4: directly connected households may consume 100 L or more per person per day",
+              "[WC] D.5: 100-400 L per person per day with multiple taps and a flush toilet, including leakage"]
+  mechanized_point_source:
+    central: 25
+    low: 20
+    high: 30
+    sources: ["[WC] A.2: 25 L per capita per day"]
+  emergency_minimum:
+    central: 15
+    low: 15
+    high: 15
+    sources: ["[SPH] 15 L per person per day"]
+
+# Households per residential connection (shared connections, compound housing). 1.0 unless known.
+households_per_connection:
+  central: 1.0
+  low: 1.0
+  high: 1.5
+  basis: assumption
+
+# Catchment radius used for water-point local population (same convention as WPdx+).
+point_catchment_radius_m: 1000

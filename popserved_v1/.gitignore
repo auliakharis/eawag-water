@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.DS_Store
+
+# Downloaded inputs and generated outputs are reproducible: `popserved download` / `popserved build`
+data/raw/
+data/interim/
+data/processed/
+

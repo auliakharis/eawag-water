@@ -1,0 +1,355 @@
+# Harmonised drinking-water source types.
+#
+# Sources
+#   [CQ]  JMP (2018) Core questions on drinking water, sanitation and hygiene for household surveys,
+#         question W1 (response codes) and Table 2 (monitoring definitions, notes on classification).
+#   [M17] JMP (2018) Methodology: 2017 update & SDG baselines, Table 3 (two-level classification).
+#
+# Fields
+#   id            harmonised identifier used throughout the database
+#   cq_code       response code in JMP core question W1 (2018). Survey programmes (DHS, MICS, censuses)
+#                 use their own codes; map them to `id` through a crosswalk, never by code alone.
+#   jmp_level1 /  first/second-level classification labels as used in JMP country files [M17 Table 3]
+#   jmp_level2
+#   improved      improved source by design and construction [CQ Table 2 notes 2, 9]
+#   piped         counts towards the JMP "piped" indicator (W2)
+#   location      on_premises  -> always accessible on premises (W3/W4 skipped in [CQ])
+#                 off_premises -> never on premises; collection time (W4) decides basic vs limited
+#                 ask          -> W3 (location) / W4 (time; 0 min = on premises) decide
+#                 secondary    -> packaged water: accessibility is assessed on the W2 secondary source
+#   ladder_floor  rung if the source is used (before accessibility/availability/quality criteria)
+#   synonyms      lower-case labels seen in survey questionnaires, used by the label matcher
+
+sources:
+  - id: piped_into_dwelling
+    cq_code: 11
+    label: Piped into dwelling
+    jmp_level1: Tap water
+    jmp_level2: Piped water into dwelling
+    improved: true
+    piped: true
+    location: on_premises
+    ladder_floor: improved
+    definition: >-
+      Also called a 'household connection': a piped water supply connected with in-house plumbing
+      to one or more taps (for example in the kitchen or bathroom). [CQ]
+    synonyms: [piped into dwelling, piped water into dwelling, household connection, house connection,
+               tap in dwelling, piped into house, inside dwelling, piped water inside the dwelling]
+
+  - id: piped_to_yard_plot
+    cq_code: 12
+    label: Piped into compound, yard or plot
+    jmp_level1: Tap water
+    jmp_level2: Piped water to yard/plot
+    improved: true
+    piped: true
+    location: on_premises
+    ladder_floor: improved
+    definition: >-
+      Also called a 'yard tap': a piped water supply connected to a tap in the compound, yard or plot
+      outside the house. [CQ]
+    synonyms: [piped to yard/plot, piped into yard/plot, piped into compound, yard tap, piped to yard,
+               piped water to yard/plot, tap in yard, piped into compound, yard or plot]
+
+  - id: piped_to_neighbour
+    cq_code: 13
+    label: Piped to neighbour
+    jmp_level1: Tap water
+    jmp_level2: Other
+    improved: true
+    piped: true
+    location: off_premises
+    ladder_floor: improved
+    definition: >-
+      A household obtaining drinking water from a neighbour's piped water supply (household connection
+      or yard tap). Privately owned taps in a neighbour's yard are 'piped to neighbour', not 'public tap'. [CQ]
+    synonyms: [piped to neighbour, piped to neighbor, neighbour's tap, neighbor's tap, neighbours house,
+               neighbor's house, from neighbour]
+
+  - id: public_tap_standpipe
+    cq_code: 14
+    label: Public tap / standpipe
+    jmp_level1: Tap water
+    jmp_level2: Public tap, standpipe
+    improved: true
+    piped: true
+    location: off_premises
+    ladder_floor: improved
+    definition: >-
+      Also known as a public fountain: a public water point from which people can collect water;
+      may have one or more taps and is typically located in public spaces. [CQ]
+    synonyms: [public tap, standpipe, public tap/standpipe, public standpipe, public fountain, communal tap,
+               community tap, standpost, public stand pipe]
+
+  - id: borehole_tubewell
+    cq_code: 21
+    label: Borehole or tubewell
+    jmp_level1: Ground water
+    jmp_level2: Tubewell, borehole
+    improved: true
+    piped: false
+    location: ask
+    ladder_floor: improved
+    definition: >-
+      A deep hole driven, bored or drilled to reach groundwater, constructed with casing or pipes that
+      prevent caving in and protect from run-off; water delivered through a pump (human, animal, wind,
+      electric, diesel or solar powered). A borehole feeding an overhead tank that supplies multiple
+      compounds through a reticulated network is classified as piped water. [CQ]
+    synonyms: [borehole, tubewell, tube well, tube well or borehole, tubewell/borehole, hand pump, handpump,
+               deep well, drilled well, motorized borehole, mechanized borehole]
+
+  - id: protected_dug_well
+    cq_code: 31
+    label: Protected dug well
+    jmp_level1: Ground water
+    jmp_level2: Protected well
+    improved: true
+    piped: false
+    location: ask
+    ladder_floor: improved
+    definition: >-
+      A dug well protected from runoff by a lining or casing raised above ground to form a headwall, an
+      apron diverting spilled water, and a cover; water delivered through a pump or manual lifting
+      device. A well lacking a cover is 'unprotected'. [CQ]
+    synonyms: [protected well, protected dug well, covered well]
+
+  - id: unprotected_dug_well
+    cq_code: 32
+    label: Unprotected dug well
+    jmp_level1: Ground water
+    jmp_level2: Unprotected well
+    improved: false
+    piped: false
+    location: ask
+    ladder_floor: unimproved
+    definition: >-
+      A dug well lacking any of: a raised lining/casing forming a headwall; an apron; a cover; or a pump
+      or manual lifting device. [CQ]
+    synonyms: [unprotected well, unprotected dug well, open well, traditional well, uncovered well]
+
+  - id: protected_spring
+    cq_code: 41
+    label: Protected spring
+    jmp_level1: Ground water
+    jmp_level2: Protected spring
+    improved: true
+    piped: false
+    location: ask
+    ladder_floor: improved
+    definition: >-
+      A natural spring protected by a 'spring box' of brick, masonry or concrete so that water flows
+      directly out of the box into a pipe or cistern without exposure to runoff. [CQ]
+    synonyms: [protected spring, spring box, capped spring]
+
+  - id: unprotected_spring
+    cq_code: 42
+    label: Unprotected spring
+    jmp_level1: Ground water
+    jmp_level2: Unprotected spring
+    improved: false
+    piped: false
+    location: ask
+    ladder_floor: unimproved
+    definition: A natural spring lacking a 'spring box' to protect against runoff and contamination. [CQ]
+    synonyms: [unprotected spring, open spring]
+
+  - id: rainwater_collection
+    cq_code: 51
+    label: Rainwater collection
+    jmp_level1: Rainwater
+    jmp_level2: Covered cistern/tank
+    improved: true
+    piped: false
+    location: ask
+    ladder_floor: improved
+    definition: >-
+      Rain collected or harvested from large surfaces (roof or ground catchment) and stored in a container,
+      tank or cistern until used. Unfiltered surface water from ground catchments is 'surface water'.
+      [CQ]; covered and uncovered cisterns are both classified improved [M17 Table 3].
+    synonyms: [rainwater, rain water, rainwater collection, rainwater tank, cistern, rainwater harvesting]
+
+  - id: tanker_truck
+    cq_code: 61
+    label: Tanker-truck
+    jmp_level1: Delivered water
+    jmp_level2: Tanker truck provided
+    improved: true
+    piped: false
+    location: ask
+    ladder_floor: improved
+    definition: >-
+      Water sold or distributed by a provider who transports large quantities into a community using a
+      motorized truck with a tank. Treated as improved for SDG monitoring (unimproved under the MDGs). [CQ]
+    synonyms: [tanker truck, tanker-truck, water tanker, truck, tanker]
+
+  - id: cart_small_tank
+    cq_code: 62
+    label: Cart with small tank / drum
+    jmp_level1: Delivered water
+    jmp_level2: Cart with small tank/drum
+    improved: true
+    piped: false
+    location: ask
+    ladder_floor: improved
+    definition: >-
+      Water sold or distributed by a provider who transports a tank or drum with small quantities of
+      water into a community using donkey carts, small motorized vehicles and other means. [CQ]
+    synonyms: [cart with small tank, cart with small tank/drum, cart with drum, water vendor, vendor,
+               donkey cart, water seller]
+
+  - id: water_kiosk
+    cq_code: 72
+    label: Water kiosk
+    jmp_level1: Other
+    jmp_level2: Other improved
+    improved: true
+    piped: false
+    location: off_premises
+    ladder_floor: improved
+    definition: >-
+      A water point from which water is sold in small quantities; households bring their own containers.
+      Similar to public standpipes but with a more commercial approach to collecting fees. Refill
+      stations that sanitize dedicated containers are classified as bottled water. [CQ]
+    notes: >-
+      Evidence from 20 JMP country files (jmp_label_crosswalk_water.csv): 'water kiosk' is usually
+      classified 'Other improved sources / Other' (9 surveys, 5 countries), but kiosks explicitly fed by a
+      piped network go to 'Tap water / Other' (counted as piped). Record the feeding supply on the system
+      record when known.
+    synonyms: [water kiosk, kiosk, water point kiosk, water atm]
+
+  - id: bottled_water
+    cq_code: 81
+    label: Bottled water
+    jmp_level1: Packaged water
+    jmp_level2: Bottled water
+    improved: true
+    piped: false
+    location: secondary
+    ladder_floor: improved
+    definition: >-
+      Sold by commercial providers in small or large bottles or refillable containers; excludes water from
+      other sources stored in plastic bottles. [CQ]
+    synonyms: [bottled water, bottled, mineral water, purified water, refill station, water refilling station]
+
+  - id: sachet_water
+    cq_code: 82
+    label: Sachet water
+    jmp_level1: Packaged water
+    jmp_level2: Sachet water
+    improved: true
+    piped: false
+    location: secondary
+    ladder_floor: improved
+    definition: Similar to bottled water but packaged in a plastic bag rather than a bottle. [CQ]
+    synonyms: [sachet water, sachet, pure water, bagged water, water in plastic bags]
+
+  - id: surface_water
+    cq_code: 91
+    label: Surface water
+    jmp_level1: Surface water
+    jmp_level2: River
+    improved: false
+    piped: false
+    location: off_premises
+    ladder_floor: surface_water
+    definition: >-
+      Open water sources above ground including rivers, reservoirs, lakes, ponds, streams, canals and
+      irrigation channels. Piped water originating from a surface reservoir is piped water; water
+      collected directly from a lake or river is surface water. [CQ]
+    synonyms: [surface water, river, stream, lake, pond, dam, canal, irrigation channel,
+               river/dam/lake/ponds/stream/canal/irrigation channel, river/stream, lake/pond]
+
+  - id: piped_other
+    cq_code: null
+    label: Piped water, other or unspecified
+    jmp_level1: Tap water
+    jmp_level2: Other
+    improved: true
+    piped: true
+    location: ask
+    ladder_floor: improved
+    definition: >-
+      Piped supply that cannot be assigned to dwelling, yard/plot, neighbour or public tap (e.g. "piped
+      water", "tap water" without location). JMP files record these under Tap water / Other.
+    synonyms: [piped water, tap water, tap, pipe borne water, pipe-borne water, piped, municipal water]
+
+  - id: other_improved
+    cq_code: null
+    label: Other improved source
+    jmp_level1: Other
+    jmp_level2: Other improved
+    improved: true
+    piped: false
+    location: ask
+    ladder_floor: improved
+    definition: "'Other' responses resolved as improved by the JMP [M17 Table 3] (country files: 'Other improved sources / Other')."
+    synonyms: [other improved]
+
+  - id: other_unimproved
+    cq_code: null
+    label: Other unimproved source
+    jmp_level1: Other
+    jmp_level2: Other unimproved
+    improved: false
+    piped: false
+    location: ask
+    ladder_floor: unimproved
+    definition: "'Other' responses resolved as unimproved by the JMP [M17 Table 3] (country files: 'Other non-improved / Other')."
+    synonyms: [other unimproved, other non-improved]
+
+  - id: other
+    cq_code: 96
+    label: Other (specify)
+    jmp_level1: Other
+    jmp_level2: null
+    improved: null
+    piped: false
+    location: ask
+    ladder_floor: null
+    definition: >-
+      Unresolved residual category. JMP classifies 'other' responses case by case as 'Other improved' or
+      'Other unimproved' [M17 Table 3]; resolve from the specified text into other_improved / other_unimproved.
+    synonyms: [other, others, other source]
+
+  - id: dk_missing
+    cq_code: null
+    label: Don't know / missing
+    jmp_level1: DK/Missing
+    jmp_level2: DK/Missing
+    improved: false
+    piped: false
+    location: ask
+    ladder_floor: null
+    definition: >-
+      No usable response. [M17 Table 3] lists DK/Missing in the unimproved column; popserved excludes it
+      from denominators by default (see classify.py) and reports it separately.
+    synonyms: [dk, don't know, missing, not stated, not reported]
+
+# Ordered keyword rules for labels that match no synonym exactly (first match wins). Patterns are
+# regular expressions applied to the normalised label (see vocab.normalise_label). Order encodes
+# precedence: 'unprotected' before 'protected', 'neighbour' before 'dwelling/yard', etc.
+match_rules:
+  - {pattern: "\\b(dk|don ?t know|missing|no response|not stated|not reported|unknown)\\b", id: dk_missing}
+  - {pattern: "\\bother\\b.*\\bimproved\\b|\\bimproved\\b.*\\bother\\b", id: other_improved}
+  - {pattern: "\\b(unprotected|unimproved|uncovered|open|traditional|unsafe)\\b.*\\bwells?\\b|\\bwells?\\b.*\\b(unprotected|uncovered|open)\\b", id: unprotected_dug_well}
+  - {pattern: "\\b(unprotected|unimproved|open|unsafe)\\b.*\\bsprings?\\b|\\bsprings?\\b.*\\bunprotected\\b", id: unprotected_spring}
+  - {pattern: "\\b(protected|improved|covered|capped|developed)\\b.*\\bsprings?\\b|\\bsprings?\\b.*\\b(protected|box)\\b", id: protected_spring}
+  - {pattern: "^(?!.*\\b(tube ?wells?|bore ?holes?)\\b).*(\\b(protected|improved|covered|lined|dug)\\b.*\\bwells?\\b|\\bwells?\\b.*\\b(protected|covered)\\b)", id: protected_dug_well}
+  - {pattern: "\\bbore ?holes?\\b|\\btube ?wells?\\b|\\bdrilled\\b|\\bhand ?pumps?\\b|\\bdeep wells?\\b", id: borehole_tubewell}
+  - {pattern: "\\bkiosk\\b|\\bwater atm\\b", id: water_kiosk}
+  - {pattern: "\\bneighbour", id: piped_to_neighbour}
+  - {pattern: "\\b(public|communal|community|shared|street)\\b.*\\b(tap|standpipe|stand pipe|standpost|fountain|faucet)\\b|\\b(pipe|piped|tap)\\b.*\\bpublic\\b|^(?!.*\\bprivate\\b).*\\bstand ?pipe\\b|\\bstandpost\\b|\\bpublic fountain\\b", id: public_tap_standpipe}
+  - {pattern: "\\b(pipe|piped|tap|connection)\\b.*\\b(outside|yard|plot|compound|courtyard)\\b|\\byard tap\\b|\\bprivate\\b.*\\b(standpipe|tap)\\b", id: piped_to_yard_plot}
+  - {pattern: "\\b(pipe|piped|tap|connection)\\b.*\\b(dwelling|house|home|residence|indoor|inside)\\b|\\b(house|household|home) connection\\b", id: piped_into_dwelling}
+  - {pattern: "\\b(pipe|piped|tap)\\b.*\\bpremises\\b", id: piped_to_yard_plot}
+  - {pattern: "\\btanker\\b|\\btruck\\b|\\bbowser\\b", id: tanker_truck}
+  - {pattern: "\\bcart\\b|\\bvendor\\b|\\bseller\\b|\\bdonkey\\b|\\bwater carrier\\b|\\bpurchased\\b", id: cart_small_tank}
+  - {pattern: "\\bsachets?\\b|\\bbag(ged)? water\\b|\\bpure water\\b|\\bplastic bags?\\b", id: sachet_water}
+  - {pattern: "\\bbottle|\\bmineral water\\b|\\brefill|\\bpurified water\\b|\\bjar water\\b|\\bpackaged\\b", id: bottled_water}
+  - {pattern: "\\brain", id: rainwater_collection}
+  - {pattern: "\\b(river|stream|lake|pond|dam|canal|irrigation|surface water|creek|reservoir|lagoon|marsh|swamp|sea)\\b", id: surface_water}
+  - {pattern: "\\b(pipe|piped|tap|aqueduct|network|municipal|gravity flow|water supply system|centralized water)\\b", id: piped_other}
+  - {pattern: "\\bpumps?\\b", id: borehole_tubewell}
+  - {pattern: "\\bspring\\b", id: protected_spring}
+  - {pattern: "\\bwells?\\b", id: protected_dug_well}
+  - {pattern: "\\bothers?\\b", id: other}

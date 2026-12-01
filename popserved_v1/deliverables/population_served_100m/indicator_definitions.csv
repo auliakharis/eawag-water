@@ -1,0 +1,28 @@
+service,indicator,kind,rung_order,label,jmp_var,definition
+water,safely_managed,rung,1.0,Safely managed,wat_sm,"Drinking water from an improved water source that is located on premises, available when needed and free from faecal and priority chemical contamination. [CQ]"
+water,basic,rung,2.0,Basic,,"Drinking water from an improved source, provided collection time is not more than 30 minutes for a round trip, including queuing. (Excludes safely managed.) [CQ]"
+water,limited,rung,3.0,Limited,wat_lim,"Drinking water from an improved source for which collection time exceeds 30 minutes for a round trip, including queuing. [CQ]"
+water,unimproved,rung,4.0,Unimproved,wat_unimp,Drinking water from an unprotected dug well or unprotected spring. [CQ]
+water,surface_water,rung,5.0,Surface water,wat_ns,"Drinking water directly from a river, dam, lake, pond, stream, canal or irrigation canal. [CQ]"
+water,at_least_basic,cumulative,,At least basic,wat_basal,"Sum of rungs: safely_managed, basic"
+water,improved,cumulative,,Improved,,"Sum of rungs: safely_managed, basic, limited"
+water,accessible_on_premises,component,,Accessible on premises,wat_imp_prem,"Improved source located within the dwelling, yard or plot (W3), or zero collection time (W4). [M17 2.3]"
+water,available_when_needed,component,,Available when needed,wat_imp_av,"Sufficient water when needed in the last month (W5), or water available at least 12 h/day or 4 days/week. [M17 2.3]"
+water,free_from_contamination,component,,Free from contamination,wat_imp_qual,"No E. coli (or thermotolerant coliforms) in a 100 mL sample, and compliant with arsenic (10 ug/L) and fluoride (1.5 mg/L) where data exist. [M17 2.3]"
+water,piped,component,,Piped,wat_pip,"Piped into dwelling, yard/plot or neighbour, or public tap/standpipe."
+water,non_piped_improved,component,,Non piped improved,wat_imp_npip,Improved sources other than piped water.
+sanitation,safely_managed,rung,1.0,Safely managed,san_sm,Use of improved facilities that are not shared with other households and where excreta are safely disposed of in situ or transported and treated offsite. [CQ]
+sanitation,basic,rung,2.0,Basic,,Use of improved facilities that are not shared with other households. (Excludes safely managed.) [CQ]
+sanitation,limited,rung,3.0,Limited,san_lim,Use of improved facilities shared between two or more households. [CQ]
+sanitation,unimproved,rung,4.0,Unimproved,san_unimp,"Use of pit latrines without a slab or platform, hanging latrines or bucket latrines. [CQ]"
+sanitation,open_defecation,rung,5.0,Open defecation,san_ns,"Disposal of human faeces in fields, forests, bushes, open bodies of water, beaches or other open spaces, or with solid waste. [CQ]"
+sanitation,at_least_basic,cumulative,,At least basic,san_basal,"Sum of rungs: safely_managed, basic"
+sanitation,sewer_connection,component,,Sewer connection,san_sew,
+sanitation,septic_tank,component,,Septic tank,san_sep,
+sanitation,latrines_and_other,component,,Latrines and other,san_othimp,
+sanitation,disposed_in_situ,component,,Disposed in situ,san_sdo_sm,
+sanitation,emptied_and_treated,component,,Emptied and treated,san_fst_sm,
+sanitation,wastewater_treated,component,,Wastewater treated,san_sew_sm,
+hygiene,basic,rung,1.0,Basic,hyg_bas,Availability of a handwashing facility on premises with soap and water. [CQ]
+hygiene,limited,rung,2.0,Limited,hyg_lim,Availability of a handwashing facility on premises without soap and/or water. [CQ]
+hygiene,no_facility,rung,3.0,No facility,hyg_ns,No handwashing facility on premises. [CQ]

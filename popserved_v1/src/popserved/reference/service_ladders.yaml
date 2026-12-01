@@ -1,0 +1,98 @@
+# JMP service ladders (SDG era). Rungs are ordered best -> worst and are mutually exclusive and
+# exhaustive for the population of an area: shares sum to 100 %.
+# Sources: [CQ] JMP 2018 core questions, Table 1; [M17] JMP methodology 2017 update, sections 2.3-2.5, 3.4-3.6.
+# `jmp_var` is the variable stem in the JMP world/regions files (suffix _t/_u/_r = total/urban/rural).
+
+water:
+  sdg_indicators:
+    "6.1.1": Proportion of population using safely managed drinking water services
+    "1.4.1": Proportion of population living in households with access to basic services (water component)
+  rungs:
+    - id: safely_managed
+      label: Safely managed
+      jmp_var: wat_sm
+      definition: >-
+        Drinking water from an improved water source that is located on premises, available when needed
+        and free from faecal and priority chemical contamination. [CQ]
+      criteria: [improved, accessible_on_premises, available_when_needed, free_from_contamination]
+    - id: basic
+      label: Basic
+      jmp_var: null  # derived: wat_basal - wat_sm
+      definition: >-
+        Drinking water from an improved source, provided collection time is not more than 30 minutes for a
+        round trip, including queuing. (Excludes safely managed.) [CQ]
+      criteria: [improved, collection_time_le_30min]
+    - id: limited
+      label: Limited
+      jmp_var: wat_lim
+      definition: Drinking water from an improved source for which collection time exceeds 30 minutes for a round trip, including queuing. [CQ]
+    - id: unimproved
+      label: Unimproved
+      jmp_var: wat_unimp
+      definition: Drinking water from an unprotected dug well or unprotected spring. [CQ]
+    - id: surface_water
+      label: Surface water
+      jmp_var: wat_ns
+      definition: Drinking water directly from a river, dam, lake, pond, stream, canal or irrigation canal. [CQ]
+  cumulative:
+    at_least_basic: {jmp_var: wat_basal, rungs: [safely_managed, basic]}
+    improved: {jmp_var: null, rungs: [safely_managed, basic, limited]}
+  components:   # elements of safely managed, each a share of the TOTAL population using improved sources meeting it
+    accessible_on_premises: {jmp_var: wat_imp_prem, definition: "Improved source located within the dwelling, yard or plot (W3), or zero collection time (W4). [M17 2.3]"}
+    available_when_needed: {jmp_var: wat_imp_av, definition: "Sufficient water when needed in the last month (W5), or water available at least 12 h/day or 4 days/week. [M17 2.3]"}
+    free_from_contamination: {jmp_var: wat_imp_qual, definition: "No E. coli (or thermotolerant coliforms) in a 100 mL sample, and compliant with arsenic (10 ug/L) and fluoride (1.5 mg/L) where data exist. [M17 2.3]"}
+    piped: {jmp_var: wat_pip, definition: "Piped into dwelling, yard/plot or neighbour, or public tap/standpipe."}
+    non_piped_improved: {jmp_var: wat_imp_npip, definition: "Improved sources other than piped water."}
+  rules:
+    safely_managed: "min(on_premises, available, quality) as shares of total population; if quality exists but one of the other two is missing, min of the two available. No estimate without quality data. [M17 3.4]"
+
+sanitation:
+  sdg_indicators:
+    "6.2.1a": Proportion of population using safely managed sanitation services
+    "6.2 (additional)": Proportion of population practising open defecation
+    "1.4.1": Basic services (sanitation component)
+  rungs:
+    - id: safely_managed
+      label: Safely managed
+      jmp_var: san_sm
+      definition: >-
+        Use of improved facilities that are not shared with other households and where excreta are safely
+        disposed of in situ or transported and treated offsite. [CQ]
+    - id: basic
+      label: Basic
+      jmp_var: null  # derived: san_basal - san_sm
+      definition: Use of improved facilities that are not shared with other households. (Excludes safely managed.) [CQ]
+    - id: limited
+      label: Limited
+      jmp_var: san_lim
+      definition: Use of improved facilities shared between two or more households. [CQ]
+    - id: unimproved
+      label: Unimproved
+      jmp_var: san_unimp
+      definition: Use of pit latrines without a slab or platform, hanging latrines or bucket latrines. [CQ]
+    - id: open_defecation
+      label: Open defecation
+      jmp_var: san_ns
+      definition: Disposal of human faeces in fields, forests, bushes, open bodies of water, beaches or other open spaces, or with solid waste. [CQ]
+  cumulative:
+    at_least_basic: {jmp_var: san_basal, rungs: [safely_managed, basic]}
+  components:
+    sewer_connection: {jmp_var: san_sew}
+    septic_tank: {jmp_var: san_sep}
+    latrines_and_other: {jmp_var: san_othimp}
+    disposed_in_situ: {jmp_var: san_sdo_sm}
+    emptied_and_treated: {jmp_var: san_fst_sm}
+    wastewater_treated: {jmp_var: san_sew_sm}
+
+hygiene:
+  sdg_indicators:
+    "6.2.1b": Proportion of population using a handwashing facility with soap and water
+    "1.4.1": Basic services (hygiene component)
+  rungs:
+    - {id: basic, label: Basic, jmp_var: hyg_bas, definition: "Availability of a handwashing facility on premises with soap and water. [CQ]"}
+    - {id: limited, label: Limited, jmp_var: hyg_lim, definition: "Availability of a handwashing facility on premises without soap and/or water. [CQ]"}
+    - {id: no_facility, label: No facility, jmp_var: hyg_ns, definition: "No handwashing facility on premises. [CQ]"}
+  questions:  # [CQ] H1-H3; 'no permission to see' is excluded from the denominator [M17 3.2]
+    H1: {1: fixed_in_dwelling, 2: fixed_in_yard_plot, 3: mobile_object, 4: no_facility, 5: no_permission, 6: other}
+    H2: {1: water_available, 2: water_not_available}
+    H3: {1: soap_available, 2: soap_not_available}

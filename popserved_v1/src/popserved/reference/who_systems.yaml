@@ -1,0 +1,101 @@
+# Water-supply system vocabularies from the WHO (2025) Compendium of drinking-water systems and
+# technologies from source to consumer [WC]. Page numbers are the printed page numbers.
+#
+# A system record in the unified database should carry: system_template (below), the technology codes
+# of its components (who_technologies.yaml), a management typology, and a supply configuration.
+
+functional_groups:   # [WC] Introduction / Part 1: water always moves left to right; groups may be skipped
+  - {code: S, id: source, label: Source}
+  - {code: I, id: intake, label: Intake}
+  - {code: A, id: abstraction, label: Abstraction}
+  - {code: T, id: treatment, label: Treatment}
+  - {code: D, id: distribution_transport, label: Distribution and transport}
+  - {code: H, id: household_treatment_storage, label: Household water treatment and safe storage}
+
+system_templates:   # [WC] Part 1, pp. 3-29
+  - id: S1_rainwater_harvesting
+    number: 1
+    label: Rainwater harvesting
+    page: 6
+    summary: Roof (or similar) rainwater collection with first-flush diversion and storage tanks; major or seasonal complementary source. Ground run-off capture belongs to System 3.
+  - id: S2_centralized_surface_water_treatment
+    number: 2
+    label: Centralized surface water treatment
+    page: 8
+    summary: Non-saline surface water abstracted via river/lake intakes, dams or bank filtration, conveyed to treatment plants and an extensive distribution network with household taps or standpipes.
+  - id: S3_decentralized_surface_water_treatment
+    number: 3
+    label: Decentralized surface water treatment
+    page: 12
+    summary: Smaller-scale treatment of surface water distributed to community standpipes, kiosks or small networks; fewer consumers served than System 2.
+  - id: S4_manual_transport_hwts
+    number: 4
+    label: "Freshwater sources: manual transport combined with household water treatment and safe storage"
+    page: 16
+    summary: Water collected manually from nearby (ideally protected) sources, carried in jerry cans or by small vendors, treated and stored at household level.
+  - id: S5_gravity_flow
+    number: 5
+    label: Gravity flow supplies
+    page: 18
+    summary: Elevated sources (usually protected springs) feeding pipelines, storage and supply points by gravity; mixed pumped/gravity systems included.
+  - id: S6_high_quality_groundwater
+    number: 6
+    label: High-quality groundwater
+    page: 20
+    summary: Protected boreholes, dug wells or spring intakes delivering groundwater free from harmful contaminants, protected through transport, storage and use.
+  - id: S7_groundwater_geogenic_contamination
+    number: 7
+    label: Groundwater subjected to geogenic contamination
+    page: 22
+    summary: Groundwater with naturally occurring contaminants (arsenic, fluoride, manganese) requiring treatment before consumption.
+  - id: S8_freshwater_anthropogenic_contamination
+    number: 8
+    label: Freshwater sources subjected to anthropogenic contamination
+    page: 26
+    summary: Ground or surface water polluted by industry, settlements or agriculture (pesticides, fertilizers, hydrocarbons, cyanotoxins), requiring targeted treatment.
+  - id: S9_desalination
+    number: 9
+    label: Desalination of brackish and salt water
+    page: 28
+    summary: Brackish or seawater treated (e.g. reverse osmosis, membrane distillation) to < 1000 mg/L TDS; only where freshwater is unavailable.
+
+management_typologies:   # [WC] X.1 Management typologies, pp. 176-177
+  - id: household_managed
+    label: Household managed (self-supply)
+    definition: >-
+      Households are responsible for managing their own water supplies, typically single or small groups of
+      households in remote or dispersed areas using non-networked solutions (protected dug wells, roof water
+      collection, protected boreholes); "supported" or "accelerated" self-supply when partly subsidised.
+  - id: community_managed
+    label: Community managed
+    definition: >-
+      Community members (e.g. a water user association) operate, maintain and manage the supply day to day,
+      usually after external agencies cover most construction costs. Spectrum from limited to advanced;
+      may lack legal recognition and accountability structures.
+  - id: professionally_managed
+    label: Professionally managed
+    definition: >-
+      Constructed, operated, maintained and managed by trained, paid staff; costs offset by tariffs or local
+      taxes; generally operating with legal recognition. Most common for centralized piped schemes in urban
+      areas and small towns.
+  - id: hybrid
+    label: Complementary or hybrid
+    definition: Mixed service-delivery model combining elements of the three typologies (e.g. community management with supported self-supply).
+
+supply_configurations:   # [WC] X.1 (centralized / decentralized) and D.4/D.5
+  - {id: centralized, label: Centralized, definition: "Large networked systems, e.g. urban piped networks (D.5 Centralized distribution systems)."}
+  - {id: decentralized, label: Decentralized, definition: "Non-networked or small-scale supplies, e.g. boreholes with hand pumps, kiosks, small community networks (D.4)."}
+  - {id: mixed, label: Mixed, definition: "Combination of centralized and decentralized elements."}
+
+# How WHO system/technology concepts map onto the JMP household source types (water_sources.yaml).
+# A system can deliver water through several household-facing source types.
+delivery_to_jmp_source:
+  D.5: [piped_into_dwelling, piped_to_yard_plot, piped_to_neighbour, public_tap_standpipe]
+  D.4: [piped_to_yard_plot, piped_to_neighbour, public_tap_standpipe]
+  D.3: [water_kiosk]
+  D.2: [cart_small_tank, tanker_truck]
+  D.1: []            # jerry cans: manual transport from the point of collection; source type is the collection point
+  I.1: [rainwater_collection]
+  I.4: [protected_spring]
+  I.5: [protected_dug_well]
+  I.6: [borehole_tubewell]

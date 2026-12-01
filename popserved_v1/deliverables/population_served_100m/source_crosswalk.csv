@@ -1,0 +1,115 @@
+dimension,dataset,field,value,n_records,harmonised_id,candidates,jmp_class,piped,who_codes,match,note
+source_type,osm,jmp_source,public_tap,83827,public_tap_standpipe,,improved,True,D.4/D.5,exact,
+source_type,osm,jmp_source,piped,789,piped_other,piped_into_dwelling|piped_to_yard_plot|piped_to_neighbour|public_tap_standpipe,improved,True,D.4/D.5,approximate,Location of the tap unknown; JMP class is certain.
+source_type,osm,jmp_source,borehole,4648,borehole_tubewell,,improved,False,S.2;I.6,exact,
+source_type,osm,jmp_source,protected_well,990,protected_dug_well,,improved,False,S.2;I.5,exact,
+source_type,osm,jmp_source,unprotected_well,928,unprotected_dug_well,,unimproved,False,S.2,exact,
+source_type,osm,jmp_source,protected_spring,2091,protected_spring,,improved,False,S.3;I.4,exact,
+source_type,osm,jmp_source,unprotected_spring,180,unprotected_spring,,unimproved,False,S.3,exact,
+source_type,osm,jmp_source,rainwater,80,rainwater_collection,,improved,False,S.1;I.1,exact,
+source_type,osm,jmp_source,delivered,125,,tanker_truck|cart_small_tank,improved,False,D.2,ambiguous,Both candidates are improved delivered water.
+source_type,osm,jmp_source,surface_water,11341,surface_water,,surface_water,False,S.4;S.5,exact,
+source_type,osm,jmp_source,conflicting,4464,,,undetermined,,,not_classified,OSM tags point to more than one source type.
+source_type,osm,jmp_source,undetermined,1249176,,,undetermined,,,not_classified,Tags do not say which source type.
+source_type,osm,jmp_source,not_applicable,1526250,,,not_applicable,,,not_classified,"Infrastructure layer (tanks, towers, reservoirs, works): not a household source."
+source_type,wpdx,water_source_clean,Borehole/Tubewell,323312,borehole_tubewell,,improved,False,S.2;I.6,exact,
+source_type,wpdx,water_source_clean,Protected Well,185592,protected_dug_well,,improved,False,S.2;I.5,exact,
+source_type,wpdx,water_source_clean,Unprotected Well,19697,unprotected_dug_well,,unimproved,False,S.2,exact,
+source_type,wpdx,water_source_clean,Undefined Well,71928,,borehole_tubewell|protected_dug_well|unprotected_dug_well,undetermined,False,S.2,ambiguous,Protection and depth unknown.
+source_type,wpdx,water_source_clean,Protected Spring,11885,protected_spring,,improved,False,S.3;I.4,exact,
+source_type,wpdx,water_source_clean,Undefined Spring,1369,,protected_spring|unprotected_spring,undetermined,False,S.3,ambiguous,
+source_type,wpdx,water_source_clean,Piped Water,54632,piped_other,public_tap_standpipe|water_kiosk|piped_to_yard_plot,improved,True,D.4/D.5,approximate,Use water_tech_clean: Public Tapstand -> public_tap_standpipe; Kiosk -> water_kiosk.
+source_type,wpdx,water_source_clean,Rainwater Harvesting,19978,rainwater_collection,,improved,False,S.1;I.1,exact,
+source_type,wpdx,water_source_clean,Surface Water (River/Stream/Lake/Pond/Dam),37408,surface_water,,surface_water,False,S.4;S.5,exact,
+source_type,wpdx,water_source_clean,Sand or Sub-surface Dam,4473,other_improved,,improved,False,S.4;I.3,approximate,Abstraction from riverbed sand (WHO I.3); WPdx classes it improved.
+source_type,wpdx,water_source_clean,Delivered Water,208,,tanker_truck|cart_small_tank,improved,False,D.2,ambiguous,
+source_type,wpdx,water_source_clean,Packaged Water,17,,bottled_water|sachet_water,improved,False,,ambiguous,Basic or limited is decided by the secondary source (JMP).
+source_type,mwater,water_point.type,Protected dug well,,protected_dug_well,,improved,False,S.2;I.5,exact,
+source_type,mwater,water_point.type,Unprotected dug well,,unprotected_dug_well,,unimproved,False,S.2,exact,
+source_type,mwater,water_point.type,Borehole or tubewell,,borehole_tubewell,,improved,False,S.2;I.6,exact,
+source_type,mwater,water_point.type,Protected spring,,protected_spring,,improved,False,S.3;I.4,exact,
+source_type,mwater,water_point.type,Unprotected spring,,unprotected_spring,,unimproved,False,S.3,exact,
+source_type,mwater,water_point.type,Rainwater,,rainwater_collection,,improved,False,S.1;I.1,exact,
+source_type,mwater,water_point.type,Surface water,,surface_water,,surface_water,False,S.4;S.5,exact,
+source_type,mwater,water_point.type,Piped into dwelling,,piped_into_dwelling,,improved,True,D.4/D.5,exact,
+source_type,mwater,water_point.type,Piped into yard/plot,,piped_to_yard_plot,,improved,True,D.4/D.5,exact,
+source_type,mwater,water_point.type,Piped into public tap or basin,,public_tap_standpipe,,improved,True,D.4/D.5,exact,
+source_type,mwater,water_point.type,Bottled water,,bottled_water,,improved,False,,exact,
+source_type,mwater,water_point.type,Tanker truck,,tanker_truck,,improved,False,D.2,exact,
+source_type,mwater,water_point.type,Cart with small tank/drum,,cart_small_tank,,improved,False,D.2,exact,
+source_type,mwater,water_point.type,kiosk,,water_kiosk,,improved,False,D.3,exact,
+source_type,mwater,water_point.type,other,,other,,undetermined,,,not_classified,
+raw_water_source,mwater,water_system.supply,surface,,surface_water_abstraction,,not_applicable,,S.4;S.5;I.7,exact,Raw-water source of a system. Households served through its network are classed by how they collect water (usually piped).
+raw_water_source,mwater,water_system.supply,spring,,spring,,not_applicable,,S.3;I.4,exact,
+raw_water_source,mwater,water_system.supply,borehole,,groundwater_borehole,,not_applicable,,S.2;I.6,exact,
+raw_water_source,mwater,water_system.supply,dug_well,,groundwater_dug_well,,not_applicable,,S.2;I.5,exact,
+raw_water_source,mwater,water_system.supply,rainwater,,rainwater,,not_applicable,,S.1;I.1,exact,
+raw_water_source,mwater,water_system.supply,gravity,,spring,,not_applicable,,S.3;A.10,approximate,Gravity-fed schemes are usually spring-fed (WHO system 5).
+raw_water_source,mwater,water_system.supply,bulk_supplier,,bulk_purchase,,not_applicable,,,exact,
+raw_water_source,mwater,water_system.supply,multiple,,multiple,,not_applicable,,,exact,
+raw_water_source,mwater,water_system.supply,other,,other,,not_applicable,,,not_classified,
+technology,wpdx,water_tech_clean,Hand Pump,148189,hand_pump,,,,A.11,approximate,Model not reported.
+technology,wpdx,water_tech_clean,Hand Pump - Afridev,76412,hand_pump,,,,A.4,exact,Deep-well piston pump.
+technology,wpdx,water_tech_clean,Hand Pump - India Mark,45389,hand_pump,,,,A.4,exact,Deep-well piston pump.
+technology,wpdx,water_tech_clean,Hand Pump - Bush Type,13507,hand_pump,,,,A.4,exact,Zimbabwe Bush pump (deep-well piston).
+technology,wpdx,water_tech_clean,Hand Pump - Vergnet,5712,hand_pump,,,,A.6,exact,Hydraulic diaphragm pump.
+technology,wpdx,water_tech_clean,Hand Pump - Rope,4933,hand_pump,,,,A.7,exact,Rope-and-washer pump.
+technology,wpdx,water_tech_clean,Hand Pump - Mono,2960,hand_pump,,,,A.5,exact,Progressive cavity (helical rotor) pump.
+technology,wpdx,water_tech_clean,Hand Pump - Tara,6349,hand_pump,,,,A.3,exact,Direct-action pump.
+technology,wpdx,water_tech_clean,Hand Pump - Canzee,347,hand_pump,,,,A.3,exact,Direct-action pump.
+technology,wpdx,water_tech_clean,Hand Pump - No. 6,15041,hand_pump,,,,A.2,exact,Suction pump.
+technology,wpdx,water_tech_clean,Hand Pump - Nira,7107,hand_pump,,,,A.11,approximate,Pump class not verified.
+technology,wpdx,water_tech_clean,Hand Pump - Temple/Mandir,3710,hand_pump,,,,A.11,approximate,Pump class not verified.
+technology,wpdx,water_tech_clean,Hand Pump - Kardia,2026,hand_pump,,,,A.11,approximate,Pump class not verified.
+technology,wpdx,water_tech_clean,Hand Pump - SWN 80,1925,hand_pump,,,,A.11,approximate,Pump class not verified.
+technology,wpdx,water_tech_clean,Hand Pump - Consallen,1075,hand_pump,,,,A.11,approximate,Pump class not verified.
+technology,wpdx,water_tech_clean,Hand Pump - PB Mark II,1050,hand_pump,,,,A.11,approximate,Pump class not verified.
+technology,wpdx,water_tech_clean,Hand Pump - Malda,904,hand_pump,,,,A.11,approximate,Pump class not verified.
+technology,wpdx,water_tech_clean,Hand Pump - Blue,364,hand_pump,,,,A.11,approximate,Pump class not verified.
+technology,wpdx,water_tech_clean,Hand Pump - Climax,54,hand_pump,,,,A.11,approximate,Pump class not verified.
+technology,wpdx,water_tech_clean,Hand Pump - Walimi,32,hand_pump,,,,A.11,approximate,Pump class not verified.
+technology,wpdx,water_tech_clean,Hand Pump - EMAS,10,hand_pump,,,,A.11,approximate,Pump class not verified.
+technology,wpdx,water_tech_clean,Hand Pump - Indus,9,hand_pump,,,,A.11,approximate,Pump class not verified.
+technology,wpdx,water_tech_clean,Motorized Pump,32349,motorized_pump,,,,A.13|A.14|A.15,ambiguous,Energy source not reported.
+technology,wpdx,water_tech_clean,Motorized Pump - Electric,13087,motorized_pump,,,,A.14,exact,
+technology,wpdx,water_tech_clean,Motorized Pump - Solar,621,motorized_pump,,,,A.13,exact,
+technology,wpdx,water_tech_clean,Motorized Pump - Diesel,108,motorized_pump,,,,A.15,exact,
+technology,wpdx,water_tech_clean,Hydram Pump,722,hydraulic_ram,,,,A.1,exact,
+technology,wpdx,water_tech_clean,Rope and Bucket,24540,rope_and_bucket,,,,A.11,exact,No pump; open wells with rope and bucket are rarely protected.
+technology,wpdx,water_tech_clean,Public Tapstand,120763,public_tap_standpipe,,improved,True,D.4/D.5,exact,
+technology,wpdx,water_tech_clean,Kiosk,66566,water_kiosk,,improved,,D.3,exact,
+functionality,osm,availability,functional,25204,functional,,,,,exact,
+functionality,osm,availability,non_functional,6549,non_functional,,,,,exact,
+functionality,osm,availability,seasonal,101930,seasonal,,,,,exact,
+functionality,osm,availability,undetermined,2751206,unknown,,,,,exact,
+functionality,wpdx,status_clean,Functional,72157,functional,,,,,exact,
+functionality,wpdx,status_clean,"Functional, needs repair",97233,functional_needs_repair,,,,,exact,
+functionality,wpdx,status_clean,"Functional, not in use",94402,not_in_use,,,,,exact,
+functionality,wpdx,status_clean,Non-Functional,551313,non_functional,,,,,exact,
+functionality,wpdx,status_clean,"Non-Functional, dry season",14739,seasonal,,,,,exact,
+functionality,wpdx,status_clean,Abandoned/Decommissioned,5016,abandoned,,,,,exact,
+functionality,wpdx,status_clean,Others,3349,unknown,,,,,not_classified,
+functionality,mwater,functional_status,functional,,functional,,,,,exact,
+functionality,mwater,functional_status,partially_functional,,functional_needs_repair,,,,,exact,
+functionality,mwater,functional_status,not_functional,,non_functional,,,,,exact,
+functionality,mwater,functional_status,abandoned,,abandoned,,,,,exact,
+management,wpdx,management_clean,Community Management,226815,community_managed,,,,,exact,WHO management typology.
+management,wpdx,management_clean,Private Operator/Delegated Management,161911,professionally_managed,,,,,exact,
+management,wpdx,management_clean,Direct Government Operation,26077,professionally_managed,,,,,exact,
+management,wpdx,management_clean,School Management,18754,institutional,,,,,exact,"Serves an institution, not households."
+management,wpdx,management_clean,Health Care Facility,1491,institutional,,,,,exact,
+management,wpdx,management_clean,Religious Institution,113,institutional,,,,,exact,
+management,wpdx,management_clean,Other Institutional Management,12775,institutional,,,,,exact,
+management,wpdx,management_clean,No Management,8785,no_management,,,,,exact,
+management,wpdx,management_clean,Other,23405,other,,,,,not_classified,
+management,mwater,water_system.type,utility,,professionally_managed,,,,,exact,
+management,mwater,water_system.type,local_gov,,professionally_managed,,,,,exact,
+management,mwater,water_system.type,water_authority,,professionally_managed,,,,,exact,
+management,mwater,water_system.type,private,,professionally_managed,,,,,exact,
+management,mwater,water_system.type,bulk,,professionally_managed,,,,,exact,
+management,mwater,water_system.type,association_cooperative,,community_managed,,,,,exact,
+management,mwater,water_system.type,community_supply,,community_managed,,,,,exact,
+management,mwater,water_system.type,non_community,,institutional,,,,,approximate,mWater 'non-community' systems serve institutions or businesses.
+management,mwater,water_system.type,no_mgmt,,no_management,,,,,exact,
+management,mwater,water_system.type,irrigation,,not_applicable,,,,,exact,Not a drinking-water provider.
+management,mwater,water_system.type,other,,other,,,,,not_classified,

@@ -1,0 +1,1491 @@
+kind,label_norm,jmp_level1,jmp_level2,harmonised_id,n_surveys,n_countries,countries,label_example,share_of_label
+water,0ther sources,Other non-improved,Other,other_unimproved,1,1,TZA,0ther sources,1.0
+water,1 piped indoor,Tap water,Piped water into dwelling,piped_into_dwelling,4,2,ETH;KEN,1. piped_indoor,1.0
+water,1 piped into dwelling/yard,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,UGA,1. Piped into dwelling/yard,1.0
+water,1 piped water,Tap water,Piped on premises,,1,1,KEN,1 =PIPED WATER,1.0
+water,1 piped water piped into dwelling/indoor,Tap water,Piped water into dwelling,piped_into_dwelling,8,3,ETH;KEN;UGA,1. Piped Water: Piped into dwelling/indoor,1.0
+water,1 water pipe into dwelling,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,KEN,1. Water pipe into dwelling,1.0
+water,10 borehole,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,KEN,10. Borehole,1.0
+water,10 bottled water,Packaged water,Bottled water,bottled_water,1,1,KEN,10 =BOTTLED WATER,1.0
+water,10 tanker,Other improved sources,Tanker truck provided,tanker_truck,4,2,ETH;KEN,10. tanker,1.0
+water,10 tanker truck,Other improved sources,Tanker truck provided,tanker_truck,8,3,ETH;KEN;UGA,10. Tanker Truck,1.0
+water,10 tanker truck/cart with small tank,Other improved sources,Cart with small tank/drum,cart_small_tank,1,1,UGA,10. Tanker truck/cart with small tank,1.0
+water,11 cart,Other improved sources,Cart with small tank/drum,cart_small_tank,4,2,ETH;KEN,11. cart,1.0
+water,11 cart or bicycle with small tank,Other improved sources,Cart with small tank/drum,cart_small_tank,1,1,ETH,11. Cart or Bicycle with Small Tank,1.0
+water,11 cart with small tank,Other improved sources,Cart with small tank/drum,cart_small_tank,6,3,ETH;KEN;UGA,11. Cart with Small Tank,1.0
+water,11 surface water,Surface water,,surface_water,1,1,UGA,11. Surface water,1.0
+water,12 bottled water,Packaged water,Bottled water,bottled_water,1,1,KEN,12. Bottled water,1.0
+water,12 sachet,Packaged water,Sachet water,sachet_water,1,1,UGA,12. Sachet,1.0
+water,12 surface water,Surface water,,surface_water,11,3,ETH;KEN;UGA,12. surface_water,1.0
+water,12 surface water river/dam/lake/pond/stream/canal/irrigation channel,Surface water,,surface_water,1,1,ETH,12. Surface water (River / Dam / Lake / Pond / Stream / Canal / Irrigation Channel),1.0
+water,13 bottled,Packaged water,Bottled water,bottled_water,4,2,ETH;KEN,13. bottled,1.0
+water,13 bottled water,Packaged water,Bottled water,bottled_water,8,3,ETH;KEN;UGA,13. Bottled Water,1.0
+water,14 sachet,Packaged water,Sachet water,sachet_water,4,2,ETH;KEN,14. sachet,1.0
+water,14 sachet water,Packaged water,Sachet water,sachet_water,8,3,ETH;KEN;UGA,14. Sachet Water,1.0
+water,15 bicycle with jerrycans,Other improved sources,Cart with small tank/drum,cart_small_tank,1,1,UGA,15. Bicycle with jerrycans,1.0
+water,16 piped water piped to neighbour,Tap water,Other,piped_to_neighbour,1,1,UGA,16. Piped water: piped to neighbor,1.0
+water,2 piped water pipe to yard/plot,Tap water,Piped water to yard/plot,piped_to_yard_plot,8,3,ETH;KEN;UGA,2. Piped Water: Pipe to yard/plot,1.0
+water,2 piped yard,Tap water,Piped water to yard/plot,piped_to_yard_plot,4,2,ETH;KEN,2. piped_yard,1.0
+water,2 public tap/standpipe,Tap water,"Public tap, standpipe",public_tap_standpipe,1,1,UGA,2. Public tap/standpipe,1.0
+water,2 tube well,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,KEN,2 =TUBE WELL,1.0
+water,2 water pipe into compound,Tap water,Piped water to yard/plot,piped_to_yard_plot,1,1,KEN,2. Water pipe into compound,1.0
+water,3 piped public,Tap water,"Public tap, standpipe",public_tap_standpipe,4,2,ETH;KEN,3. piped_public,1.0
+water,3 piped water public tap/standpipe,Tap water,"Public tap, standpipe",public_tap_standpipe,8,3,ETH;KEN;UGA,3. Piped Water: Public tap/standpipe,1.0
+water,3 protected dug well,Ground water,Protected well,protected_dug_well,1,1,KEN,3 =PROTECTED DUG WELL,1.0
+water,3 tubewell/bore hole,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,UGA,3. Tubewell/bore hole,1.0
+water,3 water pipe outside compound,Tap water,"Public tap, standpipe",public_tap_standpipe,1,1,KEN,3. Water pipe outside compound,1.0
+water,4 protected well,Ground water,Protected well,protected_dug_well,2,2,KEN;UGA,4. Protected well,1.0
+water,4 tube well or borehole,Ground water,"Tubewell, borehole",borehole_tubewell,8,3,ETH;KEN;UGA,4. Tube well or borehole,1.0
+water,4 tubewell,Ground water,"Tubewell, borehole",borehole_tubewell,4,2,ETH;KEN,4. tubewell,1.0
+water,4 unprotected dug well,Ground water,Unprotected well,unprotected_dug_well,1,1,KEN,4 =UNPROTECTED DUG WELL,1.0
+water,5 dug well protected well,Ground water,Protected well,protected_dug_well,8,3,ETH;KEN;UGA,5. Dug Well: Protected Well,1.0
+water,5 protected dug well,Ground water,Protected well,protected_dug_well,4,2,ETH;KEN,5. protected_dug_well,1.0
+water,5 protected spring,Ground water,Protected spring,protected_spring,1,1,UGA,5. Protected spring,1.0
+water,5 unprotected well,Ground water,Unprotected well,unprotected_dug_well,1,1,KEN,5. Unprotected well,1.0
+water,6 dug well unprotected well,Ground water,Unprotected well,unprotected_dug_well,8,3,ETH;KEN;UGA,6. Dug Well: Unprotected Well,1.0
+water,6 protected spring,Ground water,Protected spring,protected_spring,1,1,KEN,6. Protected spring,1.0
+water,6 rainwater,Rainwater,Covered cistern/tank,rainwater_collection,1,1,KEN,6 =RAINWATER,0.5
+water,6 rainwater,Rainwater,,,1,1,UGA,6. Rainwater,0.5
+water,6 unprotected dug well,Ground water,Unprotected well,unprotected_dug_well,4,2,ETH;KEN,6. unprotected_dug_well,1.0
+water,7 bottled improved and unimproved,Packaged water,Bottled water,bottled_water,1,1,UGA,7. Bottled (Improved and unimproved),1.0
+water,7 protected spring,Ground water,Protected spring,protected_spring,4,2,ETH;KEN,7. protected_spring,1.0
+water,7 tanker water,Other improved sources,Tanker truck provided,tanker_truck,1,1,KEN,7 =TANKER WATER,1.0
+water,7 unprotected spring,Ground water,Unprotected spring,unprotected_spring,1,1,KEN,7. Unprotected spring,1.0
+water,7 water from spring protected spring,Ground water,Protected spring,protected_spring,8,3,ETH;KEN;UGA,7. Water from Spring: Protected Spring,1.0
+water,8 cart with small tank,Other improved sources,Cart with small tank/drum,cart_small_tank,1,1,KEN,8 =CART WITH SMALL TANK,1.0
+water,8 rainwater,Rainwater,,,1,1,ETH,8. Rainwater,1.0
+water,8 surface water,Surface water,,surface_water,1,1,KEN,8. Surface water,1.0
+water,8 unprotected spring,Ground water,Unprotected spring,unprotected_spring,4,2,ETH;KEN,8. unprotected_spring,1.0
+water,8 unprotected well,Ground water,Unprotected well,unprotected_dug_well,1,1,UGA,8. Unprotected well,1.0
+water,8 water from spring unprotected spring,Ground water,Unprotected spring,unprotected_spring,7,3,ETH;KEN;UGA,8. Water from Spring: Unprotected Spring,1.0
+water,9 rain/harvested,Rainwater,Covered cistern/tank,rainwater_collection,1,1,KEN,9. Rain / Harvested,1.0
+water,9 rainwater,Rainwater,,,7,3,ETH;KEN;UGA,9. Rainwater,0.6363636363636364
+water,9 rainwater,Rainwater,Covered cistern/tank,rainwater_collection,4,2,ETH;KEN,9. rainwater,0.36363636363636365
+water,9 surface water,Surface water,,surface_water,1,1,KEN,9 =SURFACE WATER,1.0
+water,9 unprotected spring,Ground water,Unprotected spring,unprotected_spring,1,1,UGA,9. Unprotected spring,1.0
+water,96 other,Other non-improved,Other,other_unimproved,1,1,UGA,96. Other,1.0
+water,99 no response,DK/missing,,dk_missing,6,3,ETH;KEN;UGA,-99. No response,1.0
+water,a community well with a pump/a well with a pump at the neighbours home,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,TZA,A COMMUNITY WELL WITH A PUMP / A WELL WITH A PUMP AT THE NEIGHBOR’S HOME,1.0
+water,a well that has a cover at home compound,Ground water,Protected well,protected_dug_well,1,1,TZA,A WELL THAT HAS A COVER AT HOME COMPOUND,1.0
+water,a well with a pump/at home,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,TZA,A WELL WITH A PUMP/AT HOME,1.0
+water,access to safe water,Other improved sources,Other,other_improved,1,1,KEN,Access to safe water,1.0
+water,agua canalizada,Tap water,,,2,1,MOZ,Agua Canalizada,0.6666666666666666
+water,agua canalizada,Tap water,Other,piped_other,1,1,MOZ,Agua Canalizada,0.3333333333333333
+water,agua canalizada casa do visinho,Tap water,Other,piped_other,1,1,MOZ,Agua canalizada casa do visinho,1.0
+water,agua canalizada dentro da casa,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,MOZ,Agua canalizada dentro da casa,1.0
+water,agua canalizada dentro de casa,Tap water,Piped water into dwelling,piped_into_dwelling,3,1,MOZ,Agua canalizada - dentro de casa,1.0
+water,agua canalizada dentro la casa,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,MOZ,Agua canalizada dentro la casa,1.0
+water,agua canalizada fora da casa,Tap water,Piped water to yard/plot,piped_to_yard_plot,1,1,MOZ,Agua canalizada fora da casa,1.0
+water,agua canalizada fora de casa,Tap water,Piped water to yard/plot,piped_to_yard_plot,1,1,MOZ,Agua canalizada - fora de casa,1.0
+water,agua canalizada fora de casa/quintal,Tap water,Piped water to yard/plot,piped_to_yard_plot,1,1,MOZ,Água canalizada fora de casa/ quintal,1.0
+water,agua canalizada fora la casa,Tap water,Piped water to yard/plot,piped_to_yard_plot,1,1,MOZ,Agua canalizada fora la casa,1.0
+water,agua canalizada na casa do vizinho,Tap water,Other,piped_other,2,1,MOZ,Água canalizada na casa do vizinho,1.0
+water,agua canalizada no quintal,Tap water,Piped water to yard/plot,piped_to_yard_plot,1,1,MOZ,Água canalizada no quintal,1.0
+water,agua da cisterna ou tanque movel ou camiao,Other improved sources,Tanker truck provided,tanker_truck,1,1,MOZ,Água da cisterna (ou tanque móvel ou camião),1.0
+water,agua da spring protected,Ground water,Protected spring,protected_spring,1,1,MOZ,Água da nascente protegida,1.0
+water,agua da spring unprotected,Ground water,Unprotected spring,unprotected_spring,1,1,MOZ,Água da nascente não protegida,1.0
+water,agua de fontenario,Tap water,"Public tap, standpipe",public_tap_standpipe,1,1,MOZ,Agua de fontenario,1.0
+water,agua de river lago lagoa,Surface water,Other,surface_water,1,1,MOZ,"Agua de rio, lago, lagoa",1.0
+water,agua de river riacho lago lagoa,Surface water,,surface_water,1,1,MOZ,"Água de rio, riacho, lago,
+lagoa",1.0
+water,agua de spring,Ground water,Protected spring,protected_spring,1,1,MOZ,Água de nascente,0.5
+water,agua de spring,Ground water,Unprotected spring,unprotected_spring,1,1,MOZ,Água de nascente,0.5
+water,agua de superficie,Surface water,,surface_water,1,1,MOZ,Água de superfície,1.0
+water,agua de superficie do river lago lagoa,Surface water,,surface_water,1,1,MOZ,"Água de superfície (do rio, lago, lagoa)",1.0
+water,agua do fontanario/torneira publica,Tap water,"Public tap, standpipe",public_tap_standpipe,1,1,MOZ,Água do fontanário/ torneira pública,1.0
+water,agua do fontenario,Tap water,"Public tap, standpipe",public_tap_standpipe,1,1,MOZ,Água do fontenário,1.0
+water,agua do furo/well com bomba manual,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,MOZ,Água do furo/ poço com bomba manual,1.0
+water,agua do river lagoa,Surface water,,surface_water,1,1,MOZ,"Água do rio, lagoa",1.0
+water,agua do well ou furo com bomba manual,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,MOZ,Agua do pozo ou furo com bomba manual,1.0
+water,agua do well protected sem bomba,Ground water,Protected well,protected_dug_well,1,1,MOZ,Agua do pozo protegido sem bomba,1.0
+water,agua do well protected sem bomba manual,Ground water,Protected well,protected_dug_well,1,1,MOZ,Água do poço protegido sem bomba manual,1.0
+water,agua do well unprotected,Ground water,Unprotected well,unprotected_dug_well,2,1,MOZ,Agua do pozo nao protegido,1.0
+water,agua engarrafada,Packaged water,Bottled water,bottled_water,1,1,MOZ,Água engarrafada,1.0
+water,agua engarrafada/mineral,Packaged water,,,1,1,MOZ,Água engarrafada/mineral,1.0
+water,agua mineral/engarrafada,Packaged water,Bottled water,bottled_water,1,1,MOZ,Água mineral/ Engarrafada,1.0
+water,air eceran yg dibelii purchased retail water,Other improved sources,Other,other_improved,1,1,IDN,air eceran yg dibelii (purchased retail water),1.0
+water,air isi ulang refill water,Packaged water,Sachet water,sachet_water,1,1,IDN,air isi ulang (refill water),1.0
+water,air isi ulang water refill,Packaged water,Sachet water,sachet_water,1,1,IDN,Air isi ulang (water refill),1.0
+water,air kemasan bottled water,Packaged water,Bottled water,bottled_water,2,1,IDN,Air kemasan (bottled water),1.0
+water,air ledeng tap water,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,IDN,Air ledeng (tap water),1.0
+water,air ledeng/perpipan tap water/pipe,Tap water,Piped on premises,,1,1,IDN,air ledeng/perpipan (tap water/pipe),1.0
+water,air permukaan surface water,Surface water,,surface_water,1,1,IDN,air permukaan (surface water),1.0
+water,all well,Ground water,Traditional wells,,1,1,IND,All well,1.0
+water,an open community well/an open well at the neighbours compound,Ground water,Unprotected well,unprotected_dug_well,1,1,TZA,AN OPEN COMMUNITY WELL /AN OPEN WELL AT THE NEIGHBOR’S COMPOUND,1.0
+water,an open well within the homestead,Ground water,Unprotected well,unprotected_dug_well,1,1,TZA,AN OPEN WELL WITHIN THE HOMESTEAD,1.0
+water,animal drawn water cart,Other improved sources,Other,other_improved,3,1,MNG,Animal drawn water cart,0.75
+water,animal drawn water cart,Other improved sources,Cart with small tank/drum,cart_small_tank,1,1,MNG,Animal drawn water cart,0.25
+water,another,Other non-improved,Other,other_unimproved,1,1,TZA,ANOTHER,1.0
+water,aqua/air mineral etc,Packaged water,Bottled water,bottled_water,2,1,IDN,"aqua/air mineral, etc",1.0
+water,arhad,Other improved sources,Other,other_improved,2,1,AFG,Arhad,1.0
+water,arsenic removal plant,Other improved sources,Other,other_improved,1,1,BGD,Arsenic removal plant,1.0
+water,autre,Other non-improved,Other,other_unimproved,1,1,NGA,Autre,1.0
+water,bicycle with jellycan,Other improved sources,Cart with small tank/drum,cart_small_tank,1,1,UGA,Bicycle with jellycan,1.0
+water,bicycle with jerrycans,Other improved sources,Cart with small tank/drum,cart_small_tank,2,1,UGA,bicycle with jerrycans,1.0
+water,big plastic jug 20l,Packaged water,Sachet water,sachet_water,1,1,KHM,big plastic Jug (20L),1.0
+water,boottled/jar water,Packaged water,Bottled water,bottled_water,1,1,NPL,Boottled/jar water,1.0
+water,bore hole,Ground water,"Tubewell, borehole",borehole_tubewell,10,3,GHA;UGA;ZMB,Bore hole,1.0
+water,bore hole or hand pump,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,NGA,Bore hole or hand pump,1.0
+water,bore hole pump tube well,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,GHA,"Bore-hole, pump, tube well",1.0
+water,bore hole/hand pump,Ground water,"Tubewell, borehole",borehole_tubewell,5,3,NGA;NPL;ZMB,bore hole/hand pump,1.0
+water,bore hole/pump,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,IDN,Bore hole/ Pump,1.0
+water,bore hole/pump/tube well,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,GHA,Bore-hole/Pump/Tube well,1.0
+water,bore hole/well,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,KEN,Bore hole/ well,1.0
+water,bored well,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,AFG,Bored well,1.0
+water,bored well hand pump or motorised,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,AFG,bored wells-hand pump or motorised,1.0
+water,bored well hand pumps or motorized,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,AFG,Bored well - Hand pumps or motorized,1.0
+water,bored well motorise,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,AFG,Bored wells (motorise,1.0
+water,borehole,Ground water,"Tubewell, borehole",borehole_tubewell,30,9,ETH;GHA;KEN;MNG;MOZ;NGA;TZA;UGA;ZMB,Borehole,1.0
+water,borehole handpump,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,NGA,"Borehole, handpump",1.0
+water,borehole in yard/plot,Ground water,"Tubewell, borehole",borehole_tubewell,8,1,UGA,Borehole in yard/plot,1.0
+water,borehole or handpump,Ground water,"Tubewell, borehole",borehole_tubewell,2,1,NGA,Borehole or handpump,1.0
+water,borehole or tube well,Ground water,"Tubewell, borehole",borehole_tubewell,3,2,ETH;TZA,Borehole or tube well,1.0
+water,borehole protected well,Ground water,"Tubewell, borehole",borehole_tubewell,2,1,MNG,Borehole Protected Well,1.0
+water,borehole sumur bol/pompa,Ground water,"Tubewell, borehole",borehole_tubewell,4,1,IDN,Borehole (Sumur bol/pompa),1.0
+water,borehole sumur bore/pompa,Ground water,"Tubewell, borehole",borehole_tubewell,2,1,IDN,Borehole (sumur bore/pompa),1.0
+water,borehole unprotected well,Other non-improved,Other,other_unimproved,2,1,MNG,Borehole Unprotected Well,1.0
+water,borehole well,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,MNG,Borehole Well,1.0
+water,borehole with handpump/pump,Ground water,"Tubewell, borehole",borehole_tubewell,6,6,ETH;GHA;KEN;MOZ;UGA;ZMB,Borehole (with handpump/pump),1.0
+water,borehole with pump,Ground water,"Tubewell, borehole",borehole_tubewell,4,3,AFG;KEN;MOZ,Borehole with pump,1.0
+water,borehole/protected spring and gravity flow scheme,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,UGA,"Borehole/Protected    Springs    &
+Gravity Flow Scheme",0.5
+water,borehole/protected spring and gravity flow scheme,Other improved sources,Other,other_improved,1,1,UGA,Borehole/Protected Springs & Gravity Flow Scheme,0.5
+water,borehole/pump/tube well,Ground water,"Tubewell, borehole",borehole_tubewell,2,1,GHA,Borehole/Pump/Tube well,1.0
+water,borehole/tube well,Ground water,"Tubewell, borehole",borehole_tubewell,3,3,AFG;GHA;KEN,Borehole /tube well,1.0
+water,borehole/tubewell,Ground water,"Tubewell, borehole",borehole_tubewell,2,2,KEN;KHM,Borehole/Tubewell,1.0
+water,boreholes,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,UGA,Boreholes,1.0
+water,botted water,Packaged water,Bottled water,bottled_water,1,1,NGA,Botted water,1.0
+water,botteled water,Packaged water,Bottled water,bottled_water,1,1,ZMB,Botteled water,1.0
+water,bottle water,Packaged water,Bottled water,bottled_water,3,3,KEN;PAK;ZMB,Bottle water,0.75
+water,bottle water,Packaged water,Sachet water,sachet_water,1,1,MNG,Bottle water,0.25
+water,bottled jar water,Packaged water,Bottled water,bottled_water,1,1,BGD,"Bottled, jar water",1.0
+water,bottled or sachet water,Packaged water,Bottled water,bottled_water,1,1,GHA,Bottled or sachet water,1.0
+water,bottled water,Packaged water,Bottled water,bottled_water,202,16,AFG;BGD;ETH;GHA;IDN;IND;KEN;KHM;MNG;MOZ;NGA;NPL;PAK;TZA;UGA;ZMB,Bottled water,0.9223744292237442
+water,bottled water,Packaged water,,,11,6,IND;KEN;KHM;MOZ;PAK;TZA,Bottled water,0.0502283105022831
+water,bottled water,Packaged water,Sachet water,sachet_water,6,5,BGD;NGA;PAK;UGA;ZMB,Bottled water,0.0273972602739726
+water,bottled water 0 5l and 1 5l,Packaged water,Bottled water,bottled_water,1,1,KHM,bottled water (0.5L and 1.5L),1.0
+water,bottled water 91,Packaged water,Bottled water,bottled_water,1,1,KEN,BOTTLED WATER 91,1.0
+water,bottled water air kemasan,Packaged water,Bottled water,bottled_water,1,1,IDN,Bottled water (Air Kemasan),1.0
+water,bottled water improved source,Packaged water,Bottled water,bottled_water,1,1,KHM,Bottled water + improved source,1.0
+water,bottled water improved source for cooking/washing,Packaged water,Bottled water,bottled_water,1,1,NPL,"Bottled water, improved source for cooking/washing",1.0
+water,bottled water minera,Packaged water,,,1,1,AFG,"Bottled water, minera",1.0
+water,bottled water nonimproved source for cooking/washing,Packaged water,Sachet water,sachet_water,1,1,NPL,"Bottled water, nonimproved source for cooking/washing",1.0
+water,bottled water not improved source,Packaged water,Sachet water,sachet_water,1,1,KHM,Bottled water + not improved source,1.0
+water,bottled water or sachet,Packaged water,Bottled water,bottled_water,1,1,MOZ,Bottled water or sachet,1.0
+water,bottled water users with other improved source,Packaged water,Bottled water,bottled_water,1,1,GHA,Bottled water users with other improved source,1.0
+water,bottled water users with unimproved source,Other non-improved,Other,other_unimproved,1,1,GHA,Bottled water users with unimproved source,1.0
+water,bottled water with an improved source,Packaged water,Bottled water,bottled_water,2,1,NGA,Bottled water with an improved source,1.0
+water,bottled water with improved souces,Packaged water,Bottled water,bottled_water,1,1,GHA,Bottled water with improved souces,1.0
+water,bottled water with improved source,Packaged water,Bottled water,bottled_water,1,1,UGA,Bottled water with improved source,1.0
+water,bottled water with other improved source,Packaged water,Bottled water,bottled_water,2,1,IDN,Bottled water with other improved source,1.0
+water,bottled water with other unimproved source,Packaged water,Sachet water,sachet_water,2,1,IDN,Bottled water with other unimproved source,1.0
+water,bottled water without and improved source,Packaged water,Sachet water,sachet_water,2,1,NGA,Bottled water without and improved source,1.0
+water,bottled water without improved source,Packaged water,Sachet water,sachet_water,1,1,UGA,Bottled water without improved source,1.0
+water,bottled water without improved sources,Other non-improved,Other,other_unimproved,1,1,GHA,Bottled water without improved sources,1.0
+water,bottled water/pouch water,Packaged water,Bottled water,bottled_water,1,1,IND,Bottled water/pouch water,1.0
+water,bottled with improved,Packaged water,Bottled water,bottled_water,3,3,GHA;IDN;NPL,Bottled with improved,1.0
+water,bottled without improved,Packaged water,Sachet water,sachet_water,2,2,IDN;NPL,Bottled without improved,0.6666666666666666
+water,bottled without improved,Other non-improved,Other,other_unimproved,1,1,GHA,Bottled without improved,0.3333333333333333
+water,bottled/jar,Packaged water,Bottled water,bottled_water,4,1,BGD,Bottled/jar,1.0
+water,bottled/packaged water other improved source tap water retain tap water borehole protected well protected spring rainwater,Packaged water,Bottled water,bottled_water,1,1,IDN,"Bottled/packaged water + other improved source (tap water, retain tap water, borehole, protected well, protected spring, rainwater)",1.0
+water,bottled/packaged water other unimproved source,Packaged water,Sachet water,sachet_water,1,1,IDN,Bottled/packaged water + other unimproved source,1.0
+water,bottled/sachet water,Packaged water,Bottled water,bottled_water,1,1,GHA,Bottled/sachet water,1.0
+water,bottled/sachets water,Packaged water,Bottled water,bottled_water,1,1,NGA,Bottled/sachets water,1.0
+water,bought,Other improved sources,Other,other_improved,4,1,KHM,Bought,0.6666666666666666
+water,bought,Other improved sources,Tanker truck provided,tanker_truck,1,1,KHM,Bought,0.16666666666666666
+water,bought,Packaged water,,,1,1,KHM,bought,0.16666666666666666
+water,bought from other vendor,Other improved sources,Other,other_improved,1,1,ZMB,Bought From Other Vendor,1.0
+water,bought from vendor,Other improved sources,Cart with small tank/drum,cart_small_tank,1,1,ZMB,Bought from vendor,1.0
+water,bought water,Other improved sources,Other,other_improved,1,1,KHM,bought water,1.0
+water,bouteille d eau,Packaged water,Bottled water,bottled_water,1,1,NGA,Bouteille d' eau,1.0
+water,bowser/water tanker,Other improved sources,Tanker truck provided,tanker_truck,2,1,AFG,Bowser / Water tanker,1.0
+water,branded air kemasanbemerk/isi ulang,Packaged water,Bottled water,bottled_water,2,1,IDN,branded (air kemasanbemerk/isi ulang),1.0
+water,branded bottled air kemasan bermerk,Packaged water,Bottled water,bottled_water,1,1,IDN,Branded bottled (air kemasan bermerk),1.0
+water,branded bottled refill water air kemasan bermerk air isi ulang,Packaged water,Bottled water,bottled_water,3,1,IDN,"Branded bottled refill water (air kemasan bermerk, air isi ulang)",1.0
+water,broken pipe,Other non-improved,Other,other_unimproved,1,1,NGA,Broken pipes,1.0
+water,buildings with water services,Other improved sources,Other,other_improved,1,1,TZA,Buildings with Water Services,1.0
+water,buy water from outside village,Other improved sources,Cart with small tank/drum,cart_small_tank,1,1,AFG,buy water from outside village,1.0
+water,bw with other improved,Packaged water,Bottled water,bottled_water,1,1,MNG,BW with other improved,1.0
+water,bw without other improved,Packaged water,Sachet water,sachet_water,1,1,MNG,BW without other improved,1.0
+water,camiao cisterna,Other improved sources,Tanker truck provided,tanker_truck,1,1,MOZ,Camião cisterna,1.0
+water,canal,Surface water,Irrigation channel,surface_water,1,1,AFG,Canal,1.0
+water,canal or river,Surface water,River,surface_water,1,1,PAK,Canal or river,1.0
+water,canal river pond,Surface water,,surface_water,2,1,BGD,"Canal, river, pond",1.0
+water,canal/river,Surface water,River,surface_water,12,1,BGD,Canal/river,1.0
+water,canalisada,Tap water,,,1,1,MOZ,Canalisada,1.0
+water,canalizada,Tap water,Piped on premises,,1,1,MOZ,Canalizada,1.0
+water,carro tanque de agua,Other improved sources,Tanker truck provided,tanker_truck,1,1,MOZ,"Carro tanque de
+água",1.0
+water,carroca com tanque,Other improved sources,Cart with small tank/drum,cart_small_tank,1,1,MOZ,Carroça com tanque,1.0
+water,carroca com tanque/tambor,Other improved sources,Cart with small tank/drum,cart_small_tank,1,1,MOZ,"Carroça com tanque /
+tambor",1.0
+water,cart,Other improved sources,Cart with small tank/drum,cart_small_tank,1,1,IDN,Cart,1.0
+water,cart with small tank,Other improved sources,Cart with small tank/drum,cart_small_tank,67,15,AFG;BGD;ETH;GHA;IND;KEN;KHM;MNG;MOZ;NGA;NPL;PAK;TZA;UGA;ZMB,cart with small tank,1.0
+water,cart with small tank 71,Other improved sources,Cart with small tank/drum,cart_small_tank,1,1,KEN,CART WITH SMALL TANK 71,1.0
+water,cart with small tank or drum,Other improved sources,Cart with small tank/drum,cart_small_tank,1,1,TZA,Cart with small tank or drum,1.0
+water,cart with small tank/drum,Other improved sources,Cart with small tank/drum,cart_small_tank,43,11,AFG;BGD;ETH;GHA;IDN;IND;KHM;MNG;NGA;PAK;TZA,Cart with small tank/drum,1.0
+water,cart with small tank/drum or tanker truck,Other improved sources,Cart with small tank/drum,cart_small_tank,1,1,NGA,Cart with small tank/drum or tanker-truck,1.0
+water,cart with small tank/drum/cane,Other improved sources,Cart with small tank/drum,cart_small_tank,2,2,NPL;PAK,Cart with small tank/drum/cane,1.0
+water,cart with small tanker/drum,Other improved sources,Cart with small tank/drum,cart_small_tank,1,1,NGA,cart with small tanker / drum,1.0
+water,cart with tanker/drum/jerry can,Other improved sources,Cart with small tank/drum,cart_small_tank,2,1,NGA,Cart with tanker / drum/jerry can,1.0
+water,cart wth tank/drum,Other improved sources,Cart with small tank/drum,cart_small_tank,1,1,AFG,Cart wth tank/drum,1.0
+water,cent only with cold water,Tap water,Other,piped_other,1,1,MNG,Cent only with cold water,1.0
+water,centr utilization with hot and cold pipe,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,MNG,Centr.utilization with hot & cold pipe,1.0
+water,central water supply,Tap water,Piped on premises,,1,1,MNG,Central water supply,1.0
+water,central water supply system,Tap water,Piped on premises,,1,1,MNG,central water supply system,1.0
+water,central/piped,Tap water,Piped on premises,,1,1,MNG,Central / Piped,1.0
+water,centralized cold water pipe only,Tap water,Other,piped_other,2,1,MNG,Centralized: Cold water pipe only,1.0
+water,centralized hot and cold water pipe,Tap water,Piped water into dwelling,piped_into_dwelling,2,1,MNG,Centralized: Hot & cold water pipe,1.0
+water,centralized hot and/or cold water pipe,Tap water,Piped water into dwelling,piped_into_dwelling,5,1,MNG,Centralized: hot and/or cold water pipe,1.0
+water,centralized water supply,Tap water,Piped water into dwelling,piped_into_dwelling,9,1,MNG,Centralized water supply,0.9
+water,centralized water supply,Tap water,Piped on premises,,1,1,MNG,Centralized water supply,0.1
+water,chuva,Rainwater,Covered cistern/tank,rainwater_collection,2,1,MOZ,chuva,1.0
+water,cisterna tanque movel ou camiao,Other improved sources,Tanker truck provided,tanker_truck,1,1,MOZ,Cisterna (tanque movel ou camiao),1.0
+water,citerne/camion/vendeur,Other improved sources,Tanker truck provided,tanker_truck,1,1,NGA,Citerne / camion / vendeur,1.0
+water,closed well,Ground water,Protected well,protected_dug_well,4,1,PAK,Closed well,1.0
+water,closed well inside and outside dwelling,Ground water,Protected well,protected_dug_well,2,1,PAK,Closed well (inside and outside dwelling),1.0
+water,cold water pipe,Tap water,Other,piped_other,1,1,MNG,Cold water pipe,1.0
+water,collected rainwater,Rainwater,Covered cistern/tank,rainwater_collection,1,1,NGA,collected rainwater,1.0
+water,combined well,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,KHM,combined well,1.0
+water,comined well,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,KHM,Comined well,1.0
+water,communal tap,Tap water,"Public tap, standpipe",public_tap_standpipe,3,2,AFG;ZMB,Communal tap,1.0
+water,communal tap outside compound,Tap water,"Public tap, standpipe",public_tap_standpipe,1,1,ETH,Communal tap outside compound,1.0
+water,communal tap outside the compound,Tap water,"Public tap, standpipe",public_tap_standpipe,1,1,ETH,communal tap outside the compound,1.0
+water,community piped water,Tap water,"Public tap, standpipe",public_tap_standpipe,1,1,TZA,Community piped water,1.0
+water,community ro plant,Other improved sources,Other,other_improved,2,1,IND,Community RO plant,1.0
+water,community well which has a cover/a neighbours well that is dug,Ground water,Protected well,protected_dug_well,1,1,TZA,COMMUNITY WELL WHICH HAS A COVER / A NEIGHBOR’S WELL THAT IS DUG,1.0
+water,connected kiosks to pipeline,Tap water,"Public tap, standpipe",public_tap_standpipe,1,1,MNG,Connected kiosks to pipeline,1.0
+water,coverage for wwdas,Tap water,Other,piped_other,7,1,KEN,coverage for WWDAs,1.0
+water,covered public well,Ground water,Protected well,protected_dug_well,2,1,KEN,covered public well,1.0
+water,covered spring,Ground water,Protected spring,protected_spring,1,1,ETH,covered spring,1.0
+water,covered well,Ground water,Protected well,protected_dug_well,13,4,ETH;IND;NPL;PAK,covered well,1.0
+water,covered well elsewhere,Ground water,Protected well,protected_dug_well,1,1,AFG,Covered well elsewhere,1.0
+water,covered well in compound,Ground water,Protected well,protected_dug_well,1,1,KEN,Covered well in compound,1.0
+water,covered well in compound/plot,Ground water,Protected well,protected_dug_well,1,1,KEN,covered well in compound/plot,1.0
+water,covered well in the yard/plot,Ground water,Protected well,protected_dug_well,1,1,AFG,Covered well in the yard/plot,1.0
+water,covered well/borehole,Ground water,Protected well,protected_dug_well,1,1,UGA,Covered well/borehole,1.0
+water,covered well/kuwa,Ground water,Protected well,protected_dug_well,2,1,NPL,Covered well/kuwa,1.0
+water,dam,Surface water,Dam,surface_water,20,8,GHA;IDN;IND;KEN;MOZ;NGA;TZA;UGA,Dam,1.0
+water,dam/lake,Surface water,Lake,surface_water,1,1,KEN,Dam/Lake,1.0
+water,dam/lake/pond/canal/irrigation channel,Surface water,Dam,surface_water,1,1,GHA,Dam/lake/pond/canal/irrigation channel,1.0
+water,decline to state,DK/missing,,dk_missing,1,1,GHA,Decline to state,1.0
+water,deep tara pump,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,BGD,Deep Tara pump,1.0
+water,deep tube well,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,BGD,Deep tube well,1.0
+water,deep tube well/tara pump,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,BGD,Deep tube well/Tara pump,1.0
+water,deep tubewell more than 250 feet,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,BGD,Deep tubewell (more than 250 feet),1.0
+water,delivery,Other improved sources,Tanker truck provided,tanker_truck,1,1,PAK,Delivery,1.0
+water,dentro da casa,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,MOZ,Dentro da casa,1.0
+water,desconhecido,DK/missing,,dk_missing,1,1,MOZ,Desconhecido,1.0
+water,direct channel/unprotected sources,Other non-improved,Other,other_unimproved,1,1,BGD,Direct channel/Unprotected sources,1.0
+water,directly from riv er/lake/stream/dam,Surface water,,surface_water,1,1,ZMB,Directly From Riv- er/ Lake/ Stream/ Dam,1.0
+water,directly from river/lake/stream/dam,Surface water,,surface_water,2,1,ZMB,Directly from river/lake/ stream/ dam,1.0
+water,directly from the river,Surface water,River,surface_water,1,1,ZMB,Directly from the river,1.0
+water,disinfection water from river/dam/lake/pond/irrigation canal,Other non-improved,Other,other_unimproved,1,1,BGD,Disinfection water from rivers / dams / lakes / ponds / irrigation canals,1.0
+water,distribution posts,Tap water,"Public tap, standpipe",public_tap_standpipe,1,1,MNG,Distribution posts,1.0
+water,dk,DK/missing,,dk_missing,10,2,KEN;NGA,DK,1.0
+water,dk/declined to state,DK/missing,,dk_missing,1,1,UGA,DK/Declined to state,1.0
+water,dk/don t remember,DK/missing,,dk_missing,1,1,MNG,dk/don't remember,1.0
+water,domestic connection,Tap water,Piped on premises,,1,1,AFG,Domestic connection,1.0
+water,don t know,DK/missing,,dk_missing,6,5,IND;MOZ;NGA;TZA;ZMB,Don't know,1.0
+water,drainage,Surface water,Irrigation channel,surface_water,3,1,AFG,drainage,1.0
+water,drill well/pumps,Ground water,"Tubewell, borehole",borehole_tubewell,2,1,IDN,drill wells / pumps,1.0
+water,drilled well/pumps,Ground water,"Tubewell, borehole",borehole_tubewell,4,1,IDN,Drilled wells/pumps,1.0
+water,drinking water depots,Other improved sources,Other,other_improved,1,1,IDN,Drinking water depots,1.0
+water,dug protected well,Ground water,Protected well,protected_dug_well,3,2,GHA;MNG,Dug protected well,1.0
+water,dug unprotected well,Ground water,Unprotected well,unprotected_dug_well,3,2,GHA;MNG,Dug unprotected well,1.0
+water,dug well,Ground water,Traditional wells,,11,2,IND;PAK,Dug well,0.8461538461538461
+water,dug well,Ground water,Unprotected wells or springs,,2,1,KHM,Dug well,0.15384615384615385
+water,dug well protected,Ground water,Protected well,protected_dug_well,8,5,BGD;GHA;IND;KEN;UGA,"Dug well, protected",1.0
+water,dug well protected well,Ground water,Protected well,protected_dug_well,3,3,BGD;KEN;NGA,Dug well: protected well,1.0
+water,dug well spring,Ground water,Traditional wells,,1,1,NPL,"Dug well, spring",1.0
+water,dug well unprotected,Ground water,Unprotected well,unprotected_dug_well,8,5,BGD;GHA;IND;KEN;UGA,"dug well, unprotected",1.0
+water,dug well unprotected well,Ground water,Unprotected well,unprotected_dug_well,3,3,BGD;KEN;NGA,Dug well: unprotected well,1.0
+water,dug well/protected well,Ground water,Protected well,protected_dug_well,1,1,MNG,Dug well/protected well,1.0
+water,dug well/unprotected well,Ground water,Unprotected well,unprotected_dug_well,1,1,MNG,Dug well/unprotected well,1.0
+water,dugout,Other non-improved,Other,other_unimproved,1,1,GHA,Dugout,1.0
+water,dugout pond lake dam canal,Surface water,Pond,surface_water,1,1,GHA,"Dugout, pond, lake, dam, canal",1.0
+water,dugout/pond/lake/dam,Surface water,Lake,surface_water,1,1,GHA,Dugout/pond/lake/dam,1.0
+water,dugout/pond/lake/dam/canal,Surface water,Lake,surface_water,3,1,GHA,Dugout/Pond/Lake/Dam/Canal,0.75
+water,dugout/pond/lake/dam/canal,Surface water,Pond,surface_water,1,1,GHA,Dugout/Pond/Lake/Dam/Canal,0.25
+water,eau courante,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,NGA,Eau courante,1.0
+water,eau en sachet,Packaged water,Sachet water,sachet_water,1,1,NGA,Eau en sachet,1.0
+water,electric water pump,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,ZMB,Electric water pump,1.0
+water,electric/hand pump inside,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,PAK,Electric/Hand pump inside,1.0
+water,electric/hand pump outside,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,PAK,Electric/Hand pump outside,1.0
+water,em garrafa,Packaged water,Bottled water,bottled_water,1,1,MOZ,Em garrafa,1.0
+water,filter/arsenic filter,Other improved sources,Other,other_improved,1,1,BGD,Filter / arsenic filter,1.0
+water,filtration plant,Other improved sources,Other,other_improved,9,1,PAK,filtration plant,1.0
+water,fontanario,Tap water,"Public tap, standpipe",public_tap_standpipe,1,1,MOZ,Fontanario,1.0
+water,fontenario,Tap water,"Public tap, standpipe",public_tap_standpipe,2,1,MOZ,Fontenario,1.0
+water,fora da casa/quintal,Tap water,Piped water to yard/plot,piped_to_yard_plot,1,1,MOZ,Fora da casa/quintal,1.0
+water,forage/pompe manuelle,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,NGA,Forage /pompe manuelle,1.0
+water,fountain,Ground water,All springs,,1,1,PAK,Fountain,1.0
+water,furo,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,MOZ,Furo,1.0
+water,furo com bomba,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,MOZ,Furo com bomba,1.0
+water,furo/well protected c/bomba manual,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,MOZ,Furo/poço protegido c/ bomba manual,1.0
+water,ganda water stored on ground in dug holes,Other improved sources,Other,other_improved,2,1,AFG,Ganda (water stored on ground in dug holes),1.0
+water,gravity flow scheme,Other improved sources,Other,other_improved,12,1,UGA,Gravity Flow Scheme,0.75
+water,gravity flow scheme,Tap water,Other,piped_other,4,1,UGA,gravity flow scheme,0.25
+water,gravity flow schemes,Tap water,Other,piped_other,1,1,UGA,Gravity flow schemes,1.0
+water,hand dug well,Ground water,Traditional wells,,1,1,MNG,Hand-dug Well,1.0
+water,hand dug well unlined and unprotected,Ground water,Unprotected well,unprotected_dug_well,1,1,ZMB,Hand-dug Well (Unlined & Unprotected,1.0
+water,hand pump,Ground water,"Tubewell, borehole",borehole_tubewell,10,5,AFG;IND;NGA;PAK;TZA,hand pump,0.5882352941176471
+water,hand pump,Other improved sources,Other,other_improved,5,1,PAK,Hand pump,0.29411764705882354
+water,hand pump,Ground water,Protected well,protected_dug_well,2,2,AFG;PAK,hand pump,0.11764705882352941
+water,hand pump bore hole tube well public,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,AFG,"Hand pump (bore hole, tube well) public",1.0
+water,hand pump in compound,Ground water,Protected well,protected_dug_well,2,1,AFG,Hand pump - In compound,1.0
+water,hand pump in dwelling,Ground water,Protected well,protected_dug_well,1,1,PAK,Hand pump in Dwelling,1.0
+water,hand pump in yard or plot,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,AFG,Hand pump in yard or plot,1.0
+water,hand pump inside and outside dwelling,Other improved sources,Other,other_improved,2,1,PAK,Hand pump (inside and outside dwelling),1.0
+water,hand pump mechanical,Other improved sources,Other,other_improved,1,1,PAK,Hand pump (mechanical),1.0
+water,hand pump motor pump,Ground water,"Tubewell, borehole",borehole_tubewell,5,1,PAK,"""hand pump"" + ""motor pump""",1.0
+water,hand pump private,Ground water,Protected well,protected_dug_well,1,1,AFG,Hand pump - private,1.0
+water,hand pump public,Ground water,Protected well,protected_dug_well,3,1,AFG,Hand pump - Public,1.0
+water,hand pump used on bore hole tube well,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,AFG,"Hand pump, used on bore hole, tube well",1.0
+water,hand pump water motor,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,PAK,"""Hand pump""+""Water motor""",1.0
+water,hand pump well,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,IND,Hand pump well,1.0
+water,hand pump/motor pump,Ground water,"Tubewell, borehole",borehole_tubewell,4,1,PAK,Hand pump/Motor Pump,1.0
+water,hand pump/motor pump/tubewell,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,PAK,Hand pump/Motor Pump/Tubewell,1.0
+water,hand pump/tube well,Ground water,"Tubewell, borehole",borehole_tubewell,4,1,NPL,Hand pump/tube well,1.0
+water,handpump,Ground water,"Tubewell, borehole",borehole_tubewell,2,2,IND;NPL,Handpump,1.0
+water,handpump in residence,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,NPL,Handpump in Residence,1.0
+water,handpump in residence/yard/plot,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,IND,Handpump in residence/ yard / plot,1.0
+water,handpump in yard/plot,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,IND,Handpump in yard/plot,1.0
+water,handpump outside the house,Ground water,Protected well,protected_dug_well,1,1,PAK,Handpump outside the house,1.0
+water,handpump pumped well private,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,AFG,Handpump (pumped well) - private,1.0
+water,handpump pumped well public,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,AFG,Handpump (pumped well) - public,1.0
+water,handpump/borewell,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,IND,Handpump/borewell,1.0
+water,handpump/tubewell,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,NPL,handpump/tubewell,1.0
+water,harvested rain water,Rainwater,Covered cistern/tank,rainwater_collection,1,1,IND,Harvested rain water,1.0
+water,hot and cold water pipe,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,MNG,Hot and cold water pipe,1.0
+water,house connection,Tap water,Piped on premises,,1,1,BGD,House connection,1.0
+water,house tap,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,NPL,House tap,1.0
+water,household connection,Tap water,Piped on premises,,2,1,MNG,Household Connection,0.6666666666666666
+water,household connection,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,MOZ,Household Connection,0.3333333333333333
+water,household connections,Tap water,Piped on premises,,1,1,NGA,Household connections,1.0
+water,ice,Rainwater,Uncovered cistern/tank,rainwater_collection,1,1,MNG,ice,1.0
+water,improved,Other improved sources,Other,other_improved,3,2,NGA;UGA,Improved,1.0
+water,improved drinking water source,Other improved sources,Other,other_improved,4,2,IDN;MNG,Improved drinking water source,1.0
+water,improved hand dug well,Ground water,Protected well,protected_dug_well,1,1,KHM,Improved hand dug well,1.0
+water,improved rainwater collection,Rainwater,Covered cistern/tank,rainwater_collection,3,1,KHM,Improved rainwater collection,1.0
+water,improved rainwater snow water,Rainwater,Covered cistern/tank,rainwater_collection,1,1,MNG,"Improved rainwater,snow water",1.0
+water,improved water sources,Other improved sources,Other,other_improved,1,1,ZMB,Improved water sources :,1.0
+water,improved/unimproved rainwater,Rainwater,Covered cistern/tank,rainwater_collection,1,1,KHM,Improved/unimproved rainwater,1.0
+water,improved/unimproved rainwater collection,Rainwater,Covered cistern/tank,rainwater_collection,4,1,KHM,improved/unimproved rainwater collection,1.0
+water,independent system,Other non-improved,Other,other_unimproved,1,1,MNG,Independent system,1.0
+water,indoor plumbing,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,TZA,INDOOR PLUMBING,1.0
+water,indoor plumbing inside standpipe,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,GHA,Indoor plumbing + Inside standpipe,1.0
+water,indoor plumbing/standpipe,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,GHA,Indoor plumbing/standpipe,1.0
+water,indoor tap,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,UGA,Indoor tap,1.0
+water,inside plumbing,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,GHA,Inside plumbing,1.0
+water,inside standpipe,Tap water,Piped water to yard/plot,piped_to_yard_plot,1,1,TZA,INSIDE STANDPIPE,1.0
+water,into dwelling pipe,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,IDN,Into dwelling pipe,1.0
+water,irrigation ditch,Surface water,Irrigation channel,surface_water,1,1,TZA,Irrigation ditch,1.0
+water,jabia,Other improved sources,Other,other_improved,1,1,KEN,Jabia,1.0
+water,jabias/tanks,Other non-improved,Other,other_unimproved,1,1,KEN,Jabias/tanks,1.0
+water,jar/bottle,Packaged water,Bottled water,bottled_water,1,1,NPL,Jar/bottle,1.0
+water,jar/bottled water,Packaged water,Bottled water,bottled_water,1,1,NPL,jar/bottled water,1.0
+water,kanda,Surface water,Stream,surface_water,2,1,AFG,kanda,1.0
+water,kanda pool howz,Surface water,Other,surface_water,1,1,AFG,"Kanda, Pool Howz",1.0
+water,kariz,Other improved sources,Other,other_improved,4,1,AFG,kariz,1.0
+water,kiosks connected with piped water,Tap water,Other,water_kiosk,2,1,MNG,Kiosks connected with piped water,1.0
+water,kiosks not connected with piped water,Other improved sources,Other,other_improved,2,1,MNG,Kiosks not connected with piped water,1.0
+water,kutcha well,Ground water,Traditional wells,,1,1,BGD,Kutcha well,1.0
+water,lake,Surface water,Lake,surface_water,7,3,KEN;MOZ;TZA,Lake,1.0
+water,lake or reservoir,Surface water,Lake,surface_water,1,1,NGA,Lake or reservoir,1.0
+water,lake pond dam,Surface water,Lake,surface_water,1,1,KEN,"Lake, pond, dam",1.0
+water,lake/pond,Surface water,Lake,surface_water,1,1,KEN,Lake/Pond,1.0
+water,lake/pond/dam,Surface water,Lake,surface_water,2,2,KEN;UGA,lake/pond/dam,1.0
+water,lake/reservoir,Surface water,Lake,surface_water,4,2,NGA;NPL,lake/reservoir,1.0
+water,lake/river/stream/pond/dam,Surface water,,surface_water,2,1,UGA,Lake/River/Stream/Pond/Dam,1.0
+water,lake/stream,Surface water,Lake,surface_water,1,1,ZMB,Lake/stream,1.0
+water,large bottle/dispenser refill,Other improved sources,Other,other_improved,1,1,IND,large bottle/dispenser refill,0.5
+water,large bottle/dispenser refill,Packaged water,Sachet water,sachet_water,1,1,MNG,large bottle/ dispenser refill,0.5
+water,local,Tap water,"Public tap, standpipe",public_tap_standpipe,1,1,MNG,Local,1.0
+water,manual well protected,Ground water,Protected well,protected_dug_well,1,1,NGA,Manual well protected,1.0
+water,manual well unprotected,Ground water,Unprotected well,unprotected_dug_well,1,1,NGA,Manual well unprotected,1.0
+water,mata air terlindungi protected spring,Ground water,Protected spring,protected_spring,1,1,IDN,mata air terlindungi (protected spring),1.0
+water,mata air tidak terlindungi unprotected spring,Ground water,Unprotected spring,unprotected_spring,1,1,IDN,mata air tidak terlindungi (unprotected spring),1.0
+water,metered tap,Tap water,Piped water into dwelling,piped_into_dwelling,3,1,IDN,Metered tap,0.75
+water,metered tap,Tap water,"Public tap, standpipe",public_tap_standpipe,1,1,IDN,Metered tap,0.25
+water,metered/retail piped leding meteran/eceran,Tap water,Piped water into dwelling,piped_into_dwelling,2,1,IDN,Metered/retail piped (leding meteran/eceran),1.0
+water,mineral,Packaged water,Bottled water,bottled_water,1,1,MOZ,Mineral,0.5
+water,mineral,Packaged water,,,1,1,MOZ,mineral,0.5
+water,mineral water,Packaged water,Bottled water,bottled_water,3,1,PAK,Mineral water,1.0
+water,mineral water bottled water,Packaged water,Bottled water,bottled_water,1,1,AFG,"mineral water, bottled water",1.0
+water,mineral water/bottled water,Packaged water,Bottled water,bottled_water,1,1,IDN,Mineral water/Bottled water,1.0
+water,mineral/bottled water,Packaged water,Bottled water,bottled_water,1,1,ZMB,Mineral/bottled water,0.5
+water,mineral/bottled water,Packaged water,,,1,1,ZMB,Mineral/ Bottled water,0.5
+water,missing,DK/missing,,dk_missing,44,15,AFG;BGD;ETH;GHA;IDN;IND;KEN;KHM;MNG;MOZ;NGA;NPL;PAK;UGA;ZMB,missing,1.0
+water,missing data,DK/missing,,dk_missing,2,1,ZMB,Missing data,1.0
+water,missing information,DK/missing,,dk_missing,7,4,GHA;TZA;UGA;ZMB,Missing Information,1.0
+water,missing missing,DK/missing,,dk_missing,3,3,BGD;GHA;MNG,NIU (not in universe),1.0
+water,missing values on the survey 17 817,DK/missing,,dk_missing,1,1,IDN,missing values on the survey (17.817),1.0
+water,missing values on the survey 20 62,DK/missing,,dk_missing,1,1,IDN,missing values on the survey  (20.62),1.0
+water,missing values on the survey 20 86,DK/missing,,dk_missing,1,1,IDN,missing values on the survey  (20.86),1.0
+water,missing values on the survey 21 2,DK/missing,,dk_missing,1,1,IDN,missing values on the survey  (21.2),1.0
+water,missing/dk,DK/missing,,dk_missing,2,2,BGD;NGA,Missing/DK,1.0
+water,motor pump,Ground water,"Tubewell, borehole",borehole_tubewell,3,1,PAK,Motor pump,1.0
+water,motor pump tubewell inside and outside dwelling,Ground water,"Tubewell, borehole",borehole_tubewell,2,1,PAK,"Motor pump, tubewell (inside and outside dwelling)",1.0
+water,motorised or hand pumping,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,PAK,Motorised or Hand -Pumping,1.0
+water,motorised pump,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,PAK,Motorised pump,1.0
+water,motorized and with handpump boreholes,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,NGA,Motorized & with handpump boreholes,1.0
+water,motorized pumping/tubewell,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,PAK,motorized pumping/tubewell,1.0
+water,na casa do vizinho,Tap water,Other,piped_other,1,1,MOZ,Na casa do vizinho,1.0
+water,nao e canalizada fontenario,Tap water,"Public tap, standpipe",public_tap_standpipe,1,1,MOZ,NÃO É CANALIZADA - fontenario,1.0
+water,nascentes protected,Ground water,Protected spring,protected_spring,1,1,MOZ,Nascentes protegidas,1.0
+water,nascentes unprotected,Ground water,Unprotected spring,unprotected_spring,1,1,MOZ,Nascentes nao protegidas,1.0
+water,natural sources,Other non-improved,Other,other_unimproved,1,1,GHA,Natural sources,1.0
+water,nawar dan dam,Surface water,Dam,surface_water,1,1,AFG,"nawar, dan, dam",1.0
+water,nawar dand dam,Surface water,Dam,surface_water,1,1,AFG,Nawar Dand Dam,1.0
+water,nawar/dand/dam,Surface water,Dam,surface_water,1,1,AFG,nawar/dand/dam,1.0
+water,neighbour s borehole,Ground water,"Tubewell, borehole",borehole_tubewell,2,1,TZA,Neighbor's borehole,1.0
+water,neighbour s house,Tap water,Other,piped_to_neighbour,2,1,MOZ,Neighbor's house,1.0
+water,neighbour s piped connection,Tap water,Other,piped_to_neighbour,1,1,MOZ,Neighbour's piped connection,1.0
+water,neighbour s tap,Tap water,Other,piped_to_neighbour,3,1,TZA,Neighbor's tap,1.0
+water,neighbour s well,Ground water,All wells,,1,1,MOZ,Neighbour's well,1.0
+water,neighbouring household,Tap water,Other,piped_to_neighbour,4,1,TZA,NEIGHBORING HOUSEHOLD,0.8
+water,neighbouring household,Other improved sources,Other,other_improved,1,1,GHA,Neighbouring household,0.2
+water,neighbours borehole,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,TZA,Neighbour’s borehole,1.0
+water,neighbours open well,Ground water,Unprotected well,unprotected_dug_well,2,1,TZA,Neighbors open well,1.0
+water,neighbours tap,Tap water,Other,piped_to_neighbour,2,1,TZA,Neighbour’s tap,1.0
+water,no answer,DK/missing,,dk_missing,2,1,IDN,No answer,1.0
+water,no information,DK/missing,,dk_missing,1,1,MOZ,No information,1.0
+water,no response,DK/missing,,dk_missing,8,5,AFG;KEN;MNG;NGA;PAK,No response,1.0
+water,non access to safe water,Other non-improved,Other,other_unimproved,1,1,KEN,Non-access to safe water,1.0
+water,non improved source,Other non-improved,,,1,1,IND,Non improved source,1.0
+water,non improved source unprotected well/spring tanker truck/cart with drum surface water,Other non-improved,Other,other_unimproved,1,1,NPL,"Non improved source (unprotected well/spring, tanker truck/cart with drum, surface water)",1.0
+water,not stated,DK/missing,,dk_missing,6,4,ETH;KEN;KHM;NPL,Not Stated,1.0
+water,not stated/applicable,Other non-improved,Other,other_unimproved,3,1,KHM,Not stated/applicable,1.0
+water,nothing,Other non-improved,Other,other_unimproved,1,1,ZMB,nothing,1.0
+water,open public well,Ground water,Unprotected well,unprotected_dug_well,13,7,GHA;IDN;KHM;NGA;TZA;UGA;ZMB,Open public well,0.9285714285714286
+water,open public well,Ground water,Unprotected wells or springs,,1,1,KEN,open public well,0.07142857142857142
+water,open spring,Ground water,Unprotected spring,unprotected_spring,1,1,ETH,open spring,1.0
+water,open water bodies,Surface water,,surface_water,1,1,BGD,Open water bodies,1.0
+water,open water sources,Other non-improved,Other,other_unimproved,2,1,UGA,Open water sources,1.0
+water,open well,Ground water,Unprotected well,unprotected_dug_well,22,6,AFG;ETH;IND;NPL;PAK;UGA,Open well,1.0
+water,open well at neighbour,Ground water,Unprotected well,unprotected_dug_well,1,1,ZMB,open well at neighbour,1.0
+water,open well elsewhere,Ground water,Unprotected well,unprotected_dug_well,1,1,AFG,Open well elsewhere,1.0
+water,open well in compound/plot,Ground water,Unprotected wells or springs,,1,1,KEN,open well in compound/plot,1.0
+water,open well in dwelling,Ground water,Unprotected well,unprotected_dug_well,3,2,IDN;TZA,open well in dwelling,1.0
+water,open well in dwelling/yard,Ground water,Unprotected well,unprotected_dug_well,3,2,GHA;IDN,Open well in dwelling/yard,1.0
+water,open well in dwelling/yard/plot,Ground water,Unprotected well,unprotected_dug_well,2,2,NGA;TZA,Open well in dwelling/yard/plot,1.0
+water,open well in plot yard,Ground water,Unprotected well,unprotected_dug_well,1,1,ZMB,Open well in plot yard,1.0
+water,open well in yard/compound,Ground water,Unprotected well,unprotected_dug_well,1,1,UGA,open well in yard/compound,1.0
+water,open well in yard/plot,Ground water,Unprotected well,unprotected_dug_well,3,3,AFG;IDN;KHM,Open well in yard/plot,1.0
+water,open well in yard/plot neighbours open well,Ground water,Unprotected well,unprotected_dug_well,1,1,TZA,Open well in yard/plot+neighbors open well,1.0
+water,open well in yard/plot/neighbour,Ground water,Unprotected well,unprotected_dug_well,1,1,TZA,open well in yard/plot/neighbour,1.0
+water,open well in yeard/plot,Ground water,Unprotected well,unprotected_dug_well,1,1,UGA,Open well in yeard/plot,1.0
+water,open well inside and outside dwelling,Ground water,Unprotected well,unprotected_dug_well,2,1,PAK,Open well (inside and outside dwelling),1.0
+water,open well into dwelling/plot,Ground water,Unprotected well,unprotected_dug_well,1,1,TZA,Open well Into dwelling/plot,1.0
+water,open well private,Ground water,Unprotected well,unprotected_dug_well,1,1,AFG,Open well - private,1.0
+water,open well public,Ground water,Unprotected well,unprotected_dug_well,1,1,AFG,Open well - public,1.0
+water,open well/spring,Ground water,Unprotected wells or springs,,1,1,UGA,Open well/spring,1.0
+water,other,Other non-improved,Other,other_unimproved,313,16,AFG;BGD;ETH;GHA;IDN;IND;KEN;KHM;MNG;MOZ;NGA;NPL;PAK;TZA;UGA;ZMB,Other,0.9968152866242038
+water,other,Other improved sources,Other,other_improved,1,1,TZA,Other,0.0031847133757961785
+water,other 96,Other non-improved,Other,other_unimproved,1,1,KEN,OTHER 96,1.0
+water,other improved,Other improved sources,,,1,1,IND,Other improved,1.0
+water,other improved source protected well/spring rainwater bottled water,Other improved sources,Other,other_improved,1,1,NPL,"Other improved source (protected well/spring, rainwater, bottled water)",1.0
+water,other inside,Other non-improved,Other,other_unimproved,1,1,PAK,Other inside,1.0
+water,other lainnya,Other non-improved,Other,other_unimproved,6,1,IDN,other (lainnya),1.0
+water,other outside,Other non-improved,Other,other_unimproved,1,1,PAK,Other outside,1.0
+water,other source,Other non-improved,Other,other_unimproved,7,4,AFG;ETH;KEN;NPL,Other source,1.0
+water,other sources,Other non-improved,Other,other_unimproved,2,2,GHA;NPL,Other sources,1.0
+water,other specify,Other non-improved,Other,other_unimproved,22,7,AFG;GHA;KHM;NGA;TZA;UGA;ZMB,"Other, specify",1.0
+water,other supply outside river pond lake spring etc,Surface water,,surface_water,1,1,TZA,"Other Supply Outside (River, Pond, Lake, Spring, etc).",1.0
+water,other supply within rainwater,Rainwater,Covered cistern/tank,rainwater_collection,1,1,TZA,Other Supply Within (Rainwater),1.0
+water,other surface water river dam canal lake etc,Surface water,Other,surface_water,3,1,IND,"other surface water (river, dam, canal, lake, etc)",1.0
+water,other tank pond,Surface water,Other,surface_water,1,1,IND,"Other tank, pond",1.0
+water,other tap,Tap water,Other,piped_other,6,1,ZMB,OTHER TAP,1.0
+water,other tap and pumped piped water,Tap water,Other,piped_other,1,1,ZMB,Other tap & pumped (piped) water,1.0
+water,other tap e g from near by building,Tap water,Other,piped_other,1,1,ZMB,OTHER TAP (E.G. FROM NEAR-BY BUILDING),1.0
+water,other tap eg from nearby build ing,Tap water,Other,piped_other,1,1,ZMB,Other Tap (Eg From Nearby Build- ing),1.0
+water,other unknown source,Other non-improved,Other,other_unimproved,1,1,UGA,Other + Unknown Source,1.0
+water,other unprotected,Other non-improved,Other,other_unimproved,1,1,ETH,Other unprotected,1.0
+water,other water sources,Other non-improved,Other,other_unimproved,1,1,IND,Other water sources,1.0
+water,others,Other non-improved,Other,other_unimproved,55,11,AFG;BGD;ETH;IDN;IND;KEN;NGA;NPL;PAK;UGA;ZMB,Others,1.0
+water,others cart with small tank or drum etc,Other improved sources,Cart with small tank/drum,cart_small_tank,3,1,IND,others (cart with small tank or drum etc),1.0
+water,others lainnya,Other non-improved,Other,other_unimproved,1,1,IDN,Others (Lainnya),1.0
+water,others specify,Other non-improved,Other,other_unimproved,1,1,NGA,others (specify),1.0
+water,out door tap,Tap water,"Public tap, standpipe",public_tap_standpipe,1,1,PAK,out door tap,1.0
+water,outdoor tap,Tap water,"Public tap, standpipe",public_tap_standpipe,2,1,PAK,Outdoor tap,1.0
+water,outra,Other non-improved,Other,other_unimproved,6,1,MOZ,Outra,1.0
+water,outro,Other non-improved,Other,other_unimproved,3,1,MOZ,Outro,1.0
+water,outros,Other non-improved,Other,other_unimproved,3,1,MOZ,Outros,1.0
+water,outside of house,Tap water,"Public tap, standpipe",public_tap_standpipe,1,1,MNG,Outside of house,1.0
+water,outside tap piped water with hh,Tap water,Piped water to yard/plot,piped_to_yard_plot,1,1,MNG,outside tap (piped water) with hh,1.0
+water,own piped connection,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,MOZ,Own piped connection,1.0
+water,own tap,Tap water,Piped on premises,,13,2,ETH;ZMB,Own Tap,0.7647058823529411
+water,own tap,Tap water,Piped water into dwelling,piped_into_dwelling,4,2,ETH;ZMB,own tap,0.23529411764705882
+water,own well,Ground water,All wells,,1,1,MOZ,Own well,1.0
+water,packaged bottled water,Packaged water,Bottled water,bottled_water,1,1,KEN,Packaged Bottled Water,1.0
+water,packaged water,Packaged water,Bottled water,bottled_water,1,1,IDN,Packaged water,1.0
+water,packaged water bottled water,Packaged water,Bottled water,bottled_water,4,4,BGD;NGA;NPL;PAK,Packaged water: bottled water,1.0
+water,packaged water jar water,Packaged water,Sachet water,sachet_water,1,1,NPL,Packaged water: jar water,1.0
+water,packaged water sachet water,Packaged water,Sachet water,sachet_water,2,2,BGD;NGA,Packaged water: sachet water,1.0
+water,packaged/bottled water,Packaged water,Bottled water,bottled_water,1,1,BGD,Packaged/bottled water,1.0
+water,packaging water,Packaged water,Bottled water,bottled_water,2,1,IDN,Packaging water,1.0
+water,pah rain water reservoir,Rainwater,Covered cistern/tank,rainwater_collection,1,1,IDN,PAH (rain water reservoir),1.0
+water,personal well in home,Ground water,Protected wells or springs,,2,1,AFG,Personal well (in home),1.0
+water,pied water into dwelling/yard/plot,Tap water,Piped on premises,,1,1,AFG,Pied water into dwelling/yard/plot,1.0
+water,pipe,Tap water,,,12,2,IDN;PAK,Pipe,0.9230769230769231
+water,pipe,Tap water,Piped on premises,,1,1,IDN,Pipe,0.07692307692307693
+water,pipe borne,Tap water,,,1,1,NGA,Pipe borne,1.0
+water,pipe borne from neighbour s tap,Tap water,Other,piped_to_neighbour,1,1,GHA,Pipe-borne from neighbour's tap,1.0
+water,pipe borne inside,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,GHA,Pipe-borne inside,1.0
+water,pipe borne inside dwelling,Tap water,Piped water into dwelling,piped_into_dwelling,5,1,GHA,Pipe-borne inside dwelling,1.0
+water,pipe borne outside,Tap water,Piped water to yard/plot,piped_to_yard_plot,1,1,GHA,Pipe-borne outside,1.0
+water,pipe borne outside dwelling,Tap water,Piped water to yard/plot,piped_to_yard_plot,1,1,GHA,Pipe-borne outside dwelling,1.0
+water,pipe borne outside dwelling but from neighbour s house,Tap water,Other,piped_to_neighbour,1,1,GHA,Pipe-borne outside dwelling but from neighbour's house,1.0
+water,pipe borne outside dwelling but from neighbours house,Tap water,Other,piped_to_neighbour,1,1,GHA,Pipe-borne outside dwelling but from neighbours house,1.0
+water,pipe borne outside dwelling but in neighbour s house/compound,Tap water,Other,piped_to_neighbour,1,1,GHA,Pipe-borne outside dwelling but in neighbour's house/compound,1.0
+water,pipe borne outside dwelling but not on compound,Tap water,Piped water to yard/plot,piped_to_yard_plot,1,1,GHA,Pipe-borne outside dwelling but not on compound,1.0
+water,pipe borne outside dwelling but on compound,Tap water,Piped water to yard/plot,piped_to_yard_plot,3,1,GHA,Pipe-borne outside dwelling but on compound,1.0
+water,pipe borne water,Tap water,,,2,1,NGA,Pipe borne water,1.0
+water,pipe borne water treated,Tap water,"Public tap, standpipe",public_tap_standpipe,2,2,NGA;NPL,Pipe borne water treated,0.6666666666666666
+water,pipe borne water treated,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,NGA,Pipe borne water treated,0.3333333333333333
+water,pipe borne water treated or untreated,Tap water,,,1,1,NGA,Pipe borne water treated or untreated,1.0
+water,pipe borne water treated untreated,Tap water,Piped on premises,,1,1,ZMB,Pipe borne water treated + untreated,1.0
+water,pipe borne water treated/untreated,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,NGA,pipe borne water treated/untreated,1.0
+water,pipe borne water untreated,Tap water,Other,piped_other,2,2,NGA;NPL,Pipe borne water untreated,0.6666666666666666
+water,pipe borne water untreated,Tap water,Piped water to yard/plot,piped_to_yard_plot,1,1,NGA,Pipe borne water untreated,0.3333333333333333
+water,pipe in neighbouring household,Tap water,Other,piped_to_neighbour,1,1,GHA,Pipe in neighbouring household,1.0
+water,pipe into dwelling,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,UGA,Pipe into dwelling,1.0
+water,pipe into residence,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,PAK,Pipe into residence,1.0
+water,pipe into yard/compound,Tap water,Piped water to yard/plot,piped_to_yard_plot,1,1,UGA,Pipe into yard/compound,1.0
+water,pipe retail,Tap water,Other,piped_other,1,1,IDN,Pipe retail,1.0
+water,pipe retail payment,Tap water,Other,piped_other,2,1,IDN,pipe retail payment,1.0
+water,pipe scheme municipal gravity motorized,Tap water,,,1,1,AFG,"pipe scheme (municipal, gravity, motorized)",1.0
+water,pipe with meter,Tap water,Piped water into dwelling,piped_into_dwelling,2,1,IDN,pipe with meter,1.0
+water,piped,Tap water,Other,piped_other,2,2,KEN;NGA,Piped,0.4
+water,piped,Tap water,,,2,2,IND;NPL,Piped,0.4
+water,piped,Tap water,Piped on premises,,1,1,GHA,Piped,0.2
+water,piped borne treated and not,Tap water,,,1,1,NGA,Piped borne (treated & not),1.0
+water,piped from your neighbour,Tap water,Other,piped_to_neighbour,1,1,IND,Piped from your neighbour,1.0
+water,piped in dwelling,Tap water,Piped water into dwelling,piped_into_dwelling,9,4,ETH;KHM;TZA;UGA,piped in dwelling,1.0
+water,piped in dwelling or on premises,Tap water,Piped water into dwelling,piped_into_dwelling,9,1,KHM,Piped in dwelling or on premises,0.9
+water,piped in dwelling or on premises,Tap water,Piped on premises,,1,1,KHM,Piped in dwelling or on premises,0.1
+water,piped in dwelling/yard/plot,Tap water,Piped on premises,,2,1,KHM,Piped in Dwelling/yard/plot,1.0
+water,piped in house yard,Tap water,Piped on premises,,1,1,TZA,"Piped in house, yard",1.0
+water,piped in own land,Tap water,Piped water to yard/plot,piped_to_yard_plot,1,1,MOZ,Piped in own land,1.0
+water,piped in residence/yard/plot,Tap water,Piped on premises,,1,1,NGA,Piped in residence/yard/plot,1.0
+water,piped in the dwelling/compound,Tap water,Piped on premises,,1,1,KEN,Piped in the dwelling/Compound,1.0
+water,piped indoor,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,IDN,Piped indoor,1.0
+water,piped inside,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,NPL,Piped inside,1.0
+water,piped inside dwelling,Tap water,Piped on premises,,1,1,BGD,Piped inside dwelling,0.5
+water,piped inside dwelling,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,AFG,Piped inside dwelling,0.5
+water,piped inside neighbour s house or land,Tap water,Other,piped_to_neighbour,1,1,MOZ,Piped inside neighbour's house or land,1.0
+water,piped inside the house,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,MOZ,Piped inside the house,1.0
+water,piped into compound,Tap water,Piped water to yard/plot,piped_to_yard_plot,4,2,AFG;ETH,Piped - into compound,1.0
+water,piped into compound yard or plot,Tap water,Piped water to yard/plot,piped_to_yard_plot,8,4,BGD;GHA;KHM;NGA,"Piped into compound, yard or plot",1.0
+water,piped into compound/plot,Tap water,Piped water to yard/plot,piped_to_yard_plot,2,2,GHA;KEN,Piped into compound/plot,1.0
+water,piped into compound/yard/plot,Tap water,Piped water to yard/plot,piped_to_yard_plot,1,1,KHM,Piped into compound/yard/plot,1.0
+water,piped into dweling,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,MNG,Piped into dweling,1.0
+water,piped into dwelling,Tap water,Piped water into dwelling,piped_into_dwelling,133,16,AFG;BGD;ETH;GHA;IDN;IND;KEN;KHM;MNG;MOZ;NGA;NPL;PAK;TZA;UGA;ZMB,piped into dwelling,0.9925373134328358
+water,piped into dwelling,Tap water,Piped on premises,,1,1,GHA,Piped into dwelling,0.007462686567164179
+water,piped into dwelling 11,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,KEN,PIPED INTO DWELLING 11,1.0
+water,piped into dwelling from central/individual system,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,MNG,piped into dwelling from central/individual system,1.0
+water,piped into dwelling leding sampai rumah,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,IDN,Piped into dwelling (Leding sampai rumah),1.0
+water,piped into dwelling or compound,Tap water,Piped on premises,,1,1,GHA,Piped into dwelling or compound,1.0
+water,piped into dwelling yard or plot,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,NGA,"Piped into dwelling, yard or plot",1.0
+water,piped into dwelling/compound,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,KEN,Piped into dwelling/compound,1.0
+water,piped into dwelling/plot,Tap water,Piped on premises,,1,1,TZA,Piped Into dwelling/plot,1.0
+water,piped into dwelling/yard/plot,Tap water,Piped on premises,,4,3,IND;TZA;ZMB,piped into dwelling/Yard/Plot,0.8
+water,piped into dwelling/yard/plot,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,UGA,Piped into dwelling/yard/plot,0.2
+water,piped into house,Tap water,Piped on premises,,1,1,KEN,Piped into House,1.0
+water,piped into house/compound,Tap water,Piped on premises,,1,1,PAK,Piped into house/compound,0.5
+water,piped into house/compound,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,PAK,piped into house/compound,0.5
+water,piped into house/yard/plot,Tap water,Piped on premises,,1,1,NPL,piped into house/yard/plot,1.0
+water,piped into neighbour s yard/plot,Tap water,Other,piped_to_neighbour,1,1,MOZ,Piped into neighbour's yard/plot,1.0
+water,piped into plot,Tap water,Piped water to yard/plot,piped_to_yard_plot,1,1,KEN,Piped into plot,1.0
+water,piped into plot/yard,Tap water,Piped water to yard/plot,piped_to_yard_plot,4,1,KEN,Piped into plot/yard,1.0
+water,piped into residence,Tap water,Piped water into dwelling,piped_into_dwelling,13,7,BGD;IDN;IND;NGA;TZA;UGA;ZMB,Piped into residence,0.65
+water,piped into residence,Tap water,Piped on premises,,7,4,BGD;GHA;KEN;NPL,Piped into residence,0.35
+water,piped into residence/compound or plot,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,KEN,Piped into residence/compound or plot,1.0
+water,piped into residence/yard/plot,Tap water,Piped on premises,,1,1,IND,Piped into residence/ yard/ plot,1.0
+water,piped into the yard,Tap water,Piped water to yard/plot,piped_to_yard_plot,1,1,AFG,Piped into the yard,1.0
+water,piped into yard,Tap water,Piped water to yard/plot,piped_to_yard_plot,9,4,GHA;NGA;TZA;UGA,Piped into yard,1.0
+water,piped into yard of plot,Tap water,Piped water to yard/plot,piped_to_yard_plot,1,1,MNG,Piped into yard of plot,1.0
+water,piped into yard or plot,Tap water,Piped water to yard/plot,piped_to_yard_plot,9,6,BGD;GHA;KEN;MNG;NGA;ZMB,Piped into yard or plot,1.0
+water,piped into yard/plot,Tap water,Piped water to yard/plot,piped_to_yard_plot,17,7,BGD;IDN;KEN;NGA;TZA;UGA;ZMB,Piped into yard/plot,1.0
+water,piped municipal,Tap water,,,1,1,AFG,Piped - municipal,1.0
+water,piped municipal gravity motorized,Tap water,,,1,1,AFG,"Piped - Municipal, Gravity, Motorized",1.0
+water,piped nearby,Tap water,Piped water to yard/plot,piped_to_yard_plot,2,1,AFG,Piped nearby,1.0
+water,piped on premises,Tap water,Piped on premises,,1,1,ETH,Piped on premises,1.0
+water,piped onto property,Tap water,Other,piped_other,1,1,PAK,Piped onto property,1.0
+water,piped out of dwelling/public tap,Tap water,"Public tap, standpipe",public_tap_standpipe,1,1,TZA,Piped - out of dwelling / PUBLIC TAP,1.0
+water,piped outside,Tap water,"Public tap, standpipe",public_tap_standpipe,1,1,NPL,Piped outside,1.0
+water,piped outside compound,Tap water,"Public tap, standpipe",public_tap_standpipe,2,1,ETH,piped outside compound,1.0
+water,piped outside dwelling,Tap water,Piped water to yard/plot,piped_to_yard_plot,2,1,UGA,Piped outside dwelling,0.6666666666666666
+water,piped outside dwelling,Tap water,"Public tap, standpipe",public_tap_standpipe,1,1,BGD,Piped outside dwelling,0.3333333333333333
+water,piped outside of house,Tap water,"Public tap, standpipe",public_tap_standpipe,1,1,NPL,Piped outside of house,1.0
+water,piped outside residence,Tap water,"Public tap, standpipe",public_tap_standpipe,3,1,BGD,Piped outside residence,1.0
+water,piped outside the house,Tap water,"Public tap, standpipe",public_tap_standpipe,1,1,NPL,Piped outside the house,1.0
+water,piped own tap,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,GHA,Piped (own tap),1.0
+water,piped private,Tap water,Piped water into dwelling,piped_into_dwelling,2,2,GHA;IND,piped private,0.6666666666666666
+water,piped private,Other improved sources,Other,other_improved,1,1,AFG,Piped  - private,0.3333333333333333
+water,piped public,Tap water,"Public tap, standpipe",public_tap_standpipe,1,1,IDN,Piped public,1.0
+water,piped public supply,Tap water,Piped on premises,,1,1,IND,Piped (public supply),1.0
+water,piped public tap/standpipe,Tap water,"Public tap, standpipe",public_tap_standpipe,1,1,BGD,Piped public tap/standpipe,1.0
+water,piped supply hand pump well at dwelling/packaged water,Other improved sources,Other,other_improved,1,1,IND,"Piped supply, hand pump, well at dwelling/packaged water",1.0
+water,piped supply in dwelling,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,PAK,Piped Supply in Dwelling,1.0
+water,piped to a nearby spot,Tap water,Other,piped_other,1,1,AFG,Piped to a nearby spot,1.0
+water,piped to community,Tap water,"Public tap, standpipe",public_tap_standpipe,1,1,TZA,Piped to community,1.0
+water,piped to house,Tap water,Piped on premises,,1,1,NPL,Piped to house,0.5
+water,piped to house,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,NPL,Piped to house,0.5
+water,piped to neighbour,Tap water,Other,piped_to_neighbour,48,15,AFG;BGD;ETH;GHA;IDN;IND;KEN;KHM;MOZ;NGA;NPL;PAK;TZA;UGA;ZMB,Piped to neighbour,1.0
+water,piped to neighbours,Tap water,Other,piped_to_neighbour,1,1,NPL,Piped to neighbours,1.0
+water,piped to yard/plot,Tap water,Piped water to yard/plot,piped_to_yard_plot,84,15,AFG;BGD;ETH;GHA;IND;KEN;KHM;MNG;MOZ;NGA;NPL;PAK;TZA;UGA;ZMB,piped to yard/plot,1.0
+water,piped to yard/plot 12,Tap water,Piped water to yard/plot,piped_to_yard_plot,1,1,KEN,PIPED TO YARD/PLOT 12,1.0
+water,piped water,Tap water,,,14,7,AFG;KEN;KHM;NPL;PAK;TZA;UGA,Piped water,0.3684210526315789
+water,piped water,Tap water,Piped on premises,,12,7,IDN;IND;KEN;KHM;NGA;NPL;TZA,Piped water,0.3157894736842105
+water,piped water,Tap water,Piped water into dwelling,piped_into_dwelling,9,5,GHA;IDN;KHM;NPL;PAK,Piped water,0.23684210526315788
+water,piped water,Tap water,Other,piped_other,2,2,AFG;BGD,Piped water,0.05263157894736842
+water,piped water,Tap water,Piped water to yard/plot,piped_to_yard_plot,1,1,PAK,piped water,0.02631578947368421
+water,piped water from neighbour,Tap water,Other,piped_to_neighbour,4,2,ETH;IND,Piped water from neighbor,1.0
+water,piped water in another household,Tap water,Other,piped_other,1,1,TZA,Piped water in another household,1.0
+water,piped water in compound,Tap water,Piped water to yard/plot,piped_to_yard_plot,2,1,UGA,Piped water in compound,1.0
+water,piped water in dwelling,Tap water,Piped water into dwelling,piped_into_dwelling,2,1,UGA,Piped water in dwelling,1.0
+water,piped water inside,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,UGA,Piped water inside,1.0
+water,piped water inside compound,Tap water,Piped water to yard/plot,piped_to_yard_plot,1,1,PAK,piped water (inside compound),1.0
+water,piped water inside dwelling,Tap water,Piped water into dwelling,piped_into_dwelling,4,2,PAK;TZA,Piped water inside dwelling,1.0
+water,piped water inside the compound garden/plot,Tap water,Piped water to yard/plot,piped_to_yard_plot,2,1,AFG,Piped water inside the compound (garden/plot),1.0
+water,piped water inside the housing unit,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,ZMB,Piped water inside the housing unit,1.0
+water,piped water inside your dwelling,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,TZA,Piped water inside your dwelling,1.0
+water,piped water into compound yard orplot,Tap water,Piped water to yard/plot,piped_to_yard_plot,1,1,KHM,"Piped water into compound, yard orplot",1.0
+water,piped water into dwelling,Tap water,Piped water into dwelling,piped_into_dwelling,52,15,AFG;ETH;GHA;IDN;IND;KEN;KHM;MNG;MOZ;NGA;NPL;PAK;TZA;UGA;ZMB,Piped water into dwelling,1.0
+water,piped water into dwelling plot or yard,Tap water,Piped on premises,,1,1,KHM,"Piped water into dwelling, plot or yard",1.0
+water,piped water into dwelling yard or plot,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,UGA,"Piped water into dwelling, yard or plot",1.0
+water,piped water into dwelling/yard/plot,Tap water,Piped on premises,,1,1,IND,Piped water into dwelling/yard/plot,0.5
+water,piped water into dwelling/yard/plot,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,PAK,Piped water into dwelling/yard/plot,0.5
+water,piped water into house/yard/plot,Tap water,Other,piped_other,1,1,NPL,Piped water into house/yard/plot,0.5
+water,piped water into house/yard/plot,Tap water,Piped on premises,,1,1,NPL,Piped water into house/yard/plot,0.5
+water,piped water into public water kiosk,Tap water,"Public tap, standpipe",public_tap_standpipe,1,1,MNG,Piped water into public water kiosk,1.0
+water,piped water into the dwelling,Tap water,Piped water into dwelling,piped_into_dwelling,3,1,UGA,Piped water into the dwelling,1.0
+water,piped water into yard,Tap water,Piped water to yard/plot,piped_to_yard_plot,6,6,ETH;GHA;KEN;MOZ;UGA;ZMB,Piped water into yard,1.0
+water,piped water into yard plot or compound,Tap water,Piped water to yard/plot,piped_to_yard_plot,14,8,ETH;GHA;KEN;MOZ;NGA;TZA;UGA;ZMB,"Piped water into yard, plot or compound",1.0
+water,piped water into yard/compound/plot,Tap water,Piped water to yard/plot,piped_to_yard_plot,3,1,NGA,piped water into yard/compound/plot,1.0
+water,piped water into yard/plot,Tap water,Piped water to yard/plot,piped_to_yard_plot,6,3,AFG;ETH;IND,Piped water into yard/plot,1.0
+water,piped water kiosk/retailer,Tap water,Other,water_kiosk,2,1,ETH,Piped water kiosk/retailer,0.6666666666666666
+water,piped water kiosk/retailer,Other improved sources,Other,other_improved,1,1,ETH,Piped water kiosk/retailer,0.3333333333333333
+water,piped water on community supply,Tap water,"Public tap, standpipe",public_tap_standpipe,2,1,TZA,Piped water on community supply,1.0
+water,piped water on neighbour s housing unit,Tap water,Other,piped_to_neighbour,2,1,TZA,Piped water on neighbour's housing unit,1.0
+water,piped water outside,Tap water,"Public tap, standpipe",public_tap_standpipe,2,2,TZA;UGA,Piped Water Outside,1.0
+water,piped water outside compound,Tap water,"Public tap, standpipe",public_tap_standpipe,1,1,NPL,piped water outside compound,1.0
+water,piped water outside dwelling,Tap water,Piped water to yard/plot,piped_to_yard_plot,1,1,PAK,Piped water outside dwelling,1.0
+water,piped water outside housing unit within stand/plot,Tap water,Piped water to yard/plot,piped_to_yard_plot,1,1,ZMB,Piped water outside housing unit within stand/plot,1.0
+water,piped water outside your dwelling,Tap water,Piped water to yard/plot,piped_to_yard_plot,1,1,TZA,Piped water outside your dwelling,1.0
+water,piped water piped into dwelling,Tap water,Piped water into dwelling,piped_into_dwelling,4,4,KEN;MNG;NGA;PAK,Piped  water - piped into dwelling,1.0
+water,piped water piped into plot/yard,Tap water,Piped water to yard/plot,piped_to_yard_plot,1,1,KEN,Piped  water - piped into plot/yard,1.0
+water,piped water piped to compound/yard/plot,Tap water,Piped water to yard/plot,piped_to_yard_plot,1,1,PAK,piped water: piped to compound/yard / plot,1.0
+water,piped water piped to neighbour,Tap water,Other,piped_to_neighbour,2,2,NGA;PAK,PIPED WATER: PIPED TO NEIGHBOUR,1.0
+water,piped water piped to yard/plot,Tap water,Piped water to yard/plot,piped_to_yard_plot,2,2,MNG;NGA,piped water: piped to yard / plot,1.0
+water,piped water public,Tap water,Other,piped_other,1,1,AFG,Piped water - public,1.0
+water,piped water public tap/stand pipe,Tap water,"Public tap, standpipe",public_tap_standpipe,2,2,AFG;KEN,Piped water Public tap/stand-pipe,1.0
+water,piped water public tap/standpipe,Tap water,"Public tap, standpipe",public_tap_standpipe,5,3,ETH;NGA;PAK,Piped Water Public Tap/Standpipe,1.0
+water,piped water supply,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,KHM,piped water supply,1.0
+water,piped water suppply,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,KHM,piped water suppply,1.0
+water,piped water through house connection or yard,Tap water,Piped on premises,,7,7,ETH;GHA;IND;KEN;NPL;PAK;ZMB,Piped water through house connection or yard,0.875
+water,piped water through house connection or yard,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,BGD,Piped water through house connection or yard,0.125
+water,piped water to compound yard/plot,Tap water,Piped water to yard/plot,piped_to_yard_plot,1,1,GHA,Piped water to compound yard/plot,1.0
+water,piped water to neighbour,Tap water,Other,piped_to_neighbour,3,3,AFG;ETH;NPL,Piped water to Neighbour,1.0
+water,piped water to the yard,Tap water,Piped water to yard/plot,piped_to_yard_plot,5,1,UGA,Piped water to the yard,1.0
+water,piped water to yard/plot,Tap water,Piped water to yard/plot,piped_to_yard_plot,18,10,AFG;ETH;GHA;IDN;IND;MNG;NGA;NPL;PAK;TZA,Piped water to yard/plot,1.0
+water,piped water within compound,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,NPL,piped water within compound,1.0
+water,piped water within compound yard or plot,Tap water,Piped water to yard/plot,piped_to_yard_plot,1,1,ETH,"Piped water within compound, yard, or plot",1.0
+water,piped water within house/dwelling,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,ETH,Piped water within house/dwelling,1.0
+water,piped within,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,TZA,Piped Within,1.0
+water,piped yard,Tap water,Piped water to yard/plot,piped_to_yard_plot,1,1,IDN,Piped yard,1.0
+water,plumbing retail,Tap water,Other,piped_other,3,1,IDN,Plumbing retail,0.75
+water,plumbing retail,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,IDN,Plumbing retail,0.25
+water,pompe eau electrique,Tap water,Other,piped_other,1,1,NGA,Pompe eau electrique,1.0
+water,pond,Surface water,Pond,surface_water,29,7,AFG;BGD;IDN;IND;KEN;NGA;NPL,Pond,1.0
+water,pond canal river,Surface water,,surface_water,1,1,PAK,"Pond, canal, river",1.0
+water,pond dam,Surface water,Pond,surface_water,1,1,TZA,"Pond, dam",1.0
+water,pond lake,Surface water,Pond,surface_water,3,3,GHA;IND;ZMB,"Pond, lake",0.75
+water,pond lake,Surface water,Lake,surface_water,1,1,KEN,"pond, lake",0.25
+water,pond lake dam,Surface water,Dam,surface_water,1,1,ZMB,Pond lake dam,0.5
+water,pond lake dam,Surface water,Pond,surface_water,1,1,TZA,"Pond, lake dam",0.5
+water,pond on river,Surface water,Pond,surface_water,1,1,AFG,Pond on river,1.0
+water,pond river canal,Surface water,River,surface_water,1,1,BGD,"Pond, river, canal",1.0
+water,pond river or stream,Surface water,,surface_water,16,4,AFG;KHM;MNG;TZA,"Pond, river or stream",0.8888888888888888
+water,pond river or stream,Surface water,Other,surface_water,1,1,KEN,"pond, river or stream",0.05555555555555555
+water,pond river or stream,Surface water,Pond,surface_water,1,1,ZMB,"Pond, river or stream",0.05555555555555555
+water,pond river or stream fetch water from pond river stream,Surface water,River,surface_water,3,1,KHM,"Pond, river or stream (fetch water from pond, river, stream)",1.0
+water,pond river or stream pump to the house,Surface water,Pond,surface_water,3,1,KHM,"Pond, river or stream (pump to the house)",1.0
+water,pond river stream,Surface water,,surface_water,2,2,NGA;TZA,"Pond, river, stream",1.0
+water,pond sand filter,Other improved sources,Other,other_improved,1,1,BGD,Pond sand filter,1.0
+water,pond/ditch,Surface water,Pond,surface_water,8,1,BGD,Pond/Ditch,1.0
+water,pond/fishpond,Surface water,Pond,surface_water,1,1,IDN,Pond/fishpond,1.0
+water,pond/lake,Surface water,Pond,surface_water,15,8,BGD;GHA;IDN;KEN;NGA;TZA;UGA;ZMB,Pond/lake,0.8823529411764706
+water,pond/lake,Surface water,Lake,surface_water,2,2,IDN;UGA,Pond/lake,0.11764705882352941
+water,pond/lake/dam,Surface water,Lake,surface_water,3,3,ETH;KEN;TZA,pond/lake/dam,0.5
+water,pond/lake/dam,Surface water,Pond,surface_water,3,3,NGA;TZA;UGA,Pond/lake/dam,0.5
+water,pond/river,Surface water,,surface_water,2,1,BGD,Pond/river,0.6666666666666666
+water,pond/river,Surface water,Pond,surface_water,1,1,GHA,Pond/River,0.3333333333333333
+water,pond/river/canal,Surface water,River,surface_water,1,1,BGD,pond/river/canal,1.0
+water,pond/river/canal/lake,Surface water,,surface_water,2,1,BGD,Pond/river/canal/lake,1.0
+water,pond/river/other,Surface water,,surface_water,2,1,BGD,Pond/ River/ Other,1.0
+water,pond/river/stream,Surface water,,surface_water,1,1,KHM,Pond/river/stream,1.0
+water,pond/stream,Surface water,Pond,surface_water,1,1,IND,Pond/stream,1.0
+water,pond/stream/river,Surface water,,surface_water,1,1,NGA,Ponds/stream/river,1.0
+water,pond/tank,Surface water,Pond,surface_water,2,2,BGD;IND,Pond/tank,1.0
+water,pond/tank/lake,Surface water,Pond,surface_water,1,1,BGD,Pond/tank/lake,1.0
+water,pond/water pan,Surface water,Pond,surface_water,1,1,KEN,Pond/Water pan,1.0
+water,pool howz,Surface water,Other,surface_water,1,1,AFG,"pool, howz",1.0
+water,pool/howz,Surface water,Other,surface_water,1,1,AFG,pool/howz,1.0
+water,portable water,Other improved sources,Other,other_improved,1,1,MNG,Portable water,1.0
+water,pound/canal/river/stream,Surface water,,surface_water,1,1,PAK,pound/canal/river/stream,1.0
+water,pped into dwelling,Tap water,Piped water into dwelling,piped_into_dwelling,2,2,BGD;PAK,Pped into dwelling,1.0
+water,precipitation,Rainwater,Covered cistern/tank,rainwater_collection,2,1,IDN,Precipitation,1.0
+water,private and public standpipe/tap,Tap water,"Public tap, standpipe",public_tap_standpipe,1,1,TZA,PRIVATE & PUBLIC STANDPIPE/TAP,1.0
+water,private connected to pipeline,Tap water,Piped on premises,,1,1,UGA,private connected to pipeline,1.0
+water,private connection to pipeline,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,UGA,Private connection to pipeline,1.0
+water,private connection to pipeline tap,Tap water,Piped water into dwelling,piped_into_dwelling,3,1,UGA,Private connection to pipeline (Tap),1.0
+water,private faucet or tap,Tap water,Piped on premises,,1,1,NGA,Private faucet or tap,0.5
+water,private faucet or tap,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,UGA,Private faucet or tap,0.5
+water,private hand pump,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,AFG,Private hand pump,1.0
+water,private handpump,Ground water,"Tubewell, borehole",borehole_tubewell,2,1,AFG,private handpump,1.0
+water,private household connection,Tap water,Piped on premises,,1,1,ZMB,Private Household Connection,1.0
+water,private municipal,Tap water,,,1,1,AFG,Private + municipal,1.0
+water,private or public tap outside the building,Tap water,"Public tap, standpipe",public_tap_standpipe,1,1,UGA,Private or public tap outside the building,1.0
+water,private outside standpipe/tap,Tap water,Piped water to yard/plot,piped_to_yard_plot,4,2,GHA;TZA,Private outside standpipe/tap,0.8
+water,private outside standpipe/tap,Tap water,Other,piped_other,1,1,GHA,Private outside standpipe/tap,0.2
+water,private piped outside house,Tap water,Piped water to yard/plot,piped_to_yard_plot,1,1,TZA,Private piped outside house,1.0
+water,private piped tap water in housing unit,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,TZA,Private piped (tap) water in housing unit,1.0
+water,private piped tap water outside housing unit,Tap water,Piped water to yard/plot,piped_to_yard_plot,1,1,TZA,Private piped (tap) water outside housing unit,1.0
+water,private piped to house,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,TZA,Private piped to house,1.0
+water,private piped water in housing unit,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,TZA,Private piped water in housing unit,1.0
+water,private piped water outside housing unit,Tap water,Piped water to yard/plot,piped_to_yard_plot,1,1,TZA,Private piped water outside housing unit,1.0
+water,private protected well,Ground water,Protected well,protected_dug_well,1,1,TZA,Private protected well,1.0
+water,private tanker truck,Other improved sources,Tanker truck provided,tanker_truck,1,1,IND,Private tanker truck,1.0
+water,private tap,Tap water,Piped on premises,,1,1,PAK,Private tap,1.0
+water,private tap in the compound,Tap water,Piped water to yard/plot,piped_to_yard_plot,2,1,ETH,private tap in the compound,1.0
+water,private tube,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,NPL,Private Tube,1.0
+water,private unprotected well,Ground water,Unprotected well,unprotected_dug_well,1,1,TZA,Private unprotected well,1.0
+water,private well,Ground water,All wells,,1,1,PAK,Private well,1.0
+water,private well protected,Ground water,Protected well,protected_dug_well,2,1,TZA,Private well (protected),1.0
+water,private well un protected,Ground water,Unprotected well,unprotected_dug_well,1,1,TZA,Private well (un-protected),1.0
+water,private well unprotected,Ground water,Unprotected well,unprotected_dug_well,1,1,TZA,Private well (unprotected),1.0
+water,private within building sharing tap,Tap water,Piped water to yard/plot,piped_to_yard_plot,1,1,UGA,Private within building sharing tap,1.0
+water,pro tected spring,Ground water,Protected spring,protected_spring,1,1,ZMB,Pro- tected Spring,1.0
+water,proetcted well,Ground water,Protected well,protected_dug_well,1,1,NGA,Proetcted well,1.0
+water,protect ed well,Ground water,Protected well,protected_dug_well,1,1,ZMB,Protect- ed Well,1.0
+water,protected borehole,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,ZMB,Protected borehole,1.0
+water,protected dug well,Ground water,Protected well,protected_dug_well,90,14,AFG;ETH;GHA;IDN;KEN;KHM;MNG;MOZ;NGA;NPL;PAK;TZA;UGA;ZMB,Protected dug well,1.0
+water,protected dug well closed or with handpump,Ground water,Protected well,protected_dug_well,6,6,ETH;GHA;KEN;MOZ;UGA;ZMB,Protected dug well (closed) or with handpump,1.0
+water,protected dug well community,Ground water,Protected well,protected_dug_well,1,1,TZA,Protected dug well - community,1.0
+water,protected dug well including lining headwall platform cover,Ground water,Protected well,protected_dug_well,1,1,KHM,"Protected dug well (including: lining, headwall, platform, cover)",1.0
+water,protected dug well or protected spring,Ground water,Protected wells or springs,,8,7,ETH;GHA;IND;KEN;NPL;PAK;ZMB,Protected dug well or protected spring,0.8888888888888888
+water,protected dug well or protected spring,Ground water,Protected well,protected_dug_well,1,1,BGD,Protected dug well or protected spring,0.1111111111111111
+water,protected dug well or spring or pond,Ground water,Protected wells or springs,,1,1,PAK,Protected dug well or spring or pond,1.0
+water,protected dug well private,Ground water,Protected well,protected_dug_well,1,1,TZA,Protected dug well - private,1.0
+water,protected dug well sumur gali terlindung,Ground water,Protected well,protected_dug_well,1,1,IDN,Protected dug wells (Sumur gali terlindung),1.0
+water,protected dug well/spring,Ground water,Protected wells or springs,,1,1,UGA,Protected dug wells/springs,1.0
+water,protected hand dug well protected well with hand pump,Ground water,Protected well,protected_dug_well,1,1,ETH,Protected hand-dug well + Protected well with hand pump,1.0
+water,protected public dug well,Ground water,Protected well,protected_dug_well,1,1,KHM,Protected public dug well,1.0
+water,protected public well,Ground water,Protected well,protected_dug_well,14,8,GHA;IDN;MOZ;NGA;NPL;TZA;UGA;ZMB,Protected public well,1.0
+water,protected public well/spring,Ground water,Protected well,protected_dug_well,1,1,UGA,Protected public well/spring,1.0
+water,protected sources dug well/spring,Ground water,Protected well,protected_dug_well,1,1,BGD,Protected sources: dug well/spring,1.0
+water,protected spring,Ground water,Protected spring,protected_spring,232,16,AFG;BGD;ETH;GHA;IDN;IND;KEN;KHM;MNG;MOZ;NGA;NPL;PAK;TZA;UGA;ZMB,Protected spring,0.9747899159663865
+water,protected spring,Ground water,Unprotected spring,unprotected_spring,6,6,ETH;GHA;KEN;NGA;TZA;UGA,Protected spring,0.025210084033613446
+water,protected spring 41,Ground water,Protected spring,protected_spring,1,1,KEN,PROTECTED SPRING 41,1.0
+water,protected spring closed,Ground water,Protected spring,protected_spring,6,6,ETH;GHA;KEN;MOZ;UGA;ZMB,Protected spring (closed),1.0
+water,protected spring inside and outside dwelling,Ground water,Protected spring,protected_spring,2,1,PAK,Protected spring (inside and outside dwelling),1.0
+water,protected spring mata air terlindung,Ground water,Protected spring,protected_spring,2,1,IDN,Protected springs (Mata air terlindung),1.0
+water,protected spring well and kariz,Ground water,Protected well,protected_dug_well,1,1,AFG,Protected springs wells and kariz,1.0
+water,protected spring/karez,Ground water,Protected spring,protected_spring,1,1,PAK,Protected spring/karez,1.0
+water,protected tank,Other improved sources,Other,other_improved,1,1,TZA,Protected tank,1.0
+water,protected tube well or bore hole,Ground water,"Tubewell, borehole",borehole_tubewell,8,8,BGD;ETH;GHA;IND;KEN;NPL;PAK;ZMB,Protected tube well or bore hole,1.0
+water,protected tubewell/borehole,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,MNG,Protected tubewell/borehole,1.0
+water,protected well,Ground water,Protected well,protected_dug_well,178,16,AFG;BGD;ETH;GHA;IDN;IND;KEN;KHM;MNG;MOZ;NGA;NPL;PAK;TZA;UGA;ZMB,Protected well,1.0
+water,protected well 31,Ground water,Protected well,protected_dug_well,1,1,KEN,PROTECTED WELL 31,1.0
+water,protected well in dwelling,Ground water,Protected well,protected_dug_well,3,2,IDN;TZA,protected well in dwelling,1.0
+water,protected well in dwelling/yard,Ground water,Protected well,protected_dug_well,3,2,GHA;IDN,Protected well in dwelling/yard,1.0
+water,protected well in dwelling/yard/plot,Ground water,Protected well,protected_dug_well,2,2,NGA;TZA,Protected well in dwelling/yard/plot,1.0
+water,protected well in yard/compound,Ground water,Protected well,protected_dug_well,1,1,UGA,protected well in yard/ compound,1.0
+water,protected well in yard/plot,Ground water,Protected well,protected_dug_well,6,5,IDN;KHM;TZA;UGA;ZMB,protected well in yard/plot,1.0
+water,protected well inside,Ground water,Protected well,protected_dug_well,1,1,PAK,Protected well inside,1.0
+water,protected well into dwelling/plot,Ground water,Protected well,protected_dug_well,1,1,TZA,Protected well into dwelling/plot,1.0
+water,protected well or spring,Ground water,Protected wells or springs,,2,1,ETH,Protected Well or Spring,1.0
+water,protected well or spring private,Ground water,Protected wells or springs,,1,1,ETH,"protected well or spring, private",1.0
+water,protected well or spring shared,Ground water,Protected wells or springs,,1,1,ETH,"protected well or spring, shared",1.0
+water,protected well outside,Ground water,Protected well,protected_dug_well,1,1,PAK,Protected well outside,1.0
+water,protected well sumur terlindung,Ground water,Protected well,protected_dug_well,5,1,IDN,Protected wells (Sumur Terlindung),1.0
+water,protected well sumurr terlindung,Ground water,Protected well,protected_dug_well,2,1,IDN,Protected well (sumurr terlindung),1.0
+water,protected well without manual pump,Ground water,Protected well,protected_dug_well,1,1,MOZ,protected well (without manual pump),1.0
+water,protected well without pump,Ground water,Protected well,protected_dug_well,1,1,TZA,PROTECTED WELL WITHOUT PUMP,1.0
+water,protected well/kariaz,Ground water,Protected well,protected_dug_well,1,1,AFG,Protected well/Kariaz,1.0
+water,protected well/spring,Ground water,Protected wells or springs,,14,3,ETH;NGA;UGA,Protected Well/Spring,0.6666666666666666
+water,protected well/spring,Ground water,Protected well,protected_dug_well,7,1,UGA,Protected Well/Spring,0.3333333333333333
+water,protected well/spring in yard/plot,Ground water,Protected well,protected_dug_well,1,1,UGA,Protected well/spring in yard/plot,1.0
+water,protected well/spring private,Ground water,Protected wells or springs,,1,1,ETH,"Protected well / spring, private",1.0
+water,protected well/spring shared,Ground water,Protected wells or springs,,1,1,ETH,"Protected well / spring, shared",1.0
+water,protected wellspring mata air terlindung,Ground water,Protected spring,protected_spring,1,1,IDN,Protected wellspring (Mata Air Terlindung),1.0
+water,protected/covered well,Ground water,Protected well,protected_dug_well,3,2,IDN;TZA,Protected/Covered well,1.0
+water,protected/unprotected spring mata air terlindung/tak terlindung,Ground water,All springs,,5,1,IDN,Protected/unprotected spring (mata air terlindung/tak terlindung),1.0
+water,proveniente de well ou furo protected com bomba manual,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,MOZ,Proveniente de poço ou furo protegido com bomba manual,1.0
+water,public and private water companies,Tap water,Piped on premises,,1,1,KEN,Public and private Water Companies,1.0
+water,public and private well,Ground water,All wells,,1,1,ZMB,Public and private wells,1.0
+water,public borehole,Ground water,"Tubewell, borehole",borehole_tubewell,8,1,UGA,Public borehole,1.0
+water,public community tap,Tap water,"Public tap, standpipe",public_tap_standpipe,2,1,AFG,"Public, community tap",1.0
+water,public community well,Ground water,Traditional wells,,2,1,AFG,"Public, community well",1.0
+water,public covered well,Ground water,Protected well,protected_dug_well,1,1,IND,Public covered well,1.0
+water,public hand pump,Ground water,"Tubewell, borehole",borehole_tubewell,2,1,AFG,Public hand pump,1.0
+water,public handpump,Ground water,"Tubewell, borehole",borehole_tubewell,5,3,AFG;IND;NPL,public handpump,1.0
+water,public inside of house,Tap water,Piped water to yard/plot,piped_to_yard_plot,1,1,MNG,Public inside of house,1.0
+water,public open well,Ground water,Unprotected well,unprotected_dug_well,1,1,IND,Public open well,1.0
+water,public out door tap/borehole,Tap water,"Public tap, standpipe",public_tap_standpipe,1,1,KEN,Public out door tap/borehole,1.0
+water,public outdoor tap,Tap water,"Public tap, standpipe",public_tap_standpipe,1,1,GHA,Public outdoor tap,1.0
+water,public piped,Tap water,Other,piped_other,2,1,AFG,Public piped,1.0
+water,public pipeline outside the house,Tap water,"Public tap, standpipe",public_tap_standpipe,1,1,PAK,Public pipeline outside the house,1.0
+water,public protected well,Ground water,Protected well,protected_dug_well,1,1,TZA,Public protected well,1.0
+water,public pump,Ground water,"Tubewell, borehole",borehole_tubewell,2,2,NGA;UGA,Public pump,1.0
+water,public shallow well,Ground water,Traditional wells,,1,1,ZMB,Public shallow well,1.0
+water,public standpipe,Tap water,"Public tap, standpipe",public_tap_standpipe,14,10,BGD;ETH;GHA;IND;KEN;MOZ;NGA;NPL;PAK;ZMB,Public standpipe,0.9333333333333333
+water,public standpipe,Tap water,Piped water to yard/plot,piped_to_yard_plot,1,1,BGD,Public standpipe,0.06666666666666667
+water,public standpipe/tap,Tap water,"Public tap, standpipe",public_tap_standpipe,3,1,TZA,PUBLIC STANDPIPE/TAP,1.0
+water,public tanker truck,Other improved sources,Other,other_improved,1,1,IND,Public tanker truck,1.0
+water,public tap,Tap water,"Public tap, standpipe",public_tap_standpipe,106,16,AFG;BGD;ETH;GHA;IDN;IND;KEN;KHM;MNG;MOZ;NGA;NPL;PAK;TZA;UGA;ZMB,Public tap,1.0
+water,public tap or standpipe,Tap water,"Public tap, standpipe",public_tap_standpipe,16,9,AFG;ETH;GHA;KEN;MOZ;NGA;TZA;UGA;ZMB,Public tap or standpipe,1.0
+water,public tap shared,Tap water,"Public tap, standpipe",public_tap_standpipe,1,1,ETH,public tap shared,1.0
+water,public tap standpipe,Tap water,"Public tap, standpipe",public_tap_standpipe,21,12,AFG;ETH;GHA;IDN;IND;KEN;KHM;NGA;NPL;PAK;TZA;UGA,"Public tap, standpipe",1.0
+water,public tap/neighbour,Tap water,"Public tap, standpipe",public_tap_standpipe,1,1,GHA,Public Tap/Neighbour,1.0
+water,public tap/neighbour s house,Tap water,"Public tap, standpipe",public_tap_standpipe,1,1,GHA,Public tap/neighbour's house,1.0
+water,public tap/stabndpipe,Tap water,"Public tap, standpipe",public_tap_standpipe,2,2,BGD;PAK,public tap/stabndpipe,1.0
+water,public tap/stand pipe,Tap water,"Public tap, standpipe",public_tap_standpipe,3,3,BGD;GHA;IND,Public tap/stand pipe,1.0
+water,public tap/standpipe,Tap water,"Public tap, standpipe",public_tap_standpipe,127,15,AFG;BGD;ETH;GHA;IDN;IND;KEN;KHM;MOZ;NGA;NPL;PAK;TZA;UGA;ZMB,Public tap/standpipe,1.0
+water,public tap/standpipe 13,Tap water,"Public tap, standpipe",public_tap_standpipe,1,1,KEN,PUBLIC TAP/STANDPIPE 13,1.0
+water,public tap/well/hand pump/tanker,Other improved sources,Other,other_improved,1,1,IND,Public - tap/well/hand pump/tanker,1.0
+water,public to neighbourhood,Tap water,Other,piped_to_neighbour,1,1,KEN,public to neighborhood,1.0
+water,public traditional well,Ground water,Traditional wells,,1,1,ZMB,Public traditional well,1.0
+water,public tube,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,NPL,Public Tube,1.0
+water,public unprotected well,Ground water,Unprotected well,unprotected_dug_well,1,1,TZA,Public unprotected well,1.0
+water,public water disbursement,Other improved sources,Other,other_improved,1,1,MNG,public water disbursement,1.0
+water,public water kiosk connected with central system,Tap water,Other,water_kiosk,1,1,MNG,public water kiosk connected with central system,1.0
+water,public well,Ground water,Traditional wells,,7,6,GHA;IND;KEN;NGA;NPL;UGA,Public Well,0.5
+water,public well,Ground water,All wells,,5,3,MOZ;PAK;TZA,Public well,0.35714285714285715
+water,public well,Ground water,Protected well,protected_dug_well,1,1,KEN,Public well,0.07142857142857142
+water,public well,Ground water,Unprotected well,unprotected_dug_well,1,1,KEN,Public well,0.07142857142857142
+water,public well protected,Ground water,Protected well,protected_dug_well,2,1,TZA,Public well (protected),1.0
+water,public well un protected,Ground water,Unprotected well,unprotected_dug_well,1,1,TZA,Public well (un-protected),1.0
+water,public well unprotected,Ground water,Unprotected well,unprotected_dug_well,1,1,TZA,Public well (unprotected),1.0
+water,public/neighbour s tubewell,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,NPL,public/neighbor's tubewell,1.0
+water,public/neighbour s well,Ground water,Traditional wells,,1,1,NPL,public/neighbor's well,1.0
+water,public/nieghbor s tap,Tap water,Other,piped_other,1,1,NPL,public/nieghbor's tap,1.0
+water,public/private well/tube well sharing,Ground water,Traditional wells,,1,1,UGA,Public/private well/tube well (sharing),1.0
+water,pucca well,Ground water,Traditional wells,,1,1,IND,Pucca Well,0.5
+water,pucca well,Ground water,Unprotected well,unprotected_dug_well,1,1,BGD,Pucca well,0.5
+water,pump,Ground water,"Tubewell, borehole",borehole_tubewell,15,1,IDN,Pump,1.0
+water,pump deep well,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,IDN,Pump (deep-well),1.0
+water,pump shallow well,Ground water,Traditional wells,,1,1,IDN,Pump (shallow-well),1.0
+water,pumped piped from the river,Surface water,Other,surface_water,1,1,ZMB,Pumped (piped) from the river,1.0
+water,pumped well,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,MNG,Pumped well,1.0
+water,purchased from a cart with a small tank or drum,Other improved sources,Cart with small tank/drum,cart_small_tank,14,8,ETH;GHA;KEN;MOZ;NGA;TZA;UGA;ZMB,Purchased from a cart with a small tank or drum,1.0
+water,purchased from a tanker truck,Other improved sources,Tanker truck provided,tanker_truck,12,7,ETH;GHA;KEN;NGA;TZA;UGA;ZMB,Purchased from a tanker truck,1.0
+water,rain,Rainwater,Covered cistern/tank,rainwater_collection,6,2,IDN;KHM,Rain,0.8571428571428571
+water,rain,Packaged water,Bottled water,bottled_water,1,1,MNG,Rain,0.14285714285714285
+water,rain catchment tank,Rainwater,Covered cistern/tank,rainwater_collection,2,1,TZA,Rain catchment tank,1.0
+water,rain collector,Rainwater,Covered cistern/tank,rainwater_collection,1,1,IDN,Rain collector,1.0
+water,rain or snow water,Rainwater,Covered cistern/tank,rainwater_collection,1,1,MNG,rain or snow water,1.0
+water,rain snow water,Rainwater,Covered cistern/tank,rainwater_collection,3,1,MNG,"Rain, snow water",1.0
+water,rain water,Rainwater,Covered cistern/tank,rainwater_collection,71,14,AFG;BGD;GHA;IDN;IND;KEN;KHM;MNG;NGA;NPL;PAK;TZA;UGA;ZMB,rain water,0.9466666666666667
+water,rain water,Rainwater,,,4,4,BGD;IDN;PAK;UGA,Rain water,0.05333333333333334
+water,rain water air hujan,Rainwater,Covered cistern/tank,rainwater_collection,7,1,IDN,Rain water (Air Hujan),1.0
+water,rain water collected,Rainwater,Covered cistern/tank,rainwater_collection,1,1,BGD,Rain water collected,1.0
+water,rain water collection,Rainwater,Covered cistern/tank,rainwater_collection,9,5,GHA;IND;KEN;MNG;NGA,Rain water collection,0.9
+water,rain water collection,Rainwater,,,1,1,MNG,rain water collection,0.1
+water,rain water or dam,Rainwater,Covered cistern/tank,rainwater_collection,1,1,AFG,rain water or dam,1.0
+water,rain/harvested,Rainwater,Covered cistern/tank,rainwater_collection,1,1,KEN,Rain/Harvested,1.0
+water,rain/harvested water,Rainwater,Covered cistern/tank,rainwater_collection,3,1,KEN,Rain/Harvested Water,0.75
+water,rain/harvested water,Rainwater,,,1,1,KEN,Rain/Harvested Water,0.25
+water,rain/snow water,Rainwater,,,1,1,MNG,Rain/snow water,1.0
+water,rain/standing water,Rainwater,Uncovered cistern/tank,rainwater_collection,2,1,BGD,Rain/standing water,1.0
+water,rainwater,Rainwater,Covered cistern/tank,rainwater_collection,158,15,AFG;BGD;ETH;GHA;IDN;IND;KEN;KHM;MOZ;NGA;NPL;PAK;TZA;UGA;ZMB,Rainwater,0.9080459770114943
+water,rainwater,Rainwater,,,16,7,AFG;BGD;GHA;IND;KHM;PAK;UGA,Rainwater,0.09195402298850575
+water,rainwater 51,Rainwater,Covered cistern/tank,rainwater_collection,1,1,KEN,RAINWATER 51,1.0
+water,rainwater collected in a pond,Rainwater,Uncovered cistern/tank,rainwater_collection,1,1,PAK,Rainwater collected in a pond,1.0
+water,rainwater collection,Rainwater,Covered cistern/tank,rainwater_collection,57,13,AFG;BGD;ETH;GHA;IND;KEN;KHM;MOZ;NGA;NPL;TZA;UGA;ZMB,Rainwater collection,0.9047619047619048
+water,rainwater collection,Rainwater,,,6,3,IND;KHM;TZA,rainwater collection,0.09523809523809523
+water,rainwater collection in closed container,Rainwater,Covered cistern/tank,rainwater_collection,1,1,ETH,Rainwater collection in closed container,1.0
+water,rainwater collection in open container,Rainwater,Uncovered cistern/tank,rainwater_collection,1,1,ETH,Rainwater collection in open container,1.0
+water,rainwater collection/harvesting,Rainwater,Covered cistern/tank,rainwater_collection,1,1,NPL,Rainwater collection/harvesting,1.0
+water,rainwater harvesting,Rainwater,Covered cistern/tank,rainwater_collection,1,1,NGA,Rainwater harvesting,1.0
+water,rainwater harvesting/colln,Rainwater,Covered cistern/tank,rainwater_collection,1,1,IND,Rainwater harvesting/colln.,1.0
+water,rainwater into tank or cistern,Rainwater,Covered cistern/tank,rainwater_collection,8,8,BGD;ETH;GHA;IND;KEN;NPL;PAK;ZMB,Rainwater (into tank or cistern ),1.0
+water,rainwater penampungan air hujan,Rainwater,Covered cistern/tank,rainwater_collection,1,1,IDN,Rainwater (Penampungan air hujan),1.0
+water,rainwater tank,Rainwater,Covered cistern/tank,rainwater_collection,1,1,ZMB,Rainwater tank,1.0
+water,refill water,Packaged water,Sachet water,sachet_water,1,1,IDN,refill water,1.0
+water,refill water air isi ulang,Packaged water,Sachet water,sachet_water,1,1,IDN,Refill water (air isi ulang),1.0
+water,refilled water,Packaged water,Sachet water,sachet_water,1,1,IDN,Refilled water,1.0
+water,refilled water air isi ulang,Packaged water,Sachet water,sachet_water,1,1,IDN,Refilled water (Air Isi Ulang),1.0
+water,refused,Other non-improved,Other,other_unimproved,4,3,ETH;MOZ;ZMB,Refused,1.0
+water,refused don t know,Other non-improved,Other,other_unimproved,5,5,GHA;KEN;NGA;TZA;UGA,Refused + Don't know,1.0
+water,retail piped leding eceran,Tap water,Other,piped_other,1,1,IDN,Retail piped (Leding Eceran),1.0
+water,retail tap water,Tap water,Other,piped_other,1,1,IDN,Retail tap water,1.0
+water,retailers,Other improved sources,Other,other_improved,1,1,TZA,RETAILERS,1.0
+water,retailers in vans,Other improved sources,Tanker truck provided,tanker_truck,1,1,TZA,RETAILERS IN VANS,1.0
+water,reverse osmosis plant/psf,Other improved sources,Other,other_improved,3,1,BGD,Reverse Osmosis plant/PSF,1.0
+water,ringwell,Ground water,Traditional wells,,3,1,BGD,Ringwell,1.0
+water,rinwater collection,Rainwater,Covered cistern/tank,rainwater_collection,1,1,AFG,Rinwater collection,1.0
+water,rios lagos,Surface water,,surface_water,1,1,MOZ,"Rios, lagos",1.0
+water,river,Surface water,River,surface_water,35,8,AFG;ETH;IDN;IND;KEN;MNG;MOZ;NPL,River,1.0
+water,river air sungai,Surface water,River,surface_water,1,1,IDN,River (Air Sungai),1.0
+water,river canal karez,Surface water,,surface_water,1,1,PAK,"River, canal, karez",1.0
+water,river canal lake,Surface water,River,surface_water,1,1,IND,"River, canal, lake",1.0
+water,river canal stream,Surface water,Other,surface_water,1,1,IND,"River, canal, stream",0.5
+water,river canal stream,Surface water,River,surface_water,1,1,PAK,"River, canal, stream",0.5
+water,river dam lake,Surface water,,surface_water,1,1,TZA,"River, dam, lake",1.0
+water,river dam lake and so on,Surface water,,surface_water,1,1,TZA,"River, Dam, Lake, and so on",1.0
+water,river dam lake etc,Surface water,,surface_water,1,1,TZA,"River, dam, lake etc",1.0
+water,river lago e lagoa,Surface water,,surface_water,1,1,MOZ,"Rio, lago e lagoa",1.0
+water,river lago lagoa,Surface water,River,surface_water,2,1,MOZ,"Rio, lago, lagoa",0.6666666666666666
+water,river lago lagoa,Surface water,,surface_water,1,1,MOZ,"Rio, lago, lagoa",0.3333333333333333
+water,river lake,Surface water,,surface_water,6,2,ETH;ZMB,"River, lake",1.0
+water,river lake canal,Surface water,River,surface_water,1,1,AFG,"River, lake, canal",1.0
+water,river lake channel,Surface water,,surface_water,1,1,AFG,"River, lake, channel,",1.0
+water,river lake pond,Surface water,,surface_water,5,4,ETH;GHA;KEN;NGA,"river, lake, pond",1.0
+water,river lake pond stream,Surface water,,surface_water,1,1,PAK,River Lake Pond Stream,1.0
+water,river lake spring,Surface water,River,surface_water,1,1,UGA,"River, lake, spring",1.0
+water,river lake spring pond,Surface water,,surface_water,5,2,GHA;TZA,"River, lake, spring, pond",1.0
+water,river lake stream,Surface water,,surface_water,1,1,GHA,"River, lake, stream",1.0
+water,river or lake,Surface water,River,surface_water,1,1,MOZ,River or Lake,1.0
+water,river or spring,Surface water,River,surface_water,1,1,NGA,River or spring,1.0
+water,river or steam,Surface water,,surface_water,1,1,UGA,River or steam,1.0
+water,river or stream,Surface water,,surface_water,1,1,NGA,River or stream,1.0
+water,river pond stream spring,Surface water,,surface_water,1,1,PAK,river pond stream(spring),1.0
+water,river spring surface water,Surface water,,surface_water,1,1,NGA,"River, spring, surface water",1.0
+water,river steam lake pond,Surface water,,surface_water,1,1,UGA,"river,steam, lake,pond",1.0
+water,river str pond surface water,Surface water,,surface_water,1,1,NGA,"river, str, pond+surface water",1.0
+water,river stream,Surface water,River,surface_water,10,5,GHA;IND;KEN;TZA;ZMB,"River, stream",0.9090909090909091
+water,river stream,Surface water,,surface_water,1,1,NPL,River stream,0.09090909090909091
+water,river stream dam,Surface water,,surface_water,1,1,ZMB,"River,stream, dam",1.0
+water,river stream lake pond,Surface water,,surface_water,3,1,UGA,"River, stream, lake, pond",0.75
+water,river stream lake pond,Surface water,River,surface_water,1,1,UGA,"River, stream, lake, pond",0.25
+water,river stream pond,Surface water,,surface_water,1,1,IDN,"River, stream, pond",1.0
+water,river stream pond etc,Surface water,,surface_water,1,1,PAK,"River, stream, pond etc",1.0
+water,river water,Surface water,River,surface_water,2,1,IDN,River water,1.0
+water,river/canal,Surface water,River,surface_water,13,2,BGD;IND,River/canal,1.0
+water,river/canal/lake,Surface water,River,surface_water,2,1,IND,river/canal/lake,0.6666666666666666
+water,river/canal/lake,Surface water,,surface_water,1,1,IND,river/canal/lake,0.3333333333333333
+water,river/canal/stream,Surface water,River,surface_water,5,1,PAK,River/Canal/Stream,0.8333333333333334
+water,river/canal/stream,Surface water,,surface_water,1,1,IND,River/canal/stream,0.16666666666666666
+water,river/creek,Surface water,River,surface_water,2,1,IDN,River/creek,1.0
+water,river/dam/lake/pond/stream/canal/irirgation channel,Surface water,,surface_water,5,4,IND;PAK;TZA;ZMB,River/dam/lake/ponds/stream/canal/irirgation channel,0.8333333333333334
+water,river/dam/lake/pond/stream/canal/irirgation channel,Surface water,Other,surface_water,1,1,KEN,River/dam/lake/ponds/stream/canal/irirgation channel,0.16666666666666666
+water,river/dam/lake/pond/stream/canal/irrigation channel,Surface water,,surface_water,34,13,BGD;ETH;GHA;IDN;IND;KEN;KHM;MOZ;NGA;NPL;PAK;TZA;UGA,River/dam/lake/ponds/stream/canal/irrigation channel,0.8292682926829268
+water,river/dam/lake/pond/stream/canal/irrigation channel,Surface water,Other,surface_water,6,3,BGD;ETH;KEN,River/dam/lake/ponds/stream/canal/irrigation channel,0.14634146341463414
+water,river/dam/lake/pond/stream/canal/irrigation channel,Surface water,River,surface_water,1,1,NPL,River/dam/lake/ponds/stream/canal/irrigation channel,0.024390243902439025
+water,river/ditch/canal,Surface water,River,surface_water,1,1,BGD,River/Ditch/Canal,1.0
+water,river/lago/lagoa,Surface water,,surface_water,2,1,MOZ,rio/lago/lagoa,1.0
+water,river/lake,Surface water,River,surface_water,6,3,ETH;IND;MOZ,River/ lake,1.0
+water,river/lake/canal,Surface water,River,surface_water,1,1,AFG,river/lake/canal,1.0
+water,river/lake/irigation,Surface water,,surface_water,1,1,IDN,River/ Lake/ Irigation,1.0
+water,river/lake/pond,Surface water,,surface_water,3,2,ETH;MNG,River/Lake/Pond,0.75
+water,river/lake/pond,Surface water,River,surface_water,1,1,ETH,River/lake/pond,0.25
+water,river/lake/pond/stream,Surface water,,surface_water,3,1,KEN,River /lake /ponds/streams,1.0
+water,river/lake/pound,Surface water,,surface_water,1,1,ETH,River / lake / pound,1.0
+water,river/lake/spring etc,Surface water,,surface_water,1,1,UGA,River/lake/spring etc.,1.0
+water,river/lake/stream and other specify including neighbours,Surface water,,surface_water,2,1,UGA,River/lake/stream and (other specify including neighbours,1.0
+water,river/pond/canal/stream,Surface water,,surface_water,1,1,PAK,River/pond/canal/stream,1.0
+water,river/pond/stream,Surface water,,surface_water,1,1,KEN,River/ponds/stream,1.0
+water,river/rivulets,Surface water,,surface_water,1,1,NPL,river/rivulets,1.0
+water,river/snow/rain water,Surface water,,surface_water,1,1,MNG,River / snow / rain water,1.0
+water,river/source lac/reservoir/mare,Surface water,,surface_water,1,1,NGA,Riviere/source + Lac/reservoir/mare,1.0
+water,river/spring,Surface water,River,surface_water,4,2,NGA;NPL,river/spring,1.0
+water,river/spring lake/reservoir,Surface water,,surface_water,2,2,KEN;ZMB,River/spring + Lake/reservoir,1.0
+water,river/spring/pond/lake,Surface water,,surface_water,1,1,KEN,River/spring/pond/lake,1.0
+water,river/stream,Surface water,River,surface_water,33,9,BGD;GHA;IDN;KEN;NGA;NPL;TZA;UGA;ZMB,River/stream,0.9705882352941176
+water,river/stream,Surface water,,surface_water,1,1,NPL,River/stream,0.029411764705882353
+water,river/stream dam lake pond canal irrigation channel,Surface water,,surface_water,1,1,GHA,"River/stream + Dam, lake, pond, canal, irrigation channel",1.0
+water,river/stream dugout/pond/lake/dam,Surface water,,surface_water,1,1,GHA,River/Stream + Dugout/pond/lake/dam,1.0
+water,river/stream/lake,Surface water,,surface_water,5,1,UGA,River/stream/lake,1.0
+water,river/stream/pond/canal,Surface water,,surface_water,2,1,PAK,river/stream/pond/canal,1.0
+water,river/stream/pond/lake,Surface water,,surface_water,1,1,NPL,river/stream/pond/lake,1.0
+water,river/stream/pond/lake/dam,Surface water,,surface_water,1,1,KHM,River/ stream/ pond/ lake/ dam,1.0
+water,river/stream/spring,Surface water,,surface_water,2,1,AFG,River/stream/spring,1.0
+water,rock catchments,Other non-improved,Other,other_unimproved,1,1,KEN,Rock Catchments,1.0
+water,roof catchment,Rainwater,Covered cistern/tank,rainwater_collection,2,1,KEN,Roof catchment,1.0
+water,rural boreholes,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,ETH,Rural Boreholes,1.0
+water,rural hand pump,Ground water,Protected well,protected_dug_well,1,1,ETH,Rural Hand-pump,1.0
+water,rural other,Other non-improved,Other,other_unimproved,1,1,ETH,Rural Other,1.0
+water,rural spring protected,Ground water,Protected spring,protected_spring,1,1,ETH,Rural Spring protected,1.0
+water,sachet,Packaged water,Sachet water,sachet_water,2,1,NGA,sachet,1.0
+water,sachet pure water,Packaged water,Sachet water,sachet_water,1,1,NGA,Sachet (pure) water,1.0
+water,sachet water,Packaged water,Sachet water,sachet_water,51,9,AFG;ETH;GHA;IND;KEN;KHM;NGA;TZA;UGA,Sachet water,0.9622641509433962
+water,sachet water,Packaged water,,,1,1,GHA,Sachet water,0.018867924528301886
+water,sachet water,Tap water,Other,piped_other,1,1,GHA,Sachet water,0.018867924528301886
+water,sachet water in a bag,Packaged water,Sachet water,sachet_water,1,1,NGA,Sachet water (in a bag),1.0
+water,sachet/bottled water,Packaged water,,,1,1,GHA,Sachet/bottled water,1.0
+water,sachet/pure water,Packaged water,Sachet water,sachet_water,1,1,NGA,Sachet/ pure water,1.0
+water,sanitary well,Ground water,Protected well,protected_dug_well,1,1,IND,Sanitary well,1.0
+water,satchet water,Packaged water,Sachet water,sachet_water,1,1,UGA,Satchet water,1.0
+water,self supply in or outside compound,Other non-improved,Other,other_unimproved,1,1,ETH,Self supply in or outside compound,1.0
+water,self supply neighbours,Other non-improved,Other,other_unimproved,1,1,ETH,Self supply neighbours,1.0
+water,sem bomba manual,Ground water,Protected well,protected_dug_well,1,1,MOZ,Sem bomba manual,1.0
+water,sem inf,DK/missing,,dk_missing,1,1,MOZ,Sem inf.,1.0
+water,shallow open well in compound,Ground water,Unprotected well,unprotected_dug_well,2,1,AFG,Shallow open well - In compound,1.0
+water,shallow open well public,Ground water,Unprotected well,unprotected_dug_well,2,1,AFG,Shallow open well - Public,1.0
+water,shallow tara pump,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,BGD,Shallow Tara pump,1.0
+water,shallow tube well 500feet deep tube well 500 feet,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,BGD,"""Shallow tube well (<500feet)""+""Deep tube well (500+feet)""",1.0
+water,shallow tube well/tara pump,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,BGD,Shallow tube well/Tara pump,1.0
+water,shallow tubewell less than 250 feet,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,BGD,Shallow tubewell (less than 250 feet),1.0
+water,shared tap,Tap water,"Public tap, standpipe",public_tap_standpipe,1,1,MNG,Shared Tap,1.0
+water,shared tap in compound,Tap water,Other,piped_other,1,1,ETH,Shared tap in compound,1.0
+water,shared tap in the compound,Tap water,Other,piped_other,1,1,ETH,shared tap in the compound,1.0
+water,slow sand filtration,Other improved sources,Other,other_improved,1,1,AFG,Slow sand filtration,1.0
+water,small cart tank,Other improved sources,Cart with small tank/drum,cart_small_tank,1,1,AFG,Small cart tank,1.0
+water,small scale vendor,Other improved sources,Cart with small tank/drum,cart_small_tank,2,2,GHA;IND,small scale vendor,1.0
+water,small tank or drum,Other improved sources,Cart with small tank/drum,cart_small_tank,1,1,NGA,small tank or drum,1.0
+water,snow ice,Surface water,Other,surface_water,5,1,MNG,"Snow, ice",0.7142857142857143
+water,snow ice,Rainwater,Covered cistern/tank,rainwater_collection,2,1,MNG,"Snow, ice",0.2857142857142857
+water,source unknown,Other non-improved,Other,other_unimproved,2,2,MNG;UGA,Source unknown,0.6666666666666666
+water,source unknown,DK/missing,,dk_missing,1,1,KHM,Source unknown,0.3333333333333333
+water,spout water,Ground water,All springs,,3,1,NPL,Spout water,1.0
+water,spring,Ground water,All springs,,47,13,AFG;BGD;GHA;IDN;IND;KEN;KHM;MOZ;NGA;PAK;TZA;UGA;ZMB,Spring,0.9591836734693877
+water,spring,Ground water,Protected spring,protected_spring,1,1,GHA,Spring,0.02040816326530612
+water,spring,Ground water,Unprotected spring,unprotected_spring,1,1,GHA,Spring,0.02040816326530612
+water,spring or kariz protected,Ground water,Protected spring,protected_spring,1,1,AFG,Spring or kariz  - protected,1.0
+water,spring or kariz unprotected,Ground water,Unprotected spring,unprotected_spring,1,1,AFG,Spring or kariz  - unprotected,1.0
+water,spring protected,Ground water,Protected spring,protected_spring,8,6,AFG;BGD;GHA;IND;MOZ;TZA,Spring - Protected,1.0
+water,spring protected spring,Ground water,Protected spring,protected_spring,1,1,NGA,SPRING: PROTECTED SPRING,1.0
+water,spring river,Other non-improved,Other,other_unimproved,5,1,MNG,"Spring, river",0.7142857142857143
+water,spring river,Surface water,River,surface_water,2,1,MNG,"Spring, river",0.2857142857142857
+water,spring river etc,Surface water,,surface_water,3,1,KHM,"Spring, river, etc.",1.0
+water,spring river stream lake pond,Surface water,,surface_water,1,1,KHM,"spring, river, stream, lake, pond",1.0
+water,spring river stream lake/pond,Surface water,,surface_water,1,1,KHM,"Spring, river, stream, lake/pond",1.0
+water,spring river stream rain,Surface water,,surface_water,1,1,KHM,"Spring, river, stream, rain",1.0
+water,spring un protected,Ground water,Unprotected spring,unprotected_spring,1,1,TZA,Spring (un-protected),1.0
+water,spring unprotected,Ground water,Unprotected spring,unprotected_spring,7,6,AFG;BGD;GHA;IND;MOZ;TZA,Spring - Unprotected,1.0
+water,spring unprotected spring,Ground water,Unprotected spring,unprotected_spring,1,1,NGA,SPRING: UNPROTECTED SPRING,1.0
+water,spring water,Ground water,All springs,,8,3,IND;KEN;NPL,Spring water,1.0
+water,spring water/mineral water,Ground water,All springs,,1,1,MNG,Spring water/mineral water,1.0
+water,spring well or kariz protected,Ground water,Protected spring,protected_spring,1,1,AFG,"Spring, well or kariz - protected",0.5
+water,spring well or kariz protected,Ground water,Protected wells or springs,,1,1,AFG,"Spring, well or kariz - protected",0.5
+water,spring well or kariz unprotected,Ground water,Unprotected spring,unprotected_spring,1,1,AFG,"Spring, well or kariz - unprotected",0.5
+water,spring well or kariz unprotected,Ground water,Unprotected wells or springs,,1,1,AFG,"Spring, well or kariz - unprotected",0.5
+water,spring/charha/jhiri,Ground water,All springs,,1,1,BGD,Spring/Charha/Jhiri,1.0
+water,spring/in the river/pond/lake/dam,Surface water,,surface_water,1,1,TZA,SPRING / IN THE RIVER / POND/LAKE/ DAM.,1.0
+water,spring/kuwa,Ground water,All springs,,1,1,NPL,Spring/Kuwa,1.0
+water,spring/rain water,Ground water,All springs,,1,1,GHA,Spring/rain water,1.0
+water,sprong/kuwa,Ground water,All springs,,1,1,NPL,sprong/kuwa,1.0
+water,standpipe,Tap water,"Public tap, standpipe",public_tap_standpipe,1,1,MOZ,Standpipe,1.0
+water,standpipe in house,Tap water,Piped on premises,,1,1,GHA,Standpipe in House,1.0
+water,standpipe outside house,Tap water,"Public tap, standpipe",public_tap_standpipe,1,1,GHA,Standpipe outside house,1.0
+water,stone tap dhara is kind of spring,Other improved sources,Other,other_improved,2,1,NPL,Stone tap (Dhara) {is  kind of spring},1.0
+water,stone tap/dhara,Other improved sources,Other,other_improved,2,1,NPL,stone tap/dhara,1.0
+water,storm water/rain or snow water,Rainwater,Covered cistern/tank,rainwater_collection,1,1,MNG,storm water/rain or snow water,1.0
+water,stream,Surface water,Stream,surface_water,5,5,AFG;KEN;MOZ;NGA;NPL,Stream,1.0
+water,stream pond river,Surface water,,surface_water,1,1,NGA,"Stream, pond, river",1.0
+water,stream river,Surface water,Stream,surface_water,1,1,UGA,Stream river,1.0
+water,stream river pond,Surface water,,surface_water,1,1,NGA,"Stream, river, pond",1.0
+water,stream water,Surface water,Stream,surface_water,1,1,NPL,Stream water,1.0
+water,stream/lake/river,Surface water,,surface_water,1,1,GHA,Stream/Lake/River,1.0
+water,stream/river,Surface water,Stream,surface_water,4,1,KEN,Stream/River,0.8
+water,stream/river,Surface water,River,surface_water,1,1,KEN,Stream/River,0.2
+water,subsidized water vending station,Other non-improved,Other,other_unimproved,1,1,TZA,SUBSIDIZED WATER VENDING STATION,1.0
+water,sumur bor/pompa borehol/pump,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,IDN,sumur bor/pompa (borehol /pump),1.0
+water,sumur gali tdk terlindungi unprotected dug well,Ground water,Unprotected well,unprotected_dug_well,1,1,IDN,sumur gali tdk terlindungi (unprotected dug well),1.0
+water,sumur gali terlindungi protected dug well,Ground water,Protected well,protected_dug_well,1,1,IDN,sumur gali terlindungi (protected dug well),1.0
+water,supply water,Tap water,,,3,1,BGD,Supply water,0.75
+water,supply water,Tap water,Other,piped_other,1,1,BGD,Supply water,0.25
+water,supply water pipe/tap,Tap water,Other,piped_other,1,1,BGD,Supply water (Pipe/tap),1.0
+water,supply water pipeline,Tap water,Other,piped_other,1,1,BGD,Supply water (Pipeline),1.0
+water,supply water/tap water,Tap water,,,2,1,BGD,Supply water/tap water,1.0
+water,surface sources,Surface water,,surface_water,1,1,ZMB,Surface Sources,1.0
+water,surface water,Surface water,,surface_water,82,15,AFG;BGD;ETH;GHA;IND;KEN;KHM;MNG;MOZ;NGA;NPL;PAK;TZA;UGA;ZMB,Surface water,1.0
+water,surface water air permukaan,Surface water,,surface_water,6,1,IDN,surface water (air permukaan),1.0
+water,surface water air sungai/danau/irigasi,Surface water,,surface_water,1,1,IDN,Surface water (Air sungai/danau/irigasi),1.0
+water,surface water e g river pool,Surface water,,surface_water,1,1,NGA,"Surface water (e.g. river, pool)",1.0
+water,surface water iver stream dam etc,Surface water,,surface_water,1,1,NGA,"Surface water(iver, stream,dam etc)",1.0
+water,surface water like a river dam lake pond stream canal or irrigation channel,Surface water,,surface_water,14,8,ETH;GHA;KEN;MOZ;NGA;TZA;UGA;ZMB,"Surface water, like a river, dam, lake, pond, stream, canal or irrigation channel",1.0
+water,surface water other,Surface water,Other,surface_water,2,1,IND,surface water-other,1.0
+water,surface water pond canal irrigation channel,Surface water,Pond,surface_water,1,1,GHA,"Surface water (pond, canal,irrigation channel)",1.0
+water,surface water pond/river/canal,Surface water,River,surface_water,1,1,BGD,Surface water (Pond/River/Canal),1.0
+water,surface water pond/river/stream,Surface water,,surface_water,6,6,ETH;GHA;KEN;MOZ;UGA;ZMB,Surface water (pond/river/stream),1.0
+water,surface water river dam lake pond stream canal irrigation channel,Surface water,,surface_water,3,3,MNG;NGA;PAK,"surface water (river, dam, lake, pond, stream, canal, irrigation channel)",1.0
+water,surface water river dam lake pond stream canal irrigation channels,Surface water,,surface_water,3,1,TZA,"Surface Water (River, Dam, Lake, Pond,  Stream, Canal, Irrigation Channels)",1.0
+water,surface water river lake channel,Surface water,River,surface_water,1,1,AFG,"surface water, river, lake, channel",1.0
+water,surface water river lake etc,Surface water,,surface_water,1,1,GHA,"surface water (river, lake, etc)",1.0
+water,surface water river stream dam etc,Surface water,,surface_water,1,1,NGA,"Surface water(river, stream,dam etc)",1.0
+water,surface water river stream dam lake,Surface water,,surface_water,2,1,KHM,"Surface water (river, stream, dam, lake)",0.6666666666666666
+water,surface water river stream dam lake,Surface water,River,surface_water,1,1,GHA,"Surface water (river,stream,dam, lake)",0.3333333333333333
+water,surface water river stream dam lake pond canal irriga,Surface water,,surface_water,3,1,NGA,"surface water (river, stream, dam, lake, pond, canal, irriga",1.0
+water,surface water river stream dam lake pond canal irrigation channel,Surface water,,surface_water,4,4,BGD;ETH;GHA;NGA,"Surface water (river, stream, dam, lake, pond, canal, irrigation channel)",1.0
+water,surface water river stream dam lake pond stream canal and irrigeation channels,Surface water,,surface_water,4,1,KHM,"Surface water (river, stream, dam, lakes, ponds, streams, canals, and irrigeation channels)",1.0
+water,surface water river stream irrigation channel,Surface water,,surface_water,1,1,AFG,"Surface water (river, stream, irrigation channel....)",1.0
+water,surface water river stream pond damn canal,Surface water,,surface_water,2,1,NGA,"SURFACE WATER (RIVER,STREAM, POND, DAMN,CANAL)",1.0
+water,surface water river/dam/lake/pond/canal,Surface water,,surface_water,2,2,IND;PAK,Surface water (river/dam/lake/pond/canal),1.0
+water,surface water river/dam/lake/pond/stream/canal,Surface water,,surface_water,1,1,TZA,Surface water (river / dam / lake / pond / stream / canal),1.0
+water,surface water river/dam/lake/pond/stream/canal 81,Surface water,,surface_water,1,1,KEN,SURFACE WATER (RIVER/DAM/LAKE/POND/STREAM/CANAL) 81,1.0
+water,surface water river/dam/lake/pond/stream/canal/irrigation c,Surface water,,surface_water,3,2,GHA;KEN,Surface water (river/dam/lake/pond/stream/canal/irrigation c,1.0
+water,surface water river/dam/lake/pond/stream/canal/irrigation channel,Surface water,,surface_water,1,1,KEN,Surface Water (River/Dam/Lake/Pond/Stream/Canal/Irrigation Channel),1.0
+water,surface water stream dam lake,Surface water,,surface_water,1,1,MNG,"surface water (stream , dam , lake)",1.0
+water,surface water stream/river/irrigation,Surface water,,surface_water,1,1,AFG,Surface water (stream/river/irrigation),1.0
+water,surface water tank/pond,Surface water,Pond,surface_water,4,1,IND,Surface water: tank/pond,1.0
+water,surface water used for the estimates,Surface water,,surface_water,1,1,AFG,Surface water used for the estimates,1.0
+water,surface water water tank/pond,Surface water,Pond,surface_water,1,1,IND,surface water water-tank/pond,1.0
+water,surface water/river dam lake pond stream canal irrigation channel,Surface water,,surface_water,1,1,NPL,"Surface water /river, dam, lake, pond, stream, canal, irrigation channel)",1.0
+water,surface well,Ground water,Traditional wells,,2,1,BGD,Surface well,1.0
+water,surface well/other well,Ground water,Traditional wells,,2,1,BGD,Surface well/Other well,1.0
+water,system,DK/missing,,dk_missing,1,1,AFG,System,1.0
+water,tank or tanker truck,Other improved sources,Tanker truck provided,tanker_truck,1,1,AFG,Tank or tanker truck,1.0
+water,tank pond lake,Surface water,Pond,surface_water,1,1,IND,"Tank, pond, lake",1.0
+water,tank pond reserved for drinking,Surface water,Pond,surface_water,1,1,IND,"Tank, Pond reserved for drinking",1.0
+water,tank/pond for drinking water,Surface water,Pond,surface_water,1,1,IND,Tank/Pond (for drinking water),1.0
+water,tank/pond other,Surface water,Other,surface_water,1,1,IND,Tank/Pond (other),1.0
+water,tank/pond reserved for drinking,Surface water,Pond,surface_water,1,1,IND,tank/pond reserved for drinking,1.0
+water,tank/pond/lake,Surface water,Pond,surface_water,1,1,IND,Tank/pond/lake,1.0
+water,tanker,Other improved sources,Tanker truck provided,tanker_truck,3,2,IDN;IND,Tanker,1.0
+water,tanker supplied/vendor provided,Other improved sources,Tanker truck provided,tanker_truck,1,1,GHA,Tanker supplied/Vendor provided,1.0
+water,tanker supply,Other improved sources,Tanker truck provided,tanker_truck,1,1,GHA,Tanker supply,1.0
+water,tanker supply vendor provided,Other improved sources,Tanker truck provided,tanker_truck,1,1,GHA,"Tanker supply, vendor provided",1.0
+water,tanker supply/vendor provided,Other improved sources,Tanker truck provided,tanker_truck,3,1,GHA,Tanker supply/vendor provided,1.0
+water,tanker truck,Other improved sources,Tanker truck provided,tanker_truck,154,16,AFG;BGD;ETH;GHA;IDN;IND;KEN;KHM;MNG;MOZ;NGA;NPL;PAK;TZA;UGA;ZMB,Tanker truck,1.0
+water,tanker truck 61,Other improved sources,Tanker truck provided,tanker_truck,1,1,KEN,TANKER TRUCK 61,1.0
+water,tanker truck lake,Other improved sources,Tanker truck provided,tanker_truck,1,1,KHM,Tanker truck lake,1.0
+water,tanker truck or vendor,Other improved sources,Tanker truck provided,tanker_truck,1,1,NGA,"Tanker, truck, or vendor",1.0
+water,tanker truck other vendor,Other improved sources,Tanker truck provided,tanker_truck,1,1,NGA,"Tanker truck, other vendor",1.0
+water,tanker truck private,Other improved sources,Other,other_improved,3,1,IND,tanker truck:private,1.0
+water,tanker truck provided,Other improved sources,Tanker truck provided,tanker_truck,8,5,MNG;NGA;NPL;PAK;UGA,Tanker truck provided,1.0
+water,tanker truck provided water,Other improved sources,Tanker truck provided,tanker_truck,1,1,NGA,Tanker truck provided water,1.0
+water,tanker truck public,Other improved sources,Tanker truck provided,tanker_truck,3,1,IND,tanker truck:public,1.0
+water,tanker truck public water kiosk,Other improved sources,Other,other_improved,1,1,MNG,tanker truck: public water kiosk,1.0
+water,tanker truck vender or otherwise bought,Other improved sources,Tanker truck provided,tanker_truck,1,1,KHM,"Tanker truck, vender or otherwise bought",1.0
+water,tanker truck vendor,Other improved sources,Tanker truck provided,tanker_truck,15,11,GHA;IND;KEN;KHM;MNG;NGA;NPL;PAK;TZA;UGA;ZMB,"Tanker-truck, vendor",1.0
+water,tanker truck vendor or otherwise bought,Other improved sources,Tanker truck provided,tanker_truck,4,1,KHM,"Tanker truck, vendor or otherwise bought",1.0
+water,tanker truck water fetcher,Other improved sources,Tanker truck provided,tanker_truck,1,1,PAK,"Tanker truck, water fetcher",1.0
+water,tanker truck water truck,Other improved sources,Other,other_improved,1,1,MNG,tanker truck: water truck,1.0
+water,tanker truck/bourse,Other improved sources,Tanker truck provided,tanker_truck,1,1,TZA,Tanker truck/Bourse,1.0
+water,tanker truck/cart with small tank,Other improved sources,Tanker truck provided,tanker_truck,5,5,AFG;ETH;KHM;PAK;ZMB,Tanker truck/cart with small tank,1.0
+water,tanker truck/cart with small tank/drum,Other improved sources,Cart with small tank/drum,cart_small_tank,1,1,NGA,Tanker truck/Cart with small tank/drum,0.5
+water,tanker truck/cart with small tank/drum,Other improved sources,Tanker truck provided,tanker_truck,1,1,UGA,Tanker truck/cart with small tank/drum,0.5
+water,tanker truck/lorry,Other improved sources,Tanker truck provided,tanker_truck,1,1,GHA,tanker-truck/lorry,1.0
+water,tanker truck/vendor,Other improved sources,Tanker truck provided,tanker_truck,2,2,KEN;NPL,Tanker truck/vendor,1.0
+water,tanker truck/water bearer,Other improved sources,Tanker truck provided,tanker_truck,1,1,PAK,Tanker truck/water bearer,1.0
+water,tanker truck/water vendor,Other improved sources,Tanker truck provided,tanker_truck,2,2,KHM;NGA,Tanker truck/ water vendor,1.0
+water,tanker trucks,Other improved sources,Tanker truck provided,tanker_truck,1,1,MNG,Tanker trucks,1.0
+water,tanker trucks/drum carrier/water tanks,Other improved sources,Tanker truck provided,tanker_truck,1,1,BGD,Tanker trucks/Drum Carrier/Water Tanks,1.0
+water,tanker vendor,Other improved sources,Cart with small tank/drum,cart_small_tank,1,1,NGA,Tanker vendor,0.5
+water,tanker vendor,Other improved sources,Tanker truck provided,tanker_truck,1,1,PAK,"Tanker, vendor",0.5
+water,tanker/bought,Other improved sources,Tanker truck provided,tanker_truck,1,1,KHM,Tanker/Bought,1.0
+water,tanker/truck,Other improved sources,Tanker truck provided,tanker_truck,3,2,GHA;IND,Tanker/truck,1.0
+water,tanker/truck or vendor,Other improved sources,Tanker truck provided,tanker_truck,2,1,PAK,Tanker/ Truck or Vendor,1.0
+water,tanker/truck/vendor,Other improved sources,Tanker truck provided,tanker_truck,5,3,KEN;NGA;ZMB,Tanker/truck/vendor,1.0
+water,tanker/truck/water bearer,Other improved sources,Tanker truck provided,tanker_truck,3,1,PAK,tanker/truck/water bearer,1.0
+water,tanker/trucks or vendor,Other improved sources,Tanker truck provided,tanker_truck,1,1,PAK,tanker/trucks or vendor,1.0
+water,tanker/vendor,Other improved sources,Tanker truck provided,tanker_truck,1,1,GHA,Tanker/ vendor,1.0
+water,tanker/water barier,Other improved sources,Tanker truck provided,tanker_truck,1,1,PAK,tanker/water barier,1.0
+water,tankers/truck/vendor,Other improved sources,Tanker truck provided,tanker_truck,3,1,KEN,Tankers/Truck/Vendor,1.0
+water,tanques camioes/carregada em tambores,Other improved sources,Tanker truck provided,tanker_truck,1,1,MOZ,Tanques camiões/carregada em tambores,1.0
+water,tap,Tap water,,,31,5,BGD;ETH;IND;NPL;PAK,Tap,0.8857142857142857
+water,tap,Tap water,Other,piped_other,4,1,BGD,Tap,0.11428571428571428
+water,tap boreholes protected well and spring,Other improved sources,Other,other_improved,1,1,UGA,"Tap, boreholes, protected wells and springs",0.5
+water,tap boreholes protected well and spring,Other improved sources,,,1,1,UGA,"Tap, boreholes, protected wells and springs",0.5
+water,tap connections,Tap water,Piped on premises,,1,1,IND,Tap connections,1.0
+water,tap exclusively for household,Tap water,Piped on premises,,1,1,IND,Tap exclusively for household,1.0
+water,tap in compound private,Tap water,Piped water to yard/plot,piped_to_yard_plot,2,1,ETH,"Tap in compound, private",1.0
+water,tap in compound shared,Other improved sources,Other,other_improved,1,1,ETH,"Tap in compound, shared",0.5
+water,tap in compound shared,Tap water,Other,piped_other,1,1,ETH,"Tap in compound, shared",0.5
+water,tap in home courtyard,Tap water,Piped on premises,,1,1,PAK,"Tap (in home, courtyard)",1.0
+water,tap in house,Tap water,Piped on premises,,4,1,PAK,Tap in house,1.0
+water,tap inside,Tap water,Piped water into dwelling,piped_into_dwelling,2,2,IND;PAK,Tap inside,1.0
+water,tap inside house,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,ETH,Tap inside house,1.0
+water,tap inside the house,Tap water,Piped water into dwelling,piped_into_dwelling,3,1,ETH,Tap inside the house,1.0
+water,tap meter,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,IDN,tap meter,1.0
+water,tap or pipe water in the yard,Tap water,Piped water to yard/plot,piped_to_yard_plot,1,1,BGD,Tap or pipe water in the yard,1.0
+water,tap or pipe water inside the house,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,BGD,Tap or pipe water inside the house,1.0
+water,tap outside,Tap water,"Public tap, standpipe",public_tap_standpipe,1,1,PAK,Tap outside,1.0
+water,tap outside compound,Tap water,"Public tap, standpipe",public_tap_standpipe,1,1,ETH,Tap outside compound,1.0
+water,tap outside compound private,Tap water,"Public tap, standpipe",public_tap_standpipe,1,1,ETH,"Tap outside compound, private",1.0
+water,tap outside compound public,Tap water,Other,piped_other,1,1,ETH,"Tap outside compound, public",1.0
+water,tap outside house,Tap water,"Public tap, standpipe",public_tap_standpipe,4,1,PAK,Tap outside house,1.0
+water,tap outside premises,Tap water,"Public tap, standpipe",public_tap_standpipe,1,1,IND,Tap - outside premises,1.0
+water,tap outside the home,Tap water,"Public tap, standpipe",public_tap_standpipe,1,1,PAK,Tap (outside the home),1.0
+water,tap retail,Tap water,Other,piped_other,1,1,IDN,tap retail,1.0
+water,tap retail air ledeng eceran/membeli,Tap water,Other,piped_other,1,1,IDN,tap retail (Air ledeng eceran/ membeli),1.0
+water,tap shared/public,Tap water,"Public tap, standpipe",public_tap_standpipe,1,1,IND,Tap shared/public,1.0
+water,tap water,Tap water,,,7,4,BGD;IDN;IND;PAK,Tap water,0.875
+water,tap water,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,IDN,Tap water,0.125
+water,tap water inside dwelling,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,BGD,Tap water inside dwelling,1.0
+water,tap water leding,Tap water,Piped water into dwelling,piped_into_dwelling,4,1,IDN,Tap water (Leding),1.0
+water,tap water outside dwelling/public,Tap water,Piped water to yard/plot,piped_to_yard_plot,1,1,BGD,Tap water outside dwelling/public,1.0
+water,tap within premises,Tap water,Piped on premises,,1,1,IND,Tap - within premises,1.0
+water,tap/pipe inside house,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,NGA,Tap/pipe inside house,1.0
+water,tap/pipe outside house,Tap water,"Public tap, standpipe",public_tap_standpipe,1,1,NGA,Tap/pipe outside house,1.0
+water,tap/pipe supply,Tap water,Other,piped_other,1,1,BGD,Tap/Pipe (Supply),1.0
+water,tap/piped supply,Tap water,Other,piped_other,3,1,BGD,Tap/piped (supply),1.0
+water,tap/piped water,Tap water,,,2,2,NPL;UGA,Tap/piped water,0.6666666666666666
+water,tap/piped water,Tap water,Other,piped_other,1,1,UGA,Tap/Piped Water,0.3333333333333333
+water,tap/piped water in residence,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,MNG,tap/piped water in residence,1.0
+water,tap/piped water outside premises,Tap water,Other,piped_other,1,1,NPL,Tap/piped water (outside premises),1.0
+water,tap/piped water within premises,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,NPL,Tap/piped water (within premises),1.0
+water,terminal air water terminal,Other improved sources,Other,other_improved,1,1,IDN,terminal air (water terminal),1.0
+water,terrestrial well/pump,Ground water,"Tubewell, borehole",borehole_tubewell,2,1,IDN,Terrestrial well/pump,1.0
+water,torneira dentro de casa,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,MOZ,Torneira dentro de casa,1.0
+water,torneira na casa do vizinho,Tap water,Other,piped_other,1,1,MOZ,Torneira na casa do vizinho,1.0
+water,torneira no quintal,Tap water,Piped water to yard/plot,piped_to_yard_plot,1,1,MOZ,Torneira no quintal,1.0
+water,torneira publia ou fontanario,Tap water,"Public tap, standpipe",public_tap_standpipe,1,1,MOZ,Torneira publia ou fontanario,1.0
+water,torneira publica/fontanario,Tap water,"Public tap, standpipe",public_tap_standpipe,1,1,MOZ,Torneira pública/fontanário,1.0
+water,tranker truck,Other improved sources,Tanker truck provided,tanker_truck,1,1,AFG,Tranker truck,1.0
+water,transportation distribution,Other improved sources,Tanker truck provided,tanker_truck,8,1,MNG,Transportation distribution,1.0
+water,trasported water,Other improved sources,Tanker truck provided,tanker_truck,1,1,MNG,trasported water,1.0
+water,truck,Other improved sources,Tanker truck provided,tanker_truck,1,1,IND,Truck,1.0
+water,truck or cart,Other improved sources,Other,other_improved,1,1,KHM,truck or cart,1.0
+water,truck pipe water,Tap water,Other,piped_other,1,1,IDN,Truck pipe water,1.0
+water,truck vendor,Other improved sources,Tanker truck provided,tanker_truck,1,1,GHA,"Truck, vendor",1.0
+water,tube pipe well,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,KHM,Tube pipe well,1.0
+water,tube well,Ground water,"Tubewell, borehole",borehole_tubewell,31,4,BGD;IND;KHM;NPL,Tube well,0.96875
+water,tube well,Ground water,Protected well,protected_dug_well,1,1,BGD,Tube well,0.03125
+water,tube well borehole,Ground water,"Tubewell, borehole",borehole_tubewell,8,5,BGD;GHA;KHM;NGA;NPL,"Tube well, Borehole",1.0
+water,tube well or bore hole,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,TZA,Tube well or bore hole,1.0
+water,tube well or bore well,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,IND,Tube well or bore well,1.0
+water,tube well or borehole,Ground water,"Tubewell, borehole",borehole_tubewell,66,14,AFG;BGD;ETH;GHA;IND;KEN;KHM;MOZ;NGA;NPL;PAK;TZA;UGA;ZMB,Tube well or borehole,1.0
+water,tube well or borehole 21,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,KEN,TUBE WELL OR BOREHOLE 21,1.0
+water,tube well or borehole and hand pump,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,PAK,Tube well or borehole & Hand pump,1.0
+water,tube well or borehole or suction pump,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,PAK,Tube well or borehole or suction pump,1.0
+water,tube well or borehole with manual pump,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,MOZ,tube well or borehole (with manual pump),1.0
+water,tube well or motorized bore hole outside house,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,PAK,Tube well or motorized bore-hole outside house,1.0
+water,tube well/bore hole,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,AFG,Tube-well/bore-hole,1.0
+water,tube well/borehole,Ground water,"Tubewell, borehole",borehole_tubewell,7,2,IND;NGA,tube well/borehole,1.0
+water,tube well/borehole community,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,KEN,Tube Well/Borehole(Community),1.0
+water,tube well/borehole owned,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,KEN,Tube Well/Borehole(Owned),1.0
+water,tube well/borehole pompa,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,IDN,Tube well/borehole (Pompa),1.0
+water,tube well/deep tub,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,BGD,Tube well/deep tub,1.0
+water,tube well/handpump,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,IND,Tube well/handpump,1.0
+water,tube well/handpump inside premises,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,IND,Tube well/handpump - inside premises,1.0
+water,tube well/handpump outside premises,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,IND,Tube well/handpump - outside premises,1.0
+water,tube well/motorized pump,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,PAK,tube well/motorized pump,1.0
+water,tube/pipe public well or borehole,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,KHM,Tube/pipe public well or borehole,1.0
+water,tube/piped well,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,KHM,Tube/piped well,1.0
+water,tube/piped well or borehole,Ground water,"Tubewell, borehole",borehole_tubewell,5,1,KHM,Tube/piped well or borehole,1.0
+water,tube/piped well or borehole in yard/plot,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,KHM,Tube/piped well or borehole in yard/plot,1.0
+water,tube/pipewell,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,KHM,tube/pipewell,1.0
+water,tube/well/borehole with pump,Ground water,"Tubewell, borehole",borehole_tubewell,4,1,KEN,Tube/well/borehole with pump,1.0
+water,tubed piped well,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,KHM,"Tubed, Piped Well",1.0
+water,tubed/piped or borehole,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,KHM,tubed/piped or borehole,1.0
+water,tubed/piped well,Ground water,"Tubewell, borehole",borehole_tubewell,3,1,KHM,Tubed/piped well,1.0
+water,tubed/piped well or borehold,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,KHM,Tubed/Piped Well or borehold,1.0
+water,tubed/piped well or borehole,Ground water,"Tubewell, borehole",borehole_tubewell,6,1,KHM,Tubed/piped well or borehole,1.0
+water,tubed/piped wellor borehole,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,KHM,Tubed/piped wellor borehole,1.0
+water,tubewell,Ground water,"Tubewell, borehole",borehole_tubewell,20,5,BGD;IDN;IND;KHM;NPL,Tubewell,1.0
+water,tubewell borehole,Ground water,"Tubewell, borehole",borehole_tubewell,27,12,AFG;GHA;IDN;IND;KEN;KHM;MNG;NGA;NPL;PAK;TZA;UGA,"Tubewell, borehole",1.0
+water,tubewell deep,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,BGD,Tubewell (deep),1.0
+water,tubewell deep shallow,Ground water,"Tubewell, borehole",borehole_tubewell,3,1,BGD,"Tubewell (deep, shallow)",1.0
+water,tubewell deep/shallow/submersible,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,BGD,Tubewell (Deep/Shallow/Submersible),1.0
+water,tubewell dug well borehole,Ground water,All wells,,1,1,KEN,"Tubewell, dug well, borehole",1.0
+water,tubewell in yard/plot,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,NPL,tubewell in yard/plot,1.0
+water,tubewell or borehole,Ground water,"Tubewell, borehole",borehole_tubewell,21,13,AFG;BGD;ETH;GHA;IND;KEN;KHM;MOZ;NGA;NPL;TZA;UGA;ZMB,Tubewell or borehole,1.0
+water,tubewell shallow,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,BGD,Tubewell (shallow),1.0
+water,tubewell with motor/handpump,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,IND,Tubewell with motor/handpump,1.0
+water,tubewell with pump,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,AFG,Tubewell with pump,1.0
+water,tubewell/bore hole,Ground water,"Tubewell, borehole",borehole_tubewell,5,2,GHA;UGA,Tubewell/bore hole,1.0
+water,tubewell/borehole,Ground water,"Tubewell, borehole",borehole_tubewell,18,8,BGD;ETH;GHA;MOZ;NGA;TZA;UGA;ZMB,Tubewell/borehole,1.0
+water,tubewell/borehole and pump,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,NGA,Tubewell/borehole (&pump),1.0
+water,tubewell/borehole protected well,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,MNG,Tubewell/borehole protected well,1.0
+water,tubewell/borehole unprotected well,Other non-improved,Other,other_unimproved,1,1,MNG,Tubewell/borehole unprotected well,1.0
+water,tubewell/borehole with pump,Ground water,"Tubewell, borehole",borehole_tubewell,3,2,KEN;MNG,tubewell/borehole with pump,1.0
+water,tubewell/borehole/handpump,Ground water,"Tubewell, borehole",borehole_tubewell,2,2,IND;NGA,Tubewell/borehole/handpump,1.0
+water,tubewell/hand pump,Ground water,"Tubewell, borehole",borehole_tubewell,2,1,NPL,Tubewell/hand pump,1.0
+water,tubewell/handpump,Ground water,"Tubewell, borehole",borehole_tubewell,6,3,IND;NGA;NPL,Tubewell/handpump,1.0
+water,tubewell/handpump/with platform,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,NPL,Tubewell/handpump/with platform,1.0
+water,tubewell/handpump/without platform,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,NPL,Tubewell/handpump/without platform,1.0
+water,tubewell/tap/ringwell,Other improved sources,,,2,1,BGD,Tubewell/Tap/Ringwell,1.0
+water,uknown,Other non-improved,Other,other_unimproved,1,1,GHA,Uknown,1.0
+water,uncovered well/kuwa,Ground water,Unprotected well,unprotected_dug_well,2,1,NPL,Uncovered well/kuwa,1.0
+water,unimproved,Other non-improved,Other,other_unimproved,2,1,UGA,Unimproved,1.0
+water,unimproved hand dug well no cover,Ground water,Unprotected well,unprotected_dug_well,1,1,KHM,unimproved hand dug well (no cover),1.0
+water,unimproved hand dug well simple hole and lining,Ground water,Unprotected well,unprotected_dug_well,1,1,KHM,unimproved hand dug well (simple  hole and lining),1.0
+water,unimproved rainwater collection,Rainwater,Uncovered cistern/tank,rainwater_collection,3,1,KHM,Unimproved rainwater collection,1.0
+water,unimproved sources,Other non-improved,Other,other_unimproved,2,2,UGA;ZMB,Unimproved sources,1.0
+water,unknown,DK/missing,,dk_missing,4,4,BGD;KEN;NGA;UGA,Unknown,0.5714285714285714
+water,unknown,Other non-improved,Other,other_unimproved,3,3,BGD;MNG;TZA,Unknown,0.42857142857142855
+water,unoprotected dug well,Ground water,Unprotected well,unprotected_dug_well,1,1,KHM,Unoprotected dug well,1.0
+water,unoprotected well,Ground water,Unprotected well,unprotected_dug_well,1,1,KHM,Unoprotected well,1.0
+water,unpro tected spring,Ground water,Unprotected spring,unprotected_spring,1,1,ZMB,Unpro- tected Spring,1.0
+water,unpro tected well,Ground water,Unprotected well,unprotected_dug_well,1,1,ZMB,Unpro- tected Well,1.0
+water,unprotec traditional hand dug well,Ground water,Unprotected well,unprotected_dug_well,1,1,NGA,Unprotec traditional hand dug wells,1.0
+water,unprotected borehole,Other non-improved,Other,other_unimproved,1,1,ZMB,Unprotected borehole,1.0
+water,unprotected dug well,Ground water,Unprotected well,unprotected_dug_well,81,15,AFG;ETH;GHA;IDN;IND;KEN;KHM;MNG;MOZ;NGA;NPL;PAK;TZA;UGA;ZMB,Unprotected dug well,1.0
+water,unprotected dug well community,Ground water,Unprotected well,unprotected_dug_well,1,1,TZA,Unprotected dug well - Community,1.0
+water,unprotected dug well open,Ground water,Unprotected well,unprotected_dug_well,6,6,ETH;GHA;KEN;MOZ;UGA;ZMB,Unprotected dug well (open),1.0
+water,unprotected dug well or spring,Ground water,Unprotected wells or springs,,8,7,ETH;GHA;IND;KEN;NPL;PAK;ZMB,Unprotected dug well or spring,0.8888888888888888
+water,unprotected dug well or spring,Ground water,Unprotected well,unprotected_dug_well,1,1,BGD,Unprotected dug well or spring,0.1111111111111111
+water,unprotected dug well or spring or pond,Ground water,Unprotected wells or springs,,1,1,PAK,Unprotected dug well or spring or pond,1.0
+water,unprotected dug well private,Ground water,Unprotected well,unprotected_dug_well,1,1,TZA,Unprotected dug well - Private,1.0
+water,unprotected dug well sumur gali tak terlindung,Ground water,Unprotected well,unprotected_dug_well,1,1,IDN,Unprotected dug wells (Sumur gali tak terlindung),1.0
+water,unprotected dug well/spring,Ground water,Unprotected well,unprotected_dug_well,3,1,KEN,Unprotected dug well/springs,0.6
+water,unprotected dug well/spring,Ground water,Unprotected wells or springs,,2,2,KEN;UGA,Unprotected dug wells/springs,0.4
+water,unprotected dug well/spring/river/stream/lake/pond,Other non-improved,Other,other_unimproved,1,1,MNG,Unprotected dug well/ spring/ river/ stream / lake/ pond,1.0
+water,unprotected dug well/unprotected spring,Ground water,Unprotected wells or springs,,1,1,KEN,unprotected dug well/unprotected spring,1.0
+water,unprotected hand dug well,Ground water,Unprotected well,unprotected_dug_well,1,1,ETH,Unprotected hand-dug well,1.0
+water,unprotected public well,Ground water,Unprotected well,unprotected_dug_well,2,2,MOZ;NPL,Unprotected public well,1.0
+water,unprotected public well/spring,Ground water,Unprotected well,unprotected_dug_well,1,1,UGA,Unprotected public well/spring,1.0
+water,unprotected soring,Ground water,Unprotected spring,unprotected_spring,3,2,AFG;MNG,unprotected soring,1.0
+water,unprotected source well/spring,Ground water,Unprotected well,unprotected_dug_well,1,1,UGA,Unprotected Source (well/spring),1.0
+water,unprotected spring,Ground water,Unprotected spring,unprotected_spring,212,16,AFG;BGD;ETH;GHA;IDN;IND;KEN;KHM;MNG;MOZ;NGA;NPL;PAK;TZA;UGA;ZMB,Unprotected spring,1.0
+water,unprotected spring 42,Ground water,Unprotected spring,unprotected_spring,1,1,KEN,UNPROTECTED SPRING 42,1.0
+water,unprotected spring inside and outside dwelling,Ground water,Unprotected spring,unprotected_spring,2,1,PAK,Unprotected spring (inside and outside dwelling),1.0
+water,unprotected spring mata air tak terlindung,Ground water,Unprotected spring,unprotected_spring,1,1,IDN,Unprotected springs (Mata air tak terlindung),1.0
+water,unprotected spring mata tak terlindung,Ground water,Unprotected spring,unprotected_spring,1,1,IDN,Unprotected spring (mata tak terlindung),1.0
+water,unprotected spring open,Ground water,Unprotected spring,unprotected_spring,6,6,ETH;GHA;KEN;MOZ;UGA;ZMB,Unprotected spring (open),1.0
+water,unprotected spring well and kariz,Ground water,Unprotected well,unprotected_dug_well,1,1,AFG,Unprotected springs wells and kariz,1.0
+water,unprotected srpings,Ground water,Unprotected spring,unprotected_spring,1,1,AFG,unprotected srpings,1.0
+water,unprotected tubewell/borehole,Other non-improved,Other,other_unimproved,1,1,MNG,Unprotected tubewell/borehole,1.0
+water,unprotected well,Ground water,Unprotected well,unprotected_dug_well,176,16,AFG;BGD;ETH;GHA;IDN;IND;KEN;KHM;MNG;MOZ;NGA;NPL;PAK;TZA;UGA;ZMB,Unprotected well,1.0
+water,unprotected well 32,Ground water,Unprotected well,unprotected_dug_well,1,1,KEN,UNPROTECTED WELL 32,1.0
+water,unprotected well inside,Ground water,Unprotected well,unprotected_dug_well,1,1,PAK,Unprotected well inside,1.0
+water,unprotected well or rainwater,Ground water,Unprotected well,unprotected_dug_well,1,1,NGA,Unprotected well or rainwater,1.0
+water,unprotected well or spring,Ground water,Unprotected wells or springs,,3,1,ETH,Unprotected Well or Spring,1.0
+water,unprotected well outside,Ground water,Unprotected well,unprotected_dug_well,1,1,PAK,Unprotected well outside,1.0
+water,unprotected well spring or rain,Ground water,Unprotected wells or springs,,1,1,NGA,"Unprotected well, spring or rain",1.0
+water,unprotected well sumur tak terlindung,Ground water,Unprotected well,unprotected_dug_well,5,1,IDN,Unprotected wells (Sumur Tak Terlindung),1.0
+water,unprotected well with pump,Ground water,Unprotected well,unprotected_dug_well,1,1,TZA,UNPROTECTED WELL WITH PUMP,1.0
+water,unprotected well without pump,Ground water,Unprotected well,unprotected_dug_well,1,1,TZA,UNPROTECTED WELL WITHOUT PUMP,1.0
+water,unprotected well/kariaz,Ground water,Unprotected well,unprotected_dug_well,1,1,AFG,Unprotected well/Kariaz,1.0
+water,unprotected well/rain water,Ground water,Unprotected well,unprotected_dug_well,1,1,KEN,Unprotected well/rain water,1.0
+water,unprotected well/spring,Ground water,Unprotected wells or springs,,11,2,ETH;UGA,Unprotected Well/Spring,0.6875
+water,unprotected well/spring,Ground water,Unprotected well,unprotected_dug_well,5,1,UGA,Unprotected Well/Spring,0.3125
+water,unprotected well/spring in yard/plot,Ground water,Unprotected well,unprotected_dug_well,1,1,UGA,Unprotected well/spring in yard/plot,1.0
+water,unprotected wellspring,Ground water,Unprotected spring,unprotected_spring,1,1,IDN,Unprotected wellspring,1.0
+water,unprotected/uncovered well,Ground water,Unprotected well,unprotected_dug_well,2,1,IDN,Unprotected/Uncovered well,1.0
+water,uprotected dug well,Ground water,Unprotected well,unprotected_dug_well,1,1,TZA,Uprotected dug well,1.0
+water,uprotected surface water,Surface water,,surface_water,1,1,ETH,Uprotected surface water,1.0
+water,urban house connection,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,ETH,Urban House connection,1.0
+water,urban other,Other non-improved,Other,other_unimproved,1,1,ETH,Urban Other,1.0
+water,urban public stand pipe,Tap water,"Public tap, standpipe",public_tap_standpipe,1,1,ETH,Urban Public Stand Pipe,1.0
+water,urban yard connection,Tap water,Piped water to yard/plot,piped_to_yard_plot,1,1,ETH,Urban Yard connection,1.0
+water,vendor,Other improved sources,Other,other_improved,7,1,UGA,Vendor,0.6363636363636364
+water,vendor,Other improved sources,Cart with small tank/drum,cart_small_tank,2,2,GHA;ZMB,"Vendor,",0.18181818181818182
+water,vendor,Other improved sources,Tanker truck provided,tanker_truck,2,2,MNG;NGA,Vendor,0.18181818181818182
+water,vendor cart with small tank,Other improved sources,Cart with small tank/drum,cart_small_tank,1,1,UGA,Vendor: Cart with small tank,1.0
+water,vendor or tanker truck,Other improved sources,Tanker truck provided,tanker_truck,1,1,NGA,Vendor or tanker truck,1.0
+water,vendor provided water,Other improved sources,Other,other_improved,1,1,NGA,Vendor provided water,1.0
+water,vendor provided water/tanker truck provision of water,Other improved sources,Tanker truck provided,tanker_truck,5,1,KHM,Vendor-provided water/Tanker truck provision of water,1.0
+water,vendor provider water/tanker truck,Other improved sources,Tanker truck provided,tanker_truck,1,1,KHM,Vendor provider water/tanker truck,1.0
+water,vendor truck,Other improved sources,Tanker truck provided,tanker_truck,3,3,GHA;KEN;NGA,"Vendor, truck",1.0
+water,vendor water,Other improved sources,Cart with small tank/drum,cart_small_tank,1,1,TZA,Vendor water,1.0
+water,vendor/tanker truck,Other improved sources,Tanker truck provided,tanker_truck,5,1,UGA,Vendor/Tanker Truck,1.0
+water,vendor/tanker/truck,Other improved sources,Tanker truck provided,tanker_truck,1,1,NGA,Vendor/tanker/truck,1.0
+water,vendors bicycles with buckets,Other improved sources,Other,other_improved,1,1,KEN,Vendors - bicycles with buckets,1.0
+water,vendors cart with small tank/drum/buckets,Other improved sources,Cart with small tank/drum,cart_small_tank,1,1,KEN,Vendors - cart with small tank/drum/buckets,1.0
+water,vendors tankers truck,Other improved sources,Tanker truck provided,tanker_truck,1,1,KEN,Vendors - tankers-truck,1.0
+water,water atm booth,Other improved sources,Other,other_improved,3,1,BGD,Water ATM booth,1.0
+water,water ballons,Packaged water,Sachet water,sachet_water,1,1,MNG,water ballons,1.0
+water,water bought from tanker truck or vendor any household member goes to collect,Other improved sources,Other,other_improved,3,1,KHM,Water bought from tanker truck or vendor (Any household member goes to collect),1.0
+water,water bought from tanker truck or vendor vendor brought water home,Other improved sources,Tanker truck provided,tanker_truck,3,1,KHM,Water bought from tanker truck or vendor (Vendor brought water home),1.0
+water,water brought inside the house by water vendor water tanker etc,Other improved sources,Tanker truck provided,tanker_truck,1,1,PAK,"Water brought inside the house by water vendor, water tanker etc.",1.0
+water,water collected directly from river/dam/lake/pond/irrigation canal,Surface water,Other,surface_water,1,1,BGD,Water collected directly from rivers / dams / lakes / ponds / irrigation canals,1.0
+water,water collection basin,Surface water,Other,surface_water,2,1,IDN,Water collection basin,1.0
+water,water falls,Surface water,Other,surface_water,1,1,BGD,Water falls,1.0
+water,water from kiosk/retailer,Other improved sources,Cart with small tank/drum,cart_small_tank,1,1,ETH,Water from kiosk/retailer,0.5
+water,water from kiosk/retailer,Other non-improved,Other,other_unimproved,1,1,ETH,water from kiosk/retailer,0.5
+water,water from open or covered well or borehole,Ground water,Unprotected well,unprotected_dug_well,1,1,GHA,Water from open or covered well or borehole,1.0
+water,water from open well,Ground water,Unprotected well,unprotected_dug_well,1,1,TZA,Water from open well,1.0
+water,water from spring protected,Ground water,Protected spring,protected_spring,1,1,KEN,Water from Spring (Protected),1.0
+water,water from spring protected spring,Ground water,Protected spring,protected_spring,1,1,KEN,Water from spring - protected spring,1.0
+water,water from spring unprotected,Ground water,Unprotected spring,unprotected_spring,1,1,KEN,Water from Spring (Unprotected),1.0
+water,water from spring unprotected spring,Ground water,Unprotected spring,unprotected_spring,1,1,KEN,Water from spring - unprotected spring,1.0
+water,water kiosk,Other improved sources,Other,other_improved,9,5,AFG;ETH;IND;NGA;ZMB,Water kiosk,0.8181818181818182
+water,water kiosk,Other improved sources,Tanker truck provided,tanker_truck,1,1,ZMB,Water kiosk,0.09090909090909091
+water,water kiosk,Tap water,Other,water_kiosk,1,1,MNG,Water kiosk,0.09090909090909091
+water,water kiosk connected with piped water,Tap water,Other,water_kiosk,4,1,MNG,Water Kiosk:Connected With Piped Water,1.0
+water,water kiosk connected with piped wter,Tap water,Other,water_kiosk,1,1,MNG,Water kiosk connected with piped wter,1.0
+water,water kiosk not connected with piped water,Other improved sources,Other,other_improved,2,1,MNG,Water kiosk not connected with piped water,1.0
+water,water kiosk or other vendor,Other improved sources,Other,other_improved,1,1,ZMB,Water kiosk or other vendor,1.0
+water,water kiosk plant/atm,Other improved sources,Other,other_improved,1,1,BGD,Water kiosk Plant /ATM,1.0
+water,water kiosk tanker truckr,Other improved sources,Other,other_improved,3,1,MNG,Water Kiosk:Tanker-Truckr,1.0
+water,water kiosk tube well/borehole,Other improved sources,Other,other_improved,3,1,MNG,Water Kiosk:Tube Well/Borehole,1.0
+water,water kiosk water selling plant,Other improved sources,Other,other_improved,1,1,BGD,Water kiosk (water selling plant),1.0
+water,water kiosk/domestic points,Other improved sources,Other,other_improved,1,1,TZA,water kiosk/domestic points,1.0
+water,water kiosks,Other improved sources,Other,other_improved,6,2,MNG;PAK,Water kiosks,1.0
+water,water kiosks connected with piped water,Tap water,Other,water_kiosk,1,1,MNG,Water kiosks connected with piped water,1.0
+water,water kiosks not connected with piped water,Other improved sources,Other,other_improved,1,1,MNG,Water kiosks not connected with piped water,1.0
+water,water piped into compound,Tap water,Piped water to yard/plot,piped_to_yard_plot,1,1,GHA,Water piped into compound,1.0
+water,water piped into dwelling,Tap water,Piped water into dwelling,piped_into_dwelling,1,1,GHA,Water piped into dwelling,1.0
+water,water piped to neighbour water pipe outside compound yard or plot,Tap water,Other,piped_to_neighbour,1,1,GHA,"Water piped to neighbour + Water pipe outside compound, yard or plot",1.0
+water,water refill,Packaged water,Sachet water,sachet_water,4,1,IDN,Water refill,0.6666666666666666
+water,water refill,Other improved sources,Other,other_improved,2,1,IDN,Water refill,0.3333333333333333
+water,water sachets pure water,Packaged water,Sachet water,sachet_water,1,1,NGA,Water sachets (pure water),1.0
+water,water seller,Other improved sources,Cart with small tank/drum,cart_small_tank,2,1,AFG,Water seller,1.0
+water,water selling cart or truck,Other improved sources,Tanker truck provided,tanker_truck,5,5,GHA;KEN;MOZ;UGA;ZMB,Water-selling cart or truck,1.0
+water,water station connected to central water,Tap water,Other,piped_other,1,1,MNG,water station connected to central water,1.0
+water,water station not connected with central water supply system,Other improved sources,Other,other_improved,1,1,MNG,Water station not connected with central water supply system,1.0
+water,water supplied by ngo,Other improved sources,Other,other_improved,2,1,AFG,Water supplied by NGO,1.0
+water,water taken directly from pond water or stream,Surface water,,surface_water,7,7,BGD;ETH;GHA;IND;KEN;NPL;PAK,Water taken directly from pond-water or stream,0.875
+water,water taken directly from pond water or stream,Surface water,Pond,surface_water,1,1,ZMB,Water taken directly from pond-water or stream,0.125
+water,water tank for rain water,Rainwater,Covered cistern/tank,rainwater_collection,1,1,TZA,Water tank for rain water,1.0
+water,water tanker,Other improved sources,Tanker truck provided,tanker_truck,1,1,AFG,Water tanker,1.0
+water,water tanker truck,Other improved sources,Tanker truck provided,tanker_truck,1,1,BGD,Water Tanker Truck,1.0
+water,water truck,Other improved sources,Cart with small tank/drum,cart_small_tank,2,2,NGA;UGA,Water truck,1.0
+water,water truck/tanker service,Other improved sources,Tanker truck provided,tanker_truck,6,3,GHA;TZA;UGA,Water truck/tanker service,1.0
+water,water truck/water vendor,Other improved sources,Tanker truck provided,tanker_truck,2,1,UGA,Water truck / water vendor,1.0
+water,water trucking,Other improved sources,Tanker truck provided,tanker_truck,2,1,AFG,water trucking,1.0
+water,water trucking tankering,Other improved sources,Tanker truck provided,tanker_truck,1,1,AFG,"Water trucking, tankering",1.0
+water,water vendor,Other improved sources,Cart with small tank/drum,cart_small_tank,10,5,GHA;NGA;TZA;UGA;ZMB,Water vendor,0.47619047619047616
+water,water vendor,Other improved sources,Other,other_improved,7,3,GHA;KEN;TZA,Water vendor,0.3333333333333333
+water,water vendor,Other improved sources,Tanker truck provided,tanker_truck,2,2,KEN;TZA,Water Vendor,0.09523809523809523
+water,water vendor,Other non-improved,Other,other_unimproved,2,1,TZA,Water vendor,0.09523809523809523
+water,water vendor or truck,Other improved sources,Tanker truck provided,tanker_truck,1,1,GHA,Water vendor or truck,1.0
+water,water vendor person selling water,Other improved sources,Tanker truck provided,tanker_truck,1,1,TZA,Water vendor (person selling water),1.0
+water,waterfall/spring,Ground water,All springs,,2,1,BGD,Waterfall/spring,1.0
+water,waterfalls,Surface water,Other,surface_water,2,1,BGD,waterfalls,1.0
+water,well,Ground water,Traditional wells,,42,10,AFG;BGD;GHA;IDN;IND;MOZ;NGA;NPL;PAK;UGA,Well,0.8571428571428571
+water,well,Ground water,All wells,,5,3,ETH;KEN;MNG,Well,0.10204081632653061
+water,well,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,NGA,Well,0.02040816326530612
+water,well,Ground water,Unprotected well,unprotected_dug_well,1,1,UGA,Well,0.02040816326530612
+water,well covered,Ground water,Protected well,protected_dug_well,1,1,IND,Well covered,1.0
+water,well in compound,Ground water,Unprotected well,unprotected_dug_well,1,1,KEN,Well in compound,1.0
+water,well in house yard,Ground water,All wells,,1,1,TZA,"Well in house, yard",1.0
+water,well in house/yard/plot,Ground water,Traditional wells,,1,1,NPL,well in house/yard/plot,1.0
+water,well in residence,Ground water,Traditional wells,,7,6,GHA;IND;KEN;NPL;UGA;ZMB,Well in Residence,0.7777777777777778
+water,well in residence,Ground water,All wells,,2,1,TZA,Well in residence,0.2222222222222222
+water,well in residence/yard/plot,Ground water,Protected well,protected_dug_well,1,1,IND,Well in residence /yard/ plot *,0.5
+water,well in residence/yard/plot,Ground water,Traditional wells,,1,1,NGA,Well in residence/yard/plot,0.5
+water,well on residence/plot,Ground water,Unprotected well,unprotected_dug_well,1,1,KEN,Well on Residence/plot,1.0
+water,well or piped water at a neighbour s house,Tap water,Other,piped_to_neighbour,2,1,AFG,Well or piped water at a neighbor's house,1.0
+water,well or spring protected,Ground water,Protected well,protected_dug_well,1,1,NGA,Well or spring protected,1.0
+water,well or spring unprotected,Ground water,Unprotected well,unprotected_dug_well,1,1,NGA,Well or spring unprotected,1.0
+water,well ou furo com bomba manual,Ground water,Protected well,protected_dug_well,1,1,MOZ,Poço ou furo com bomba manual,0.5
+water,well ou furo com bomba manual,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,MOZ,Poco ou furo com bomba manual,0.5
+water,well outside premises,Ground water,Traditional wells,,1,1,IND,Well - outside premises,1.0
+water,well particular,Ground water,Traditional wells,,1,1,MOZ,Poço particular,1.0
+water,well piped into household,Ground water,Traditional wells,,1,1,NGA,Well (Piped into household),1.0
+water,well protected,Ground water,Protected well,protected_dug_well,6,2,AFG;MOZ,Well - protected,1.0
+water,well protected sem bomba,Ground water,Protected well,protected_dug_well,1,1,MOZ,Poco protegido sem bomba,1.0
+water,well protected sem bomba manual,Ground water,Protected well,protected_dug_well,1,1,MOZ,Poço protegido sem bomba manual,1.0
+water,well publico,Ground water,Traditional wells,,1,1,MOZ,Poço publico,1.0
+water,well sem bomba,Ground water,Traditional wells,,1,1,MOZ,poço sem bomba,1.0
+water,well sem bomba manual,Ground water,Traditional wells,,1,1,MOZ,Poço sem bomba manual,1.0
+water,well uncovered,Ground water,Unprotected well,unprotected_dug_well,1,1,IND,Well uncovered,1.0
+water,well unpiped into household,Ground water,Traditional wells,,1,1,NGA,Well (Unpiped into household),1.0
+water,well unprotected,Ground water,Unprotected well,unprotected_dug_well,9,2,AFG;MOZ,Well - unprotected,1.0
+water,well water no pump,Ground water,Traditional wells,,1,1,IDN,"Well water, no pump",1.0
+water,well water outside,Ground water,All wells,,1,1,TZA,Well Water Outside,1.0
+water,well water with household,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,MNG,"well-water, with household",1.0
+water,well water with pump,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,IDN,well water with pump,1.0
+water,well water within,Ground water,All wells,,1,1,TZA,Well Water Within,1.0
+water,well with handpump,Ground water,"Tubewell, borehole",borehole_tubewell,2,1,KEN,Well with Handpump,0.6666666666666666
+water,well with handpump,Ground water,Protected well,protected_dug_well,1,1,NGA,Well with handpump,0.3333333333333333
+water,well with handpump tubewell,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,PAK,"Well with Handpump, tubewell",1.0
+water,well with pump,Ground water,"Tubewell, borehole",borehole_tubewell,3,2,GHA;TZA,Well with pump,0.75
+water,well with pump,Ground water,Protected well,protected_dug_well,1,1,TZA,WELL WITH PUMP,0.25
+water,well within premises,Ground water,Traditional wells,,1,1,IND,Well - within premises,1.0
+water,well without hand pump,Ground water,Traditional wells,,1,1,PAK,Well without hand pump,1.0
+water,well without handpump,Ground water,Traditional wells,,2,1,KEN,Well without Handpump,0.6666666666666666
+water,well without handpump,Ground water,All wells,,1,1,NGA,Well without handpump,0.3333333333333333
+water,well without pump,Ground water,Traditional wells,,2,2,GHA;TZA,Well without pump,0.6666666666666666
+water,well without pump,Ground water,Unprotected well,unprotected_dug_well,1,1,TZA,WELL WITHOUT PUMP,0.3333333333333333
+water,well/furo protected c/bomba manual,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,MOZ,poço/furo protegido c/ bomba manual,1.0
+water,well/indara,Ground water,Traditional wells,,2,1,BGD,Well/Indara,1.0
+water,well/indra,Ground water,Traditional wells,,1,1,BGD,well/indra,1.0
+water,well/pump electric hand,Ground water,"Tubewell, borehole",borehole_tubewell,1,1,IDN,"well/pump (electric , hand)",1.0
+water,well/source,Ground water,Unprotected well,unprotected_dug_well,1,1,NGA,Puits / source,1.0
+water,well/spring,Ground water,Protected wells or springs,,1,1,AFG,Well/spring,1.0
+water,well/spring protected,Ground water,Protected wells or springs,,5,2,NGA;NPL,Well/spring protected,0.8333333333333334
+water,well/spring protected,Ground water,Protected well,protected_dug_well,1,1,ZMB,Well/spring protected,0.16666666666666666
+water,well/spring unprotected,Ground water,Unprotected wells or springs,,5,2,NGA;NPL,Well/spring unprotected,0.8333333333333334
+water,well/spring unprotected,Ground water,Unprotected well,unprotected_dug_well,1,1,ZMB,Well/spring unprotected,0.16666666666666666
+water,well/tube well for personal use,Ground water,Traditional wells,,1,1,UGA,Well/tube-well for personal use,1.0
+water,with small tank/drum,Other improved sources,Cart with small tank/drum,cart_small_tank,1,1,NGA,WITH SMALL TANK/DRUM,1.0
+water,yard tap,Tap water,Piped water to yard/plot,piped_to_yard_plot,2,2,MOZ;NPL,Yard Tap,1.0

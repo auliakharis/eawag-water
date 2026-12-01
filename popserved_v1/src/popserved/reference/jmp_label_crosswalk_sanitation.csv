@@ -1,0 +1,1271 @@
+kind,label_norm,jmp_level1,jmp_level2,harmonised_id,n_surveys,n_countries,countries,label_example,share_of_label
+sanitation,1 flush sewer,Flush/toilets,to piped sewer system,flush_to_sewer,4,2,ETH;KEN,1. flush_sewer,0.8
+sanitation,1 flush sewer,Flush and pour flush,to piped sewer system,flush_to_sewer,1,1,UGA,1. flush_sewer,0.2
+sanitation,1 flush to piped sewage system,Flush/toilets,to piped sewer system,flush_to_sewer,1,1,NGA,1. FLUSH TO PIPED SEWAGE SYSTEM,1.0
+sanitation,1 flush toilet,Flush and pour flush,to unknown place/ not sure/DK,flush_unknown_destination,1,1,KEN,1 =FLUSH TOILET,1.0
+sanitation,1 flush/pour flush toilet connected to piped sewer system,Flush and pour flush,to piped sewer system,flush_to_sewer,8,3,ETH;KEN;UGA,1. Flush/pour flush toilets connected to: Piped sewer system,1.0
+sanitation,1 flush/pour type toilet connected to piped sewer system,Flush/toilets,to piped sewer system,flush_to_sewer,1,1,KEN,1. Flush / pour type toilet connected to piped sewer system,1.0
+sanitation,10 bucket,Dry latrines,Bucket latrine,bucket,4,3,ETH;KEN;NGA,10. Bucket,1.0
+sanitation,10 hanging,Dry latrines,Hanging toilet/hanging latrine,hanging_latrine,1,1,UGA,10. hanging,1.0
+sanitation,10 hanging toilet/hanging latrine,Dry latrines,Hanging toilet/hanging latrine,hanging_latrine,5,3,ETH;KEN;UGA,10. Hanging toilet/hanging latrine,1.0
+sanitation,11 hanging toilet/hanging latrine,Dry latrines,Hanging toilet/hanging latrine,hanging_latrine,4,3,ETH;KEN;NGA,11. Hanging toilet /Hanging latrine,1.0
+sanitation,11 other,Other unimproved,Other,other_unimproved,6,2,KEN;UGA,11. other,0.75
+sanitation,11 other,Dry latrines,Other,,2,2,ETH;UGA,11. other,0.25
+sanitation,12 bush,"No facility, bush, field",,no_facility,5,3,ETH;KEN;UGA,12. bush,1.0
+sanitation,12 no facility bush or field,"No facility, bush, field",,no_facility,1,1,NGA,"12. NO FACILITIES,BUSH, OR FIELD",1.0
+sanitation,12 no facility/bush/field,"No facility, bush, field",,no_facility,5,3,ETH;KEN;UGA,12. No facility/bush/field,1.0
+sanitation,12 other,Dry latrines,Other,,3,2,ETH;KEN,12. Other,1.0
+sanitation,13 flush/pour flush toilet connected to pit latrine,Flush and pour flush,to pit,flush_to_pit,5,3,ETH;KEN;UGA,13. Flush/pour flush toilets connected to: Pit latrine,1.0
+sanitation,13 no facility/bush/field,"No facility, bush, field",,no_facility,3,2,ETH;KEN,13. No facility / bush / field,1.0
+sanitation,13 other specify,Other unimproved,Other,other_unimproved,1,1,NGA,13. OTHER (SPECIFY),1.0
+sanitation,2 flush septic,Flush/toilets,to septic tank,flush_to_septic_tank,4,2,ETH;KEN,2. flush_septic,0.8
+sanitation,2 flush septic,Flush and pour flush,to septic tank,flush_to_septic_tank,1,1,UGA,2. flush_septic,0.2
+sanitation,2 flush to septic tank,Flush/toilets,to septic tank,flush_to_septic_tank,1,1,NGA,2. FLUSH TO SEPTIC TANK,1.0
+sanitation,2 flush/pour flush toilet connected to septic tank,Flush and pour flush,to septic tank,flush_to_septic_tank,8,3,ETH;KEN;UGA,2. Flush/pour flush toilets connected to: Septic tank,1.0
+sanitation,2 flush/pour type toilet connected to septic tank,Flush/toilets,to septic tank,flush_to_septic_tank,1,1,KEN,2. Flush / pour type toilet connected to septic tank,1.0
+sanitation,2 pit latrine ventilated,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,1,1,KEN,2 =PIT LATRINE VENTILATED,1.0
+sanitation,3 flush elsewhere,Flush/toilets,to elsewhere,flush_to_open_drain,4,2,ETH;KEN,3. flush_elsewhere,0.8
+sanitation,3 flush elsewhere,Flush and pour flush,to elsewhere,flush_to_open_drain,1,1,UGA,3. flush_elsewhere,0.2
+sanitation,3 flush to pit latrine,Flush/toilets,to pit,flush_to_pit,1,1,NGA,3. FLUSH TO PIT LATRINE,1.0
+sanitation,3 flush/pour flush toilet connected to elsewhere,Flush and pour flush,to elsewhere,flush_to_open_drain,5,3,ETH;KEN;UGA,3. Flush/pour flush toilets connected to: Elsewhere,1.0
+sanitation,3 flush/pour flush toilet connected to pit latrine,Flush and pour flush,to pit,flush_to_pit,3,2,ETH;KEN,3. Flush/pour flush toilets connected to: Pit Latrine,1.0
+sanitation,3 pit latrine with slab,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,1,1,KEN,3 =PIT LATRINE WITH SLAB,1.0
+sanitation,3 ventilated improved pit latrine vip,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,1,1,KEN,3. Ventilated Improved Pit latrine (VIP),1.0
+sanitation,4 flush unknown,Flush/toilets,to unknown place/ not sure/DK,flush_unknown_destination,4,2,ETH;KEN,4. flush_unknown,0.8
+sanitation,4 flush unknown,Flush and pour flush,to unknown place/ not sure/DK,flush_unknown_destination,1,1,UGA,4. flush_unknown,0.2
+sanitation,4 flush/pour flush toilet connected to elsewhere,Flush and pour flush,to elsewhere,flush_to_open_drain,3,2,ETH;KEN,4. Flush/pour flush toilets connected to: Elsewhere,1.0
+sanitation,4 flush/pour flush toilet connected to unknown/not sure/do not know,Flush and pour flush,to unknown place/ not sure/DK,flush_unknown_destination,4,2,KEN;UGA,4. Flush/pour flush toilets connected to: Unknown / Not sure / Do not know,1.0
+sanitation,4 flush/pour flush toilet connected to unknown/not sure/don t know,Flush and pour flush,to unknown place/ not sure/DK,flush_unknown_destination,1,1,ETH,4. Flush/pour flush toilets connected to: Unknown/Not sure/Don't know,1.0
+sanitation,4 pit latrine covered,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,1,1,KEN,4. Pit latrine covered,1.0
+sanitation,4 pit latrine without slab/open pit,Dry latrines,Pit latrine without slab/open pit,pit_latrine_without_slab,1,1,KEN,4 =PIT LATRINE WITHOUT SLAB/OPEN PIT,1.0
+sanitation,5 compositing toilet,Composting toilets,,composting_toilet,1,1,KEN,5 =COMPOSITING TOILET,1.0
+sanitation,5 flush/pour flush toilet connected to unknown/not sure/do not know,Flush and pour flush,to unknown place/ not sure/DK,flush_unknown_destination,3,2,ETH;KEN,5. Flush/pour flush toilets connected to: Unknown / Not sure / Do not know,1.0
+sanitation,5 pit latrine uncovered,Dry latrines,Pit latrine without slab/open pit,pit_latrine_without_slab,1,1,KEN,5. Pit latrine uncovered,1.0
+sanitation,5 ventilated improved pit latine,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,1,1,ETH,5. Ventilated improved pit latine,1.0
+sanitation,5 ventilated improved pit latrine,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,4,2,KEN;UGA,5. Ventilated improved pit latrine,1.0
+sanitation,5 vip,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,5,3,ETH;KEN;UGA,5. vip,1.0
+sanitation,6 bucket toilet,Dry latrines,Bucket latrine,bucket,1,1,KEN,6 =BUCKET TOILET,1.0
+sanitation,6 cess pool,Dry latrines,Other,,1,1,KEN,6. Cess pool,1.0
+sanitation,6 pit latrine with slab,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,5,3,ETH;KEN;UGA,6. Pit latrine with slab,1.0
+sanitation,6 pit with slab,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,5,3,ETH;KEN;UGA,6. pit_with_slab,1.0
+sanitation,6 ventilated improved pit latrine,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,3,2,ETH;KEN,6. Ventilated improved pit latrine,1.0
+sanitation,6 ventiliated improved latrine,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,1,1,NGA,6. VENTILIATED IMPROVED LATRINE,1.0
+sanitation,7 bucket latrine,Dry latrines,Bucket latrine,bucket,1,1,KEN,7. Bucket latrine,1.0
+sanitation,7 hanging toilet/hanging latrine,Dry latrines,Hanging toilet/hanging latrine,hanging_latrine,1,1,KEN,7 =HANGING TOILET/ HANGING LATRINE,1.0
+sanitation,7 pit latrine with slab,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,4,3,ETH;KEN;NGA,7. Pit latrine with slab,1.0
+sanitation,7 pit latrine without slab/open pit,Dry latrines,Pit latrine without slab/open pit,pit_latrine_without_slab,5,3,ETH;KEN;UGA,7. Pit latrine without slab/open pit,1.0
+sanitation,7 pit no slab,Dry latrines,Pit latrine without slab/open pit,pit_latrine_without_slab,5,3,ETH;KEN;UGA,7. pit_no_slab,1.0
+sanitation,8 composting,Composting toilets,,composting_toilet,2,2,ETH;UGA,8. composting,1.0
+sanitation,8 composting toilet,Composting toilets,,composting_toilet,5,3,ETH;KEN;UGA,8. Composting toilet,1.0
+sanitation,8 no faciliity/bush/field,"No facility, bush, field",,no_facility,1,1,KEN,8 =NO FACILIITY/BUSH/FIELD,1.0
+sanitation,8 no facility bush field etc,"No facility, bush, field",,no_facility,1,1,KEN,"8. No facility (Bush, Field, etc.)",1.0
+sanitation,8 pit latrine w/o slab/open pit,Dry latrines,Pit latrine without slab/open pit,pit_latrine_without_slab,1,1,NGA,8. PIT LATRINE W/O SLAB/OPEN PIT,1.0
+sanitation,8 pit latrine without slab/open pit,Dry latrines,Pit latrine without slab/open pit,pit_latrine_without_slab,3,2,ETH;KEN,8. Pit latrine without slab  / open pit,1.0
+sanitation,9 bucket,Dry latrines,Bucket latrine,bucket,6,3,ETH;KEN;UGA,9. bucket,1.0
+sanitation,9 composting toilet,Composting toilets,,composting_toilet,4,3,ETH;KEN;NGA,9. Composting toilet,1.0
+sanitation,96 other,Other unimproved,Other,other_unimproved,1,1,ETH,96. Other,1.0
+sanitation,97 other,Other unimproved,Other,other_unimproved,1,1,KEN,97. Other,1.0
+sanitation,99 no response,DK/missing,,dk_missing,4,3,ETH;KEN;UGA,-99. No response,1.0
+sanitation,access to sanitation,Other improved,Other,other_improved,1,1,KEN,access to sanitation,1.0
+sanitation,access to toilet/latrine facility,Other improved,Other,other_improved,1,1,NPL,Access to toilet/latrine facility,1.0
+sanitation,any facility shared with other households,Other improved,Other,other_improved,1,1,AFG,Any facility shared with other households,1.0
+sanitation,any other method that leaves the stools exposed,Other unimproved,Other,other_unimproved,1,1,PAK,Any other method that leaves the stools exposed,1.0
+sanitation,aqua privy,Pour flush latrines,to septic tank,flush_to_septic_tank,6,1,ZMB,Aqua privy,0.6
+sanitation,aqua privy,Other improved,Other,other_improved,4,1,ZMB,Aqua privy,0.4
+sanitation,area in compound but no pit,Other unimproved,Other,other_unimproved,1,1,AFG,"Area in compound, but no pit",1.0
+sanitation,aucun plein air,"No facility, bush, field",,no_facility,1,1,NGA,Aucun (plein air),1.0
+sanitation,autre precisez,Other unimproved,Other,other_unimproved,1,1,NGA,"Autre, precisez",1.0
+sanitation,balde,Dry latrines,Bucket latrine,bucket,1,1,MOZ,Balde,1.0
+sanitation,bio digester e g bio fill,Composting toilets,,composting_toilet,1,1,GHA,Bio-digester (e.g. bio fill),0.5
+sanitation,bio digester e g bio fill,Other improved,Other,other_improved,1,1,GHA,Bio-digester (e.g. bio fill),0.5
+sanitation,bio gas,Other improved,Other,other_improved,2,1,GHA,Bio gas,1.0
+sanitation,bio septic tank/biodigester,Other improved,Other,other_improved,1,1,KEN,Bio-septic tank/biodigester,1.0
+sanitation,bio toilet,Composting toilets,,composting_toilet,1,1,MNG,bio toilet,1.0
+sanitation,biodigester,Other improved,Other,other_improved,1,1,KEN,Biodigester,1.0
+sanitation,biogas attached toilet,Other improved,Other,other_improved,1,1,NPL,biogas attached toilet,1.0
+sanitation,biogas digester,Composting toilets,Composting toilet (private),composting_toilet,1,1,NPL,Biogas digester,1.0
+sanitation,biolatrine,Composting toilets,,composting_toilet,1,1,MNG,Biolatrine,1.0
+sanitation,borehole disposal latrine,Flush/toilets,to pit,flush_to_pit,1,1,MNG,borehole disposal latrine,1.0
+sanitation,borehole disposal pit latrine,Flush/toilets,to pit,flush_to_pit,1,1,MNG,borehole disposal pit latrine,1.0
+sanitation,bucket,Dry latrines,Bucket latrine,bucket,42,12,AFG;BGD;ETH;GHA;IDN;IND;KEN;KHM;NGA;PAK;UGA;ZMB,Bucket,1.0
+sanitation,bucket latrine,Dry latrines,Bucket latrine,bucket,21,6,GHA;KEN;MNG;NGA;NPL;TZA,Bucket latrine,1.0
+sanitation,bucket latrine where fresh excreta are manually removed,Dry latrines,Bucket latrine,bucket,8,8,BGD;ETH;GHA;IND;KEN;NPL;PAK;ZMB,Bucket latrine (where fresh excreta are manually removed),1.0
+sanitation,bucket or tub or bucket latrine,Dry latrines,Bucket latrine,bucket,1,1,BGD,Bucket or Tub or bucket latrine,1.0
+sanitation,bucket pan,Dry latrines,Bucket latrine,bucket,2,1,GHA,"Bucket, pan",1.0
+sanitation,bucket shared and private,Dry latrines,Bucket latrine,bucket,1,1,ZMB,Bucket shared and private,1.0
+sanitation,bucket toilet,Dry latrines,Bucket latrine,bucket,62,13,AFG;BGD;ETH;GHA;KEN;KHM;MOZ;NGA;NPL;PAK;TZA;UGA;ZMB,Bucket toilet,1.0
+sanitation,bucket/container,Dry latrines,Bucket latrine,bucket,1,1,ETH,bucket/container,1.0
+sanitation,bucket/other container,Dry latrines,Bucket latrine,bucket,2,1,ZMB,Bucket/other container,1.0
+sanitation,bucket/pan,Dry latrines,Bucket latrine,bucket,7,1,GHA,Bucket/Pan,1.0
+sanitation,bucket/pan toilet,Dry latrines,Bucket latrine,bucket,2,1,GHA,Bucket/pan toilet,1.0
+sanitation,bucket/plastic bag,Dry latrines,Bucket latrine,bucket,1,1,TZA,Bucket/plastic bag,1.0
+sanitation,bucket/pot,Dry latrines,Bucket latrine,bucket,4,4,ETH;KEN;UGA;ZMB,Bucket/pot,1.0
+sanitation,bucket/tin/other container,Dry latrines,Bucket latrine,bucket,5,1,ZMB,Bucket/tin/other container,1.0
+sanitation,buildings with toilet services,Other improved,Other,other_improved,1,1,TZA,Buildings with Toilet Services,1.0
+sanitation,bush,"No facility, bush, field",,no_facility,13,3,AFG;KEN;UGA,Bush,1.0
+sanitation,bush dung/hill,"No facility, bush, field",,no_facility,1,1,NGA,Bush Dung/Hill,1.0
+sanitation,bush or field,"No facility, bush, field",,no_facility,1,1,KEN,Bush or field,1.0
+sanitation,bush/dung hill,"No facility, bush, field",,no_facility,1,1,NGA,Bush/Dung hill,1.0
+sanitation,bush/field,"No facility, bush, field",,no_facility,2,2,AFG;BGD,Bush/Field,1.0
+sanitation,bush/field/river,"No facility, bush, field",,no_facility,1,1,NGA,Bush/field/river,1.0
+sanitation,bush/no toilet,"No facility, bush, field",,no_facility,3,1,UGA,Bush/No toilet,1.0
+sanitation,bush/open defecation,"No facility, bush, field",,no_facility,1,1,ETH,Bush/ open defecation,1.0
+sanitation,bush/water body,"No facility, bush, field",,no_facility,1,1,IDN,bush/water body,1.0
+sanitation,busket latrine,Dry latrines,Bucket latrine,bucket,2,1,MNG,Busket latrine,1.0
+sanitation,casa de banho com rde esgotos sewerage,Flush/toilets,to piped sewer system,flush_to_sewer,2,1,MOZ,Casa de banho com rde esgotos (sewerage),1.0
+sanitation,cemplung/cubluk,Dry latrines,Traditional latrine,,1,1,IDN,Cemplung/cubluk,1.0
+sanitation,cemplung/cubluk dengan lantai,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,1,1,IDN,Cemplung/ cubluk dengan lantai,1.0
+sanitation,cemplung/cubluk tanpa lantai,Dry latrines,Pit latrine without slab/open pit,pit_latrine_without_slab,1,1,IDN,Cemplung/cubluk tanpa lantai,1.0
+sanitation,central sewage disposal system exclusive use only,Flush/toilets,to piped sewer system,flush_to_sewer,1,1,MNG,"Central sewage disposal system, exclusive use only",1.0
+sanitation,central sewage disposal system shared,Flush/toilets,to piped sewer system,flush_to_sewer,1,1,MNG,"Central sewage disposal system, shared",1.0
+sanitation,centralized system,Flush/toilets,to piped sewer system,flush_to_sewer,1,1,MNG,centralized system,1.0
+sanitation,centralized toilet,Flush/toilets,to piped sewer system,flush_to_sewer,6,1,MNG,centralized toilet,1.0
+sanitation,cess pool,Dry latrines,Pit latrine without slab/open pit,pit_latrine_without_slab,1,1,KEN,Cess-pool,0.3333333333333333
+sanitation,cess pool,Flush and pour flush,to pit,flush_to_pit,1,1,KEN,Cess pool,0.3333333333333333
+sanitation,cess pool,Flush/toilets,to pit,flush_to_pit,1,1,KEN,Cess Pool,0.3333333333333333
+sanitation,chasse d eau evacuation aux eaux usees,Flush and pour flush,to piped sewer system,flush_to_sewer,1,1,NGA,Chasse d'eau evacuation aux eaux usees,1.0
+sanitation,chasse d eau evacuation en septic tank,Flush and pour flush,to septic tank,flush_to_septic_tank,1,1,NGA,Chasse d'eau evacuation en fosse septique,1.0
+sanitation,closed defecation,Other unimproved,Other,other_unimproved,1,1,IDN,Closed defecation,1.0
+sanitation,closed latrine,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,3,1,KHM,Closed latrine,1.0
+sanitation,closed pit,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,1,1,KHM,Closed pit,1.0
+sanitation,closed setting,Other unimproved,Other,other_unimproved,1,1,MNG,closed setting,1.0
+sanitation,communal flush toilet,Flush/toilets,Public/shared flush/toilet,,2,1,ZMB,Communal flush toilet,1.0
+sanitation,communal latrine,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,2,1,PAK,Communal Latrine,0.4
+sanitation,communal latrine,Pour flush latrines,Public/shared pour flush latrine,,2,2,NPL;PAK,COMMUNAL LATRINE,0.4
+sanitation,communal latrine,Dry latrines,Traditional latrine,,1,1,NPL,communal latrine,0.2
+sanitation,communal pit,Dry latrines,Traditional latrine,,1,1,ZMB,Communal pit,1.0
+sanitation,communal pit latrine,Dry latrines,Traditional latrine,,1,1,ZMB,COMMUNAL PIT LATRINE,1.0
+sanitation,communal pit latrine with slab,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,2,1,ZMB,Communal pit latrine with slab,1.0
+sanitation,communal pit latrine without slab,Dry latrines,Pit latrine without slab/open pit,pit_latrine_without_slab,2,1,ZMB,Communal pit latrine without slab,1.0
+sanitation,communal sewerage connection,Flush/toilets,to piped sewer system,flush_to_sewer,1,1,ZMB,Communal Sewerage Connection,1.0
+sanitation,communal shared flush toilet,Flush/toilets,Public/shared flush/toilet,,1,1,ZMB,Communal shared flush toilet,1.0
+sanitation,communal toilet,Dry latrines,Public/shared Latrines,,5,1,NPL,Communal toilet,1.0
+sanitation,communal/neighbours pit latrine,Dry latrines,Traditional latrine,,1,1,ZMB,Communal / neighbours pit latrine,1.0
+sanitation,communal/shared flush toilet,Flush/toilets,Public/shared flush/toilet,,3,1,ZMB,COMMUNAL/SHARED FLUSH TOILET,1.0
+sanitation,communal/shared pit latrine,Dry latrines,Traditional latrine,,2,1,ZMB,COMMUNAL/SHARED PIT LATRINE,1.0
+sanitation,community latrine,Other improved,Other,other_improved,4,4,ETH;KEN;MOZ;UGA,Community latrines,0.6666666666666666
+sanitation,community latrine,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,2,2,KEN;ZMB,Community latrine,0.3333333333333333
+sanitation,community public latrine,Dry latrines,Other,,1,1,AFG,"Community, public latrine",1.0
+sanitation,community toilet,Other improved,Other,other_improved,1,1,IND,Community toilet,1.0
+sanitation,community/shared toilet public toilet,Flush/toilets,to unknown place/ not sure/DK,flush_unknown_destination,1,1,NPL,Community/shared toilet + public toilet,1.0
+sanitation,compositing toilet,Composting toilets,,composting_toilet,1,1,BGD,Compositing toilet,1.0
+sanitation,compost toilet,Composting toilets,,composting_toilet,9,1,MNG,Compost toilet,1.0
+sanitation,composting,Composting toilets,,composting_toilet,1,1,BGD,Composting,1.0
+sanitation,composting ecosan latrine,Composting toilets,,composting_toilet,1,1,TZA,Composting ecosan latrine,1.0
+sanitation,composting latrine,Composting toilets,,composting_toilet,4,1,IND,Composting latrine,0.6666666666666666
+sanitation,composting latrine,Composting toilets,Composting toilet (private),composting_toilet,2,1,BGD,Composting latrines,0.3333333333333333
+sanitation,composting toilet,Composting toilets,,composting_toilet,113,16,AFG;BGD;ETH;GHA;IDN;IND;KEN;KHM;MNG;MOZ;NGA;NPL;PAK;TZA;UGA;ZMB,Composting toilet,0.9658119658119658
+sanitation,composting toilet,Composting toilets,Composting toilet (private),composting_toilet,2,2,ETH;GHA,Composting toilet,0.017094017094017096
+sanitation,composting toilet,Composting toilets,Composting toilet (shared),composting_toilet,1,1,ETH,Composting toilet,0.008547008547008548
+sanitation,composting toilet,Other improved,,other_improved,1,1,BGD,Composting toilet,0.008547008547008548
+sanitation,composting toilet not shared,Composting toilets,Composting toilet (private),composting_toilet,2,2,AFG;KHM,"composting toilet, not shared",1.0
+sanitation,composting toilet shared,Composting toilets,Composting toilet (shared),composting_toilet,1,1,AFG,"composting toilet, shared",1.0
+sanitation,composting toilet twin pit with slab,Composting toilets,,composting_toilet,2,1,NGA,Composting toilet: twin pit with slab,1.0
+sanitation,composting toilet twin pit without slab,Other unimproved,Other,other_unimproved,2,1,NGA,Composting toilet: twin pit without slab,1.0
+sanitation,composting toilet with slab,Composting toilets,Composting toilet (private),composting_toilet,1,1,NPL,composting toilet with slab,1.0
+sanitation,composting toilet without slab,Composting toilets,Composting toilet (shared),composting_toilet,1,1,NPL,composting toilet without slab,1.0
+sanitation,composting toilet/ecosan,Composting toilets,,composting_toilet,3,2,TZA;UGA,Composting toilet/ecosan,1.0
+sanitation,composting toilet/ecosan latrine,Composting toilets,,composting_toilet,2,1,TZA,Composting toilet/ecosan latrine,1.0
+sanitation,connected to a public sewer,Flush/toilets,to piped sewer system,flush_to_sewer,1,1,MNG,Connected to a public sewer,1.0
+sanitation,connected to a septic tank system,Flush/toilets,to septic tank,flush_to_septic_tank,1,1,MNG,Connected to a septic tank system,1.0
+sanitation,connected to sewerage,Flush and pour flush,to piped sewer system,flush_to_sewer,6,1,KHM,Connected to sewerage,0.8571428571428571
+sanitation,connected to sewerage,Flush/toilets,to piped sewer system,flush_to_sewer,1,1,KHM,Connected to Sewerage,0.14285714285714285
+sanitation,container based sanitation,Other improved,Other,other_improved,3,2,ETH;NGA,Container based sanitation,1.0
+sanitation,container from hh items,Dry latrines,Bucket latrine,bucket,1,1,ETH,Container (from HH items),1.0
+sanitation,container from household items,Dry latrines,Other,,3,1,ETH,Container from household items,1.0
+sanitation,covered,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,1,1,GHA,Covered,1.0
+sanitation,covered and uncovered pit latrine with a slab,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,2,1,UGA,Covered and uncovered Pit Latrine With A Slab,1.0
+sanitation,covered and uncovered pit latrine without a slab,Dry latrines,Pit latrine without slab/open pit,pit_latrine_without_slab,2,1,UGA,Covered and uncovered Pit Latrine Without A Slab,1.0
+sanitation,covered dry latrine,Dry latrines,Traditional latrine,,1,1,PAK,Covered dry latrine,1.0
+sanitation,covered dry latrine with privacy,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,2,2,BGD;ETH,Covered dry latrine (with privacy),1.0
+sanitation,covered pit,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,1,1,NGA,Covered pit,1.0
+sanitation,covered pit latirne,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,1,1,UGA,Covered pit latirne,1.0
+sanitation,covered pit latrine,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,14,5,AFG;GHA;KEN;NGA;ZMB,covered pit latrine,0.875
+sanitation,covered pit latrine,Dry latrines,Traditional latrine,,2,1,NGA,Covered pit latrine,0.125
+sanitation,covered pit latrine no slab,Dry latrines,Other,,1,1,UGA,Covered pit latrine no slab,0.5
+sanitation,covered pit latrine no slab,Dry latrines,Traditional latrine,,1,1,UGA,covered pit latrine no slab,0.5
+sanitation,covered pit latrine not shared,Dry latrines,Traditional latrine,,1,1,NGA,"Covered Pit Latrine, not shared",1.0
+sanitation,covered pit latrine private,Dry latrines,Traditional latrine,,5,1,UGA,Covered pit latrine - Private,1.0
+sanitation,covered pit latrine private with a slab,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,1,1,UGA,Covered pit latrine private with a slab,1.0
+sanitation,covered pit latrine shared,Dry latrines,Traditional latrine,,6,2,NGA;UGA,"Covered Pit Latrine, shared",1.0
+sanitation,covered pit latrine with a slab,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,2,1,UGA,Covered Pit Latrine with a slab,1.0
+sanitation,covered pit latrine with slab,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,4,1,UGA,covered pit latrine with slab,1.0
+sanitation,covered pit latrine with slab/without slab,Dry latrines,Traditional latrine,,1,1,UGA,Covered pit latrine (with slab/without slab),1.0
+sanitation,covered pit latrine without a slab,Dry latrines,Pit latrine without slab/open pit,pit_latrine_without_slab,2,1,UGA,Covered pit latrine without a slab,1.0
+sanitation,covered pit latrine without slab,Dry latrines,Pit latrine without slab/open pit,pit_latrine_without_slab,1,1,UGA,Covered Pit latrine without slab,1.0
+sanitation,covered pit latrine without slab/open pit,Dry latrines,Pit latrine without slab/open pit,pit_latrine_without_slab,1,1,UGA,covered pit latrine - without slab / open pit,1.0
+sanitation,covered pit latrine/private,Dry latrines,Traditional latrine,,1,1,UGA,Covered pit latrine/private,1.0
+sanitation,covered pit latrine/shared,Dry latrines,Traditional latrine,,1,1,UGA,Covered pit latrine/shared,1.0
+sanitation,covered traditional pit latrine,Dry latrines,Traditional latrine,,1,1,UGA,Covered traditional pit latrine,1.0
+sanitation,covered uncovered pit latrine without a slab,Dry latrines,Pit latrine without slab/open pit,pit_latrine_without_slab,1,1,UGA,Covered + Uncovered Pit Latrine without a slab,1.0
+sanitation,covered ventilated pit latrine,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,1,1,UGA,Covered ventilated pit latrine,1.0
+sanitation,covered vip latrine private,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,1,1,UGA,Covered VIP latrine - Private,1.0
+sanitation,covered vip latrine shared,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,1,1,UGA,Covered VIP latrine - Shared,1.0
+sanitation,covered/uncovered pit latrine with slab,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,1,1,UGA,Covered/uncovered pit latrine with slab,1.0
+sanitation,covered/uncovered pit latrine without slab,Dry latrines,Pit latrine without slab/open pit,pit_latrine_without_slab,1,1,UGA,Covered/uncovered pit latrine without slab,1.0
+sanitation,creek/river/ditch/yard/pond/fish pondanimal stable/lake/sea,"No facility, bush, field",,no_facility,2,1,IDN,creek/river/ditch/yard/pond/fish pondanimal stable/lake/sea,1.0
+sanitation,dearan area inside or outside compound but not pit,Other unimproved,Other,other_unimproved,1,1,AFG,Dearan (area inside or outside compound but not pit),1.0
+sanitation,dearan not pit,Other unimproved,Other,other_unimproved,1,1,AFG,Dearan (not pit),1.0
+sanitation,defecacao a ceu aberto/sistema de gato,"No facility, bush, field",,no_facility,1,1,MOZ,Defecacao a ceu aberto/sistema de gato,1.0
+sanitation,defecation in field/outside,"No facility, bush, field",,no_facility,1,1,AFG,Defecation in field/outside,1.0
+sanitation,deran,Dry latrines,Other,,2,1,AFG,Deran*,1.0
+sanitation,desconhecido,DK/missing,,dk_missing,1,1,MOZ,Desconhecido,1.0
+sanitation,directly to open sources,Other unimproved,Other,other_unimproved,1,1,BGD,Directly to open sources,1.0
+sanitation,dk,DK/missing,,dk_missing,10,5,KEN;KHM;MNG;NGA;UGA,DK,1.0
+sanitation,dk/declined,DK/missing,,dk_missing,1,1,KHM,DK/declined,1.0
+sanitation,do not know,DK/missing,,dk_missing,3,2,IDN;IND,Do not know,1.0
+sanitation,doesn t have a flush toilet,Other unimproved,Other,other_unimproved,2,2,ETH;KEN,Doesn't have a flush toilet,1.0
+sanitation,domestic connection,Flush/toilets,,,1,1,GHA,Domestic Connection*,1.0
+sanitation,don t know,Other unimproved,Other,other_unimproved,1,1,GHA,don't know,1.0
+sanitation,double vault,Other improved,Other,other_improved,1,1,AFG,Double vault,1.0
+sanitation,dry pit latrine,Dry latrines,Traditional latrine,,6,1,PAK,Dry pit latrine,1.0
+sanitation,dry pit latrine pit latrine with slab,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,2,1,NGA,Dry pit latrine: pit latrine with slab,1.0
+sanitation,dry pit latrine pit latrine without slab/open pit,Dry latrines,Pit latrine without slab/open pit,pit_latrine_without_slab,2,1,NGA,Dry pit latrine: pit latrine without slab/open pit,1.0
+sanitation,dry pit latrine with slab,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,2,1,KHM,Dry pit latrine with slab,1.0
+sanitation,dry pit latrine without slab,Dry latrines,Pit latrine without slab/open pit,pit_latrine_without_slab,2,1,KHM,Dry pit latrine without slab,1.0
+sanitation,dry raised latrine,Dry latrines,Hanging toilet/hanging latrine,hanging_latrine,8,1,PAK,Dry raised latrine,0.6666666666666666
+sanitation,dry raised latrine,Dry latrines,Other,,4,1,PAK,dry raised latrine,0.3333333333333333
+sanitation,dry toilet,Dry latrines,Traditional latrine,,3,1,IND,Dry toilet,0.75
+sanitation,dry toilet,Other unimproved,Other,other_unimproved,1,1,IND,Dry toilet,0.25
+sanitation,eco sanitation,Other improved,Other,other_improved,2,1,AFG,Eco sanitation,1.0
+sanitation,ecosan,Composting toilets,,composting_toilet,4,2,TZA;UGA,Ecosan,0.6666666666666666
+sanitation,ecosan,Composting toilets,Composting toilet (private),composting_toilet,1,1,IND,Ecosan,0.16666666666666666
+sanitation,ecosan,Other improved,Other,other_improved,1,1,UGA,Ecosan,0.16666666666666666
+sanitation,ecosan comp ost toilet,Composting toilets,,composting_toilet,1,1,UGA,"Ecosan (Comp
+ost Toilet)",1.0
+sanitation,ecosan compost toilet,Composting toilets,,composting_toilet,4,1,UGA,Ecosan (compost toilet),1.0
+sanitation,ecosan shared and public,Composting toilets,Composting toilet (shared),composting_toilet,1,1,IND,Ecosan (shared and public),1.0
+sanitation,enviro loo,Composting toilets,,composting_toilet,1,1,GHA,Enviro Loo,0.5
+sanitation,enviro loo,Other improved,Other,other_improved,1,1,GHA,Enviro Loo,0.5
+sanitation,falsh to safety tank,Flush and pour flush,to septic tank,flush_to_septic_tank,2,1,BGD,Falsh to safety tank,1.0
+sanitation,family flush or pour toilet to septic tank or pit,Flush/toilets,to septic tank,flush_to_septic_tank,1,1,AFG,Family flush or pour toilet to septic tank or pit,1.0
+sanitation,family flush toilet to open drain,Flush/toilets,to elsewhere,flush_to_open_drain,1,1,AFG,Family flush toilet to open drain,1.0
+sanitation,family pit latrine with slab or covered,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,1,1,AFG,Family pit latrine - with slab or covered,1.0
+sanitation,family pit latrine without slab or open,Dry latrines,Pit latrine without slab/open pit,pit_latrine_without_slab,1,1,AFG,Family pit latrine - without slab or open,1.0
+sanitation,family simple unit,Dry latrines,Traditional latrine,,1,1,MNG,family simple unit,1.0
+sanitation,family ventilated improved pit latrine,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,1,1,AFG,Family ventilated improved pit latrine,1.0
+sanitation,fecalismo ao ceu aberto nenhum sanitario/ar livre/mato,"No facility, bush, field",,no_facility,1,1,MOZ,Fecalismo ao céu aberto (nenhum sanitário/ar livre/mato),1.0
+sanitation,field forest,"No facility, bush, field",,no_facility,1,1,ETH,Field Forest,1.0
+sanitation,field/forest,"No facility, bush, field",,no_facility,8,1,ETH,Field/forest,1.0
+sanitation,field/open spaces,"No facility, bush, field",,no_facility,1,1,PAK,field/open spaces,1.0
+sanitation,flash to open drainage,Flush and pour flush,to elsewhere,flush_to_open_drain,3,1,BGD,Flash to open drainage,1.0
+sanitation,flash to protected pit,Flush and pour flush,to pit,flush_to_pit,3,1,BGD,Flash to protected pit,1.0
+sanitation,flash to safety tank,Flush and pour flush,to septic tank,flush_to_septic_tank,1,1,BGD,Flash to safety tank,1.0
+sanitation,flash to sewerage system,Flush and pour flush,to piped sewer system,flush_to_sewer,3,1,BGD,Flash to sewerage system,1.0
+sanitation,flash to unidentified area,Flush and pour flush,to unknown place/ not sure/DK,flush_unknown_destination,3,1,BGD,Flash to unidentified area,1.0
+sanitation,flsuh to septic tank,Flush and pour flush,to septic tank,flush_to_septic_tank,1,1,MOZ,Flsuh to septic tank,1.0
+sanitation,flsuh to unknown,Flush and pour flush,to unknown place/ not sure/DK,flush_unknown_destination,1,1,ETH,Flsuh to unknown,1.0
+sanitation,fluished to somewhere else,Flush and pour flush,to elsewhere,flush_to_open_drain,4,1,ZMB,Fluished to somewhere else,1.0
+sanitation,flush,Flush/toilets,,,5,4,NGA;NPL;PAK;UGA,Flush,0.5555555555555556
+sanitation,flush,Flush and pour flush,,,4,1,AFG,Flush,0.4444444444444444
+sanitation,flush bio digester biofil,Other improved,Other,other_improved,3,3,GHA;UGA;ZMB,"Flush, bio-digester (biofil)",1.0
+sanitation,flush communal,Flush/toilets,to piped sewer system,flush_to_sewer,1,1,ZMB,Flush communal,1.0
+sanitation,flush connected open drain,Flush and pour flush,to elsewhere,flush_to_open_drain,4,1,PAK,flush connected open drain,1.0
+sanitation,flush connected to open drain,Flush and pour flush,to elsewhere,flush_to_open_drain,6,1,PAK,flush connected to open drain,1.0
+sanitation,flush connected to open drains,Flush and pour flush,to elsewhere,flush_to_open_drain,2,1,PAK,flush connected to open drains,1.0
+sanitation,flush connected to pit,Flush and pour flush,to pit,flush_to_pit,3,1,PAK,flush connected to pit,1.0
+sanitation,flush connected to public sewerage,Flush and pour flush,to piped sewer system,flush_to_sewer,2,1,PAK,flush connected to public sewerage,1.0
+sanitation,flush connected to septic tank,Flush and pour flush,to septic tank,flush_to_septic_tank,3,1,PAK,flush connected to septic tank,1.0
+sanitation,flush connected to sewerage,Flush and pour flush,to piped sewer system,flush_to_sewer,2,1,PAK,flush connected to sewerage,1.0
+sanitation,flush connected with open drain,Flush/toilets,to elsewhere,flush_to_open_drain,1,1,PAK,Flush connected with open drain,1.0
+sanitation,flush don t know where,Flush and pour flush,to unknown place/ not sure/DK,flush_unknown_destination,34,10,BGD;ETH;GHA;IND;KEN;KHM;NGA;TZA;UGA;ZMB,"flush, don't know where",0.5573770491803278
+sanitation,flush don t know where,Flush/toilets,to unknown place/ not sure/DK,flush_unknown_destination,23,10,BGD;GHA;IND;KEN;MOZ;NGA;NPL;PAK;TZA;ZMB,Flush - don't know where,0.3770491803278688
+sanitation,flush don t know where,Pour flush latrines,to unknown place/ not sure/DK,flush_unknown_destination,2,1,IND,Flush - don't know where,0.03278688524590164
+sanitation,flush don t know where,Flush and pour flush,to elsewhere,flush_to_open_drain,1,1,GHA,"Flush, don't know where",0.01639344262295082
+sanitation,flush don t know where,Flush/toilets,to elsewhere,flush_to_open_drain,1,1,KHM,"Flush, don't know where",0.01639344262295082
+sanitation,flush dont know where,Flush/toilets,to unknown place/ not sure/DK,flush_unknown_destination,1,1,ZMB,Flush dont know where,1.0
+sanitation,flush elsewhere,Flush/toilets,to elsewhere,flush_to_open_drain,1,1,IDN,flush elsewhere,1.0
+sanitation,flush in dwelling to septic tank,Flush/toilets,to septic tank,flush_to_septic_tank,1,1,TZA,Flush in dwelling to septic tank,1.0
+sanitation,flush in dwelling to sewage system,Flush/toilets,to piped sewer system,flush_to_sewer,1,1,TZA,Flush in dwelling to sewage system,1.0
+sanitation,flush in house,Flush/toilets,Private flush/toilet,,1,1,MOZ,Flush in house,1.0
+sanitation,flush latirnes,Pour flush latrines,,,1,1,NPL,Flush latirnes,1.0
+sanitation,flush latrine,Pour flush latrines,,,2,1,AFG,Flush latrine,0.6666666666666666
+sanitation,flush latrine,Flush/toilets,,,1,1,AFG,Flush latrine,0.3333333333333333
+sanitation,flush latrine connected to open drain,Flush and pour flush,to elsewhere,flush_to_open_drain,1,1,BGD,Flush latrine connected to open drain,1.0
+sanitation,flush latrine connected with septic tank,Flush/toilets,to septic tank,flush_to_septic_tank,1,1,PAK,Flush latrine connected with septic tank,1.0
+sanitation,flush latrine connected with water borne sewerage system,Flush/toilets,to piped sewer system,flush_to_sewer,1,1,PAK,Flush latrine connected with water-borne sewerage system,1.0
+sanitation,flush municipal,Flush/toilets,to piped sewer system,flush_to_sewer,1,1,NPL,flush - municipal,1.0
+sanitation,flush not to sewer/septic tank/pit latrine,Flush/toilets,to elsewhere,flush_to_open_drain,1,1,NPL,Flush not to sewer/septic tank/pit latrine,1.0
+sanitation,flush not to sewer/septic/pit,Flush/toilets,to elsewhere,flush_to_open_drain,1,1,IND,Flush not to sewer/septic/pit,1.0
+sanitation,flush or pour flush to elsewhere,Flush/toilets,to elsewhere,flush_to_open_drain,1,1,NGA,Flush or pour flush to elsewhere,1.0
+sanitation,flush or pour flush to piped sewer system,Flush/toilets,to piped sewer system,flush_to_sewer,2,2,MNG;NGA,Flush or pour flush to piped sewer system,1.0
+sanitation,flush or pour flush to piped sewer system septic tank pit latrine/dk,Flush/toilets,,,1,1,NGA,"Flush or pour flush to piped sewer system, septic tank, pit latrine/DK",1.0
+sanitation,flush or pour flush to pit,Flush/toilets,to pit,flush_to_pit,2,2,MNG;NGA,Flush or pour flush to pit,1.0
+sanitation,flush or pour flush to septic tank,Flush/toilets,to septic tank,flush_to_septic_tank,2,2,MNG;NGA,Flush or pour flush to septic tank,1.0
+sanitation,flush or pour flush to unknown place/not sure/dk,Flush/toilets,to unknown place/ not sure/DK,flush_unknown_destination,1,1,NGA,Flush or pour flush to unknown place/ not sure/DK,1.0
+sanitation,flush or pour flush toilet,Flush and pour flush,,,4,2,GHA;KEN,Flush or pour flush toilet,0.6666666666666666
+sanitation,flush or pour flush toilet,Flush and pour flush,to piped sewer system,flush_to_sewer,1,1,TZA,Flush or pour flush toilet,0.16666666666666666
+sanitation,flush or pour flush toilet,Flush/toilets,,,1,1,UGA,Flush or pour flush toilet,0.16666666666666666
+sanitation,flush outside dwelling to septic tank,Flush/toilets,to septic tank,flush_to_septic_tank,1,1,TZA,Flush outside dwelling to septic tank,1.0
+sanitation,flush outside dwelling to sewage system,Flush/toilets,to piped sewer system,flush_to_sewer,1,1,TZA,Flush outside dwelling to sewage system,1.0
+sanitation,flush private,Pour flush latrines,to piped sewer system,flush_to_sewer,1,1,ETH,Flush Private,1.0
+sanitation,flush public drainage,Flush/toilets,to piped sewer system,flush_to_sewer,4,1,NPL,Flush (public drainage),1.0
+sanitation,flush septic tank,Flush/toilets,to septic tank,flush_to_septic_tank,5,1,NPL,flush - septic tank,1.0
+sanitation,flush shared,Pour flush latrines,to piped sewer system,flush_to_sewer,1,1,ETH,Flush Shared,1.0
+sanitation,flush system,Flush/toilets,to piped sewer system,flush_to_sewer,2,1,IND,Flush System *,1.0
+sanitation,flush to a closed drain,Flush/toilets,to piped sewer system,flush_to_sewer,1,1,IND,Flush to a closed drain,1.0
+sanitation,flush to a closed drain shared and public,Flush/toilets,to piped sewer system,flush_to_sewer,1,1,IND,Flush to a closed drain (shared and public),1.0
+sanitation,flush to an open area/open drain/unlined hole in the ground,Flush/toilets,to elsewhere,flush_to_open_drain,1,1,IND,Flush to an open area/open drain/unlined hole in the ground,1.0
+sanitation,flush to an open area/open drain/unlined hole in the ground shared and public,Flush/toilets,to elsewhere,flush_to_open_drain,1,1,IND,Flush to an open area/open drain/unlined hole in the ground (shared and public),1.0
+sanitation,flush to bio septic tank,Other improved,Other,other_improved,1,1,KEN,Flush To Bio-Septic Tank,1.0
+sanitation,flush to cess pool,Flush/toilets,to pit,flush_to_pit,1,1,KEN,Flush To Cess Pool,1.0
+sanitation,flush to cesspit/cesspool with discharge line to surface,Flush/toilets,to pit,flush_to_pit,1,1,KHM,flush to cesspit/cesspool with discharge line to surface,1.0
+sanitation,flush to cesspit/cesspool with underground infiltration,Flush/toilets,to pit,flush_to_pit,1,1,KHM,flush to cesspit/cesspool with underground infiltration,1.0
+sanitation,flush to dk where,Flush and pour flush,to unknown place/ not sure/DK,flush_unknown_destination,3,2,MNG;UGA,Flush To Dk Where,0.75
+sanitation,flush to dk where,Flush/toilets,to unknown place/ not sure/DK,flush_unknown_destination,1,1,NGA,FLUSH TO DK WHERE,0.25
+sanitation,flush to do not know where,Flush and pour flush,to unknown place/ not sure/DK,flush_unknown_destination,1,1,BGD,Flush to do not know where,0.5
+sanitation,flush to do not know where,Flush/toilets,to unknown place/ not sure/DK,flush_unknown_destination,1,1,ETH,Flush to do not know where,0.5
+sanitation,flush to don t know,Flush/toilets,to unknown place/ not sure/DK,flush_unknown_destination,1,1,NPL,Flush to don't know,1.0
+sanitation,flush to don t know where,Flush and pour flush,to unknown place/ not sure/DK,flush_unknown_destination,2,2,KEN;NGA,Flush to Don't know where,0.5
+sanitation,flush to don t know where,Flush/toilets,to unknown place/ not sure/DK,flush_unknown_destination,2,2,GHA;KHM,Flush to don't know where,0.5
+sanitation,flush to elsewhere,Flush/toilets,to elsewhere,flush_to_open_drain,3,3,BGD;GHA;NPL,Flush to elsewhere,1.0
+sanitation,flush to main sewer,Flush/toilets,to piped sewer system,flush_to_sewer,1,1,KEN,Flush To Main Sewer,1.0
+sanitation,flush to open drain,Flush/toilets,to elsewhere,flush_to_open_drain,4,3,ETH;KHM;NGA,Flush to open drain,0.5
+sanitation,flush to open drain,Flush and pour flush,to elsewhere,flush_to_open_drain,3,2,BGD;UGA,Flush to open drain,0.375
+sanitation,flush to open drain,Other unimproved,Other,other_unimproved,1,1,NGA,Flush to open drain,0.125
+sanitation,flush to open drain flush to somewhere else,Flush/toilets,to elsewhere,flush_to_open_drain,1,1,NGA,FLUSH TO OPEN DRAIN + FLUSH TO SOMEWHERE ELSE,1.0
+sanitation,flush to open drain/somewhere else,Flush and pour flush,to elsewhere,flush_to_open_drain,1,1,NGA,flush to open drain/somewhere else,1.0
+sanitation,flush to open sources,Flush and pour flush,to elsewhere,flush_to_open_drain,1,1,BGD,Flush to open sources,1.0
+sanitation,flush to pipe sewer system,Flush and pour flush,to piped sewer system,flush_to_sewer,4,1,ZMB,Flushed to pipe sewer system,1.0
+sanitation,flush to piped sewage system,Flush and pour flush,to piped sewer system,flush_to_sewer,3,3,BGD;ETH;NGA,Flush to piped sewage system,1.0
+sanitation,flush to piped sewer,Flush/toilets,to piped sewer system,flush_to_sewer,5,3,MOZ;NGA;NPL,Flush to piped sewer,0.7142857142857143
+sanitation,flush to piped sewer,Flush and pour flush,to piped sewer system,flush_to_sewer,2,2,NPL;TZA,Flush to piped sewer,0.2857142857142857
+sanitation,flush to piped sewer sustem,Flush and pour flush,to piped sewer system,flush_to_sewer,1,1,AFG,flush to piped sewer sustem,1.0
+sanitation,flush to piped sewer system,Flush and pour flush,to piped sewer system,flush_to_sewer,48,12,BGD;ETH;GHA;IND;KEN;KHM;MNG;NGA;PAK;TZA;UGA;ZMB,Flush to piped sewer system,0.5454545454545454
+sanitation,flush to piped sewer system,Flush/toilets,to piped sewer system,flush_to_sewer,40,15,AFG;BGD;ETH;GHA;IND;KEN;KHM;MNG;MOZ;NGA;NPL;PAK;TZA;UGA;ZMB,Flush to piped sewer system,0.45454545454545453
+sanitation,flush to pit,Flush and pour flush,to pit,flush_to_pit,2,2,MOZ;PAK,Flush to pit,0.6666666666666666
+sanitation,flush to pit,Flush/toilets,to pit,flush_to_pit,1,1,NPL,Flush to pit,0.3333333333333333
+sanitation,flush to pit latrine,Flush and pour flush,to pit,flush_to_pit,52,14,AFG;BGD;ETH;GHA;IND;KEN;KHM;MNG;NGA;NPL;PAK;TZA;UGA;ZMB,flush to pit latrine,0.5777777777777777
+sanitation,flush to pit latrine,Flush/toilets,to pit,flush_to_pit,34,13,BGD;ETH;GHA;IND;KEN;MNG;MOZ;NGA;NPL;PAK;TZA;UGA;ZMB,Flush to pit (latrine),0.37777777777777777
+sanitation,flush to pit latrine,Pour flush latrines,to pit,flush_to_pit,3,2,IND;KHM,Flush - to pit latrine,0.03333333333333333
+sanitation,flush to pit latrine,Flush/toilets,to unknown place/ not sure/DK,flush_unknown_destination,1,1,KHM,flush to pit latrine,0.011111111111111112
+sanitation,flush to pit latrine and cesspool,Flush and pour flush,to pit,flush_to_pit,1,1,KEN,Flush to Pit Latrine and cesspool,1.0
+sanitation,flush to pit latrine bio digester biofil,Flush/toilets,to pit,flush_to_pit,1,1,GHA,flush to pit latrine + bio-digester (biofil),1.0
+sanitation,flush to pit/cesspool,Flush and pour flush,to pit,flush_to_pit,1,1,KHM,Flush to pit/cesspool,0.5
+sanitation,flush to pit/cesspool,Flush/toilets,to pit,flush_to_pit,1,1,KHM,Flush to pit /cesspool,0.5
+sanitation,flush to septic,Flush and pour flush,to septic tank,flush_to_septic_tank,3,3,KHM;NGA;NPL,Flush to septic,0.75
+sanitation,flush to septic,Flush/toilets,to septic tank,flush_to_septic_tank,1,1,IDN,flush to septic,0.25
+sanitation,flush to septic tank,Flush and pour flush,to septic tank,flush_to_septic_tank,71,14,AFG;BGD;ETH;GHA;IND;KEN;KHM;MNG;NGA;NPL;PAK;TZA;UGA;ZMB,flush to septic tank,0.6016949152542372
+sanitation,flush to septic tank,Flush/toilets,to septic tank,flush_to_septic_tank,45,13,BGD;GHA;IDN;IND;KEN;MNG;MOZ;NGA;NPL;PAK;TZA;UGA;ZMB,Flush to septic tank,0.3813559322033898
+sanitation,flush to septic tank,Flush and pour flush,to pit,flush_to_pit,1,1,KHM,Flush to septic tank,0.00847457627118644
+sanitation,flush to septic tank,Flush/toilets,to pit,flush_to_pit,1,1,KHM,Flush to septic tank,0.00847457627118644
+sanitation,flush to septic tank not shared,Flush/toilets,to septic tank,flush_to_septic_tank,1,1,NGA,"Flush To Septic Tank, not shared",1.0
+sanitation,flush to septic tank shared,Flush/toilets,to septic tank,flush_to_septic_tank,1,1,NGA,"Flush To Septic Tank, shared",1.0
+sanitation,flush to septic tank with discharge line to surface,Flush/toilets,to septic tank,flush_to_septic_tank,1,1,KHM,flush to septic tank with discharge line to surface,1.0
+sanitation,flush to septic tank with underground infiltration well/field,Flush/toilets,to septic tank,flush_to_septic_tank,1,1,KHM,flush to septic tank with underground infiltration well/field,1.0
+sanitation,flush to septictank,Flush/toilets,to septic tank,flush_to_septic_tank,1,1,ETH,Flush to septictank,1.0
+sanitation,flush to sewage,Flush and pour flush,to piped sewer system,flush_to_sewer,3,3,KEN;NGA;ZMB,Flush to sewage,0.5
+sanitation,flush to sewage,Flush/toilets,to piped sewer system,flush_to_sewer,3,2,AFG;NGA,Flush to sewage,0.5
+sanitation,flush to sewage not shared,Flush/toilets,to piped sewer system,flush_to_sewer,1,1,NGA,"Flush To Sewage, not shared",1.0
+sanitation,flush to sewage shared,Flush/toilets,to piped sewer system,flush_to_sewer,1,1,NGA,"Flush To Sewage, shared",1.0
+sanitation,flush to sewage system,Flush and pour flush,to piped sewer system,flush_to_sewer,1,1,NGA,Flush to sewage system,1.0
+sanitation,flush to sewage system or septic tank,Flush/toilets,,,1,1,IND,Flush to sewage system or septic tank,1.0
+sanitation,flush to sewage system/septic tank,Flush/toilets,to unknown place/ not sure/DK,flush_unknown_destination,1,1,KEN,flush to sewage system/septic tank,0.5
+sanitation,flush to sewage system/septic tank,Flush/toilets,,,1,1,MNG,Flush to sewage system/ septic tank,0.5
+sanitation,flush to sewage/septic system,Flush/toilets,,,1,1,AFG,Flush to sewage/septic system,1.0
+sanitation,flush to sewer,Flush and pour flush,to piped sewer system,flush_to_sewer,8,4,KEN;NGA;NPL;PAK,Flush to sewer,0.8888888888888888
+sanitation,flush to sewer,Flush/toilets,to piped sewer system,flush_to_sewer,1,1,IDN,flush to sewer,0.1111111111111111
+sanitation,flush to sewer system,Flush and pour flush,to piped sewer system,flush_to_sewer,1,1,ETH,Flush to sewer system,0.5
+sanitation,flush to sewer system,Flush/toilets,to piped sewer system,flush_to_sewer,1,1,PAK,Flush to sewer system,0.5
+sanitation,flush to sewer system/septic tank,Flush/toilets,,,1,1,ZMB,Flush to sewer system/ septic tank,1.0
+sanitation,flush to sewer/septic/pit,Flush/toilets,,,1,1,IND,Flush to sewer/septic/pit,1.0
+sanitation,flush to sewerage,Flush and pour flush,to piped sewer system,flush_to_sewer,5,2,KHM;PAK,Flush to sewerage,0.8333333333333334
+sanitation,flush to sewerage,Flush/toilets,to piped sewer system,flush_to_sewer,1,1,PAK,Flush to sewerage,0.16666666666666666
+sanitation,flush to single pit/double pit,Flush/toilets,to pit,flush_to_pit,1,1,IND,Flush to single pit/double pit,1.0
+sanitation,flush to single pit/double pit shared and public,Flush/toilets,to pit,flush_to_pit,1,1,IND,Flush to single pit/double pit (shared and public),1.0
+sanitation,flush to somewhere else,Flush and pour flush,to elsewhere,flush_to_open_drain,41,12,AFG;BGD;ETH;GHA;IND;KEN;KHM;NGA;NPL;TZA;UGA;ZMB,flush to somewhere else,0.5540540540540541
+sanitation,flush to somewhere else,Flush/toilets,to elsewhere,flush_to_open_drain,29,11,BGD;GHA;IND;KEN;MOZ;NGA;NPL;PAK;TZA;UGA;ZMB,Flush to somewhere else,0.3918918918918919
+sanitation,flush to somewhere else,Pour flush latrines,to elsewhere,flush_to_open_drain,2,1,IND,Flush - to somewhere else,0.02702702702702703
+sanitation,flush to somewhere else,Flush and pour flush,to unknown place/ not sure/DK,flush_unknown_destination,1,1,GHA,Flush to somewhere else,0.013513513513513514
+sanitation,flush to somewhere else,Flush/toilets,to unknown place/ not sure/DK,flush_unknown_destination,1,1,KHM,Flush to somewhere else,0.013513513513513514
+sanitation,flush to somewhere esse,Flush and pour flush,to elsewhere,flush_to_open_drain,1,1,PAK,Flush to somewhere esse,1.0
+sanitation,flush to somewhere lese,Flush and pour flush,to elsewhere,flush_to_open_drain,1,1,IND,Flush to somewhere lese,1.0
+sanitation,flush to twin pit latin twin pits,Flush/toilets,to pit,flush_to_pit,1,1,KHM,Flush to twin pit Latin (Twin Pits),1.0
+sanitation,flush to twin pit latrine,Pour flush latrines,to pit,flush_to_pit,1,1,KHM,Flush to twin pit latrine,1.0
+sanitation,flush to unknown,Flush/toilets,to unknown place/ not sure/DK,flush_unknown_destination,1,1,BGD,Flush to unknown,1.0
+sanitation,flush to unknown place,Flush and pour flush,to unknown place/ not sure/DK,flush_unknown_destination,1,1,NPL,Flush to unknown place,0.5
+sanitation,flush to unknown place,Flush/toilets,to unknown place/ not sure/DK,flush_unknown_destination,1,1,NGA,flush to unknown place,0.5
+sanitation,flush to unknown place/not sure,Flush and pour flush,to unknown place/ not sure/DK,flush_unknown_destination,1,1,NGA,flush to unknown place/not sure,1.0
+sanitation,flush to unknown place/not sure/dk where,Flush/toilets,to unknown place/ not sure/DK,flush_unknown_destination,3,2,BGD;NGA,Flush to unknown place/not sure/DK where,0.6
+sanitation,flush to unknown place/not sure/dk where,Flush and pour flush,to unknown place/ not sure/DK,flush_unknown_destination,2,2,KEN;NGA,Flush to unknown place/not sure/dk where,0.4
+sanitation,flush to unknown place/not sure/don t know,Flush and pour flush,to unknown place/ not sure/DK,flush_unknown_destination,1,1,BGD,Flush to unknown place/not sure/don't know,1.0
+sanitation,flush to unknown place/not sure/don t know where,Flush and pour flush,to unknown place/ not sure/DK,flush_unknown_destination,1,1,GHA,Flush to unknown place/not sure / don't know where,1.0
+sanitation,flush to unknown place/not sure/dont know where,Flush and pour flush,to unknown place/ not sure/DK,flush_unknown_destination,1,1,NGA,Flush to unknown place/not sure/dont know where,1.0
+sanitation,flush toilet,Flush/toilets,,,62,12,AFG;ETH;GHA;IND;KEN;KHM;MOZ;NGA;NPL;TZA;UGA;ZMB,Flush toilet,0.9253731343283582
+sanitation,flush toilet,Flush and pour flush,to unknown place/ not sure/DK,flush_unknown_destination,1,1,TZA,FLUSH TOILET,0.014925373134328358
+sanitation,flush toilet,Flush/toilets,to piped sewer system,flush_to_sewer,1,1,KEN,Flush Toilet,0.014925373134328358
+sanitation,flush toilet,Flush/toilets,to unknown place/ not sure/DK,flush_unknown_destination,1,1,KEN,flush toilet,0.014925373134328358
+sanitation,flush toilet,Pour flush latrines,to piped sewer system,flush_to_sewer,1,1,TZA,Flush toilet,0.014925373134328358
+sanitation,flush toilet,Pour flush latrines,,,1,1,TZA,Flush toilet,0.014925373134328358
+sanitation,flush toilet connected to central system/own,Flush/toilets,to piped sewer system,flush_to_sewer,1,1,MNG,flush toilet connected to central system/own,1.0
+sanitation,flush toilet connected to central system/shared,Flush/toilets,to piped sewer system,flush_to_sewer,1,1,MNG,flush toilet connected to central system/shared,1.0
+sanitation,flush toilet connected to sewerage,Flush/toilets,to piped sewer system,flush_to_sewer,1,1,KHM,Flush toilet connected to sewerage,1.0
+sanitation,flush toilet inside house,Flush/toilets,Private flush/toilet,,1,1,TZA,Flush Toilet Inside House,1.0
+sanitation,flush toilet outside house,Flush/toilets,Public/shared flush/toilet,,1,1,TZA,Flush Toilet Outside House,1.0
+sanitation,flush toilet owned,Flush/toilets,Private flush/toilet,,1,1,UGA,Flush Toilet (Owned),1.0
+sanitation,flush toilet pour,Pour flush latrines,to piped sewer system,flush_to_sewer,1,1,UGA,Flush toilet (pour),0.5
+sanitation,flush toilet pour,Pour flush latrines,,,1,1,UGA,Flush Toilet (pour),0.5
+sanitation,flush toilet private,Flush/toilets,Private flush/toilet,,7,2,ETH;UGA,* Flush toilet private,0.875
+sanitation,flush toilet private,Pour flush latrines,Private pour flush latrine,,1,1,UGA,Flush toilet (private),0.125
+sanitation,flush toilet public sewerage,Flush and pour flush,to piped sewer system,flush_to_sewer,1,1,NPL,Flush toilet (public sewerage),0.5
+sanitation,flush toilet public sewerage,Flush/toilets,to piped sewer system,flush_to_sewer,1,1,NPL,Flush toilet (public sewerage),0.5
+sanitation,flush toilet septic tank,Flush and pour flush,to septic tank,flush_to_septic_tank,1,1,NPL,Flush toilet (septic tank),1.0
+sanitation,flush toilet shared,Flush/toilets,Public/shared flush/toilet,,8,2,ETH;UGA,* Flush toilet shared,0.8
+sanitation,flush toilet shared,Pour flush latrines,Public/shared pour flush latrine,,1,1,UGA,Flush toilet (shared),0.1
+sanitation,flush toilet shared,Pour flush latrines,to piped sewer system,flush_to_sewer,1,1,UGA,Flush toilet (shared),0.1
+sanitation,flush toilet shared/public,Flush/toilets,Public/shared flush/toilet,,1,1,IDN,flush toilet : shared / public,1.0
+sanitation,flush toilet to elsewhere,Flush and pour flush,to elsewhere,flush_to_open_drain,3,3,ETH;KEN;MOZ,Flushed toilet to elsewhere,1.0
+sanitation,flush toilet to piped sewer system,Flush and pour flush,to piped sewer system,flush_to_sewer,6,6,ETH;GHA;KEN;MOZ;UGA;ZMB,Flush toilet to piped sewer system,1.0
+sanitation,flush toilet to pit latrine,Flush and pour flush,to pit,flush_to_pit,6,6,ETH;GHA;KEN;MOZ;UGA;ZMB,Flushed toilet to pit latrine,1.0
+sanitation,flush toilet to septic tank,Flush and pour flush,to septic tank,flush_to_septic_tank,7,7,ETH;GHA;KEN;MOZ;NGA;UGA;ZMB,Flushed toilet to septic tank,1.0
+sanitation,flush toilet to sewer,Flush and pour flush,to piped sewer system,flush_to_sewer,1,1,NGA,Flush toilet to sewer,1.0
+sanitation,flush toilet to sewer system,Flush and pour flush,to piped sewer system,flush_to_sewer,1,1,AFG,Flush toilet to sewer system,1.0
+sanitation,flush toilet with cistern,Flush/toilets,,,2,1,TZA,Flush toilet with cistern,0.6666666666666666
+sanitation,flush toilet with cistern,Flush and pour flush,to pit,flush_to_pit,1,1,TZA,FLUSH TOILET WITH CISTERN,0.3333333333333333
+sanitation,flush toilet/private,Flush/toilets,Private flush/toilet,,1,1,UGA,Flush toilet/private,1.0
+sanitation,flush toilet/shared,Flush/toilets,Public/shared flush/toilet,,1,1,UGA,Flush toilet/shared,1.0
+sanitation,flush toilet1,Flush/toilets,,,1,1,IND,Flush Toilet1,1.0
+sanitation,flush tolet to septic tank,Flush/toilets,to septic tank,flush_to_septic_tank,1,1,NPL,Flush tolet to septic tank,1.0
+sanitation,flush unknown,Flush/toilets,to unknown place/ not sure/DK,flush_unknown_destination,1,1,IDN,flush unknown,1.0
+sanitation,flush with no septic tank,Other improved,Other,other_improved,1,1,IDN,flush with no septic tank,1.0
+sanitation,flush/four flush not to sewer/septic tanks/pit latrine,Flush/toilets,to elsewhere,flush_to_open_drain,1,1,AFG,flush /four flush not to sewer/septic tanks/pit latrine,1.0
+sanitation,flush/pour flush,Flush and pour flush,,,1,1,TZA,Flush/pour flush,0.5
+sanitation,flush/pour flush,Pour flush latrines,,,1,1,KHM,Flush/pour flush,0.5
+sanitation,flush/pour flush flush to dk where,Flush and pour flush,to unknown place/ not sure/DK,flush_unknown_destination,4,4,GHA;MNG;NGA;PAK,Flush / pour flush: flush to dk where,1.0
+sanitation,flush/pour flush flush to don t know where,Flush and pour flush,to unknown place/ not sure/DK,flush_unknown_destination,2,1,NGA,Flush/pour flush - flush to don?t know where,1.0
+sanitation,flush/pour flush flush to open drain,Flush and pour flush,to elsewhere,flush_to_open_drain,6,4,GHA;MNG;NGA;PAK,Flush / pour flush: flush to open drain,1.0
+sanitation,flush/pour flush flush to piped sewer system,Flush and pour flush,to piped sewer system,flush_to_sewer,6,4,GHA;MNG;NGA;PAK,Flush / pour flush: flush to piped sewer system,0.8571428571428571
+sanitation,flush/pour flush flush to piped sewer system,Flush/toilets,to piped sewer system,flush_to_sewer,1,1,MNG,Flush/pour flush: Flush to piped sewer system,0.14285714285714285
+sanitation,flush/pour flush flush to pit latrine,Flush and pour flush,to pit,flush_to_pit,5,3,GHA;NGA;PAK,Flush / pour flush: flush to pit latrine,0.8333333333333334
+sanitation,flush/pour flush flush to pit latrine,Flush/toilets,to pit,flush_to_pit,1,1,MNG,Flush/pour flush: Flush to pit (latrine),0.16666666666666666
+sanitation,flush/pour flush flush to pit/cesspool,Flush and pour flush,to pit,flush_to_pit,1,1,MNG,flush/ pour flush: flush to pit/cesspool,1.0
+sanitation,flush/pour flush flush to septic tank,Flush and pour flush,to septic tank,flush_to_septic_tank,6,4,GHA;MNG;NGA;PAK,Flush / pour flush: flush to septic tank,0.8571428571428571
+sanitation,flush/pour flush flush to septic tank,Flush/toilets,to septic tank,flush_to_septic_tank,1,1,MNG,Flush/pour flush: Flush to septic tank,0.14285714285714285
+sanitation,flush/pour flush flush to somewhere else,Flush/toilets,to elsewhere,flush_to_open_drain,1,1,MNG,Flush/pour flush: Flush to somewhere else,1.0
+sanitation,flush/pour flush latrine connected to pit latrine,Flush/toilets,to pit,flush_to_pit,1,1,ETH,Flush /Pour flush latrine connected to pit latrine,1.0
+sanitation,flush/pour flush latrine connected to septic tank,Flush/toilets,to septic tank,flush_to_septic_tank,1,1,ETH,Flush /Pour flush latrine connected to septic tank,1.0
+sanitation,flush/pour flush latrine connected to sewer system,Flush/toilets,to piped sewer system,flush_to_sewer,1,1,ETH,Flush /Pour flush latrine connected to sewer system,1.0
+sanitation,flush/pour flush latrine connected to somewhere else,Flush/toilets,to elsewhere,flush_to_open_drain,1,1,ETH,Flush /Pour flush latrine connected to somewhere else,1.0
+sanitation,flush/pour flush not to sewer/septic tank,Flush and pour flush,to elsewhere,flush_to_open_drain,4,2,GHA;UGA,Flush/ pour flush not to sewer/septic tank,1.0
+sanitation,flush/pour flush not to sewer/septic tank/pit latrine,Flush and pour flush,to elsewhere,flush_to_open_drain,4,4,AFG;ETH;PAK;UGA,Flush/pour flush not to sewer/septic tank/pit latrine,0.8
+sanitation,flush/pour flush not to sewer/septic tank/pit latrine,Flush/toilets,to elsewhere,flush_to_open_drain,1,1,ZMB,Flush/pour flush not to sewer/septic tank/pit latrine,0.2
+sanitation,flush/pour flush not to sewer/septic/pit,Flush/toilets,to unknown place/ not sure/DK,flush_unknown_destination,1,1,KHM,Flush/pour flush not to sewer/septic/pit,1.0
+sanitation,flush/pour flush to a pit latrine,Flush and pour flush,to pit,flush_to_pit,1,1,UGA,Flush/pour flush to a pit latrine,1.0
+sanitation,flush/pour flush to dk,Flush and pour flush,to unknown place/ not sure/DK,flush_unknown_destination,1,1,KHM,Flush/pour flush to DK,1.0
+sanitation,flush/pour flush to dk where,Flush and pour flush,to unknown place/ not sure/DK,flush_unknown_destination,1,1,PAK,flush/pour flush to DK where,1.0
+sanitation,flush/pour flush to elsewhere,Flush and pour flush,to elsewhere,flush_to_open_drain,3,3,IND;KHM;TZA,flush/pour flush to elsewhere,0.6
+sanitation,flush/pour flush to elsewhere,Flush/toilets,to elsewhere,flush_to_open_drain,2,1,IND,flush/pour-flush to elsewhere,0.4
+sanitation,flush/pour flush to elsewhere open drain open pit open field etc,Flush/toilets,to elsewhere,flush_to_open_drain,3,1,IND,"flush/pour-flush to: elsewhere (open drain, open pit, open field, etc.)",1.0
+sanitation,flush/pour flush to piped septic tank,Flush and pour flush,to septic tank,flush_to_septic_tank,1,1,TZA,Flush/pour flush to piped septic tank,1.0
+sanitation,flush/pour flush to piped sewer system,Flush and pour flush,to piped sewer system,flush_to_sewer,11,7,AFG;GHA;IND;KHM;PAK;TZA;UGA,Flush/pour flush to piped sewer system,0.6111111111111112
+sanitation,flush/pour flush to piped sewer system,Flush/toilets,to piped sewer system,flush_to_sewer,7,3,ETH;IND;ZMB,Flush/pour flush to piped sewer system,0.3888888888888889
+sanitation,flush/pour flush to piped sewer system not shared,Flush/toilets,to piped sewer system,flush_to_sewer,2,2,AFG;KHM,"flush/pour flush to piped sewer system, not shared",1.0
+sanitation,flush/pour flush to piped sewer system shared,Flush/toilets,to piped sewer system,flush_to_sewer,2,2,AFG;KHM,"flush/pour flush to piped sewer system, shared",1.0
+sanitation,flush/pour flush to pit,Flush/toilets,to pit,flush_to_pit,2,2,IND;ZMB,flush/pour-flush to pit,1.0
+sanitation,flush/pour flush to pit latrine,Flush and pour flush,to pit,flush_to_pit,5,4,AFG;IND;PAK;TZA,Flush/pour flush to: Pit latrine,0.7142857142857143
+sanitation,flush/pour flush to pit latrine,Flush/toilets,to pit,flush_to_pit,1,1,ETH,Flush/pour flush to pit latrine,0.14285714285714285
+sanitation,flush/pour flush to pit latrine,Pour flush latrines,to pit,flush_to_pit,1,1,KHM,Flush/pour flush to pit latrine,0.14285714285714285
+sanitation,flush/pour flush to pit latrine not shared,Flush/toilets,to pit,flush_to_pit,1,1,AFG,"flush/pour flush to pit latrine, not shared",0.5
+sanitation,flush/pour flush to pit latrine not shared,Pour flush latrines,to pit,flush_to_pit,1,1,KHM,Flush/pour flush to pit latrine (not shared),0.5
+sanitation,flush/pour flush to pit latrine shared,Flush/toilets,to pit,flush_to_pit,1,1,AFG,"flush/pour flush to pit latrine, shared",0.5
+sanitation,flush/pour flush to pit latrine shared,Pour flush latrines,to pit,flush_to_pit,1,1,KHM,Flush/pour flush to pit latrine (shared),0.5
+sanitation,flush/pour flush to septic tank,Flush/toilets,to septic tank,flush_to_septic_tank,7,3,ETH;IND;ZMB,Flush/pour flush to septic tank,0.5384615384615384
+sanitation,flush/pour flush to septic tank,Flush and pour flush,to septic tank,flush_to_septic_tank,5,4,AFG;IND;PAK;UGA,Flush/pour flush to: Septic tank,0.38461538461538464
+sanitation,flush/pour flush to septic tank,Flush and pour flush,to pit,flush_to_pit,1,1,KHM,Flush/pour flush to septic tank,0.07692307692307693
+sanitation,flush/pour flush to septic tank or pit latrine,Flush and pour flush,to septic tank,flush_to_septic_tank,4,2,GHA;UGA,Flush/ pour flush to septic tank or pit latrine,1.0
+sanitation,flush/pour flush to septic tanks not shared,Flush/toilets,to pit,flush_to_pit,1,1,KHM,Flush/pour flush to septic tanks (not shared),0.5
+sanitation,flush/pour flush to septic tanks not shared,Flush/toilets,to septic tank,flush_to_septic_tank,1,1,AFG,"flush/pour flush to septic tanks, not shared",0.5
+sanitation,flush/pour flush to septic tanks shared,Flush/toilets,to pit,flush_to_pit,1,1,KHM,Flush/pour flush to septic tanks (shared),0.5
+sanitation,flush/pour flush to septic tanks shared,Flush/toilets,to septic tank,flush_to_septic_tank,1,1,AFG,"flush/pour flush to septic tanks, shared",0.5
+sanitation,flush/pour flush to single leach pit,Flush/toilets,to pit,flush_to_pit,3,1,IND,flush/pour-flush to: single leach pit,1.0
+sanitation,flush/pour flush to somewhere else,Flush and pour flush,to elsewhere,flush_to_open_drain,1,1,AFG,Flush/pour flush to somewhere else,1.0
+sanitation,flush/pour flush to twin leach pit,Flush/toilets,to pit,flush_to_pit,3,1,IND,flush/pour-flush to: twin leach pit,1.0
+sanitation,flush/pour flush to twin leach pit/single pit,Flush/toilets,to pit,flush_to_pit,1,1,IND,Flush/pour flush to twin leach pit/single pit,1.0
+sanitation,flush/pour flush to unknown,Flush and pour flush,to unknown place/ not sure/DK,flush_unknown_destination,3,2,GHA;UGA,Flush/pour flush to unknown,1.0
+sanitation,flush/pour flush to unknown place,Flush and pour flush,to unknown place/ not sure/DK,flush_unknown_destination,1,1,IND,flush/pour flush to unknown place,1.0
+sanitation,flush/pour flush toilet,Flush and pour flush,,,1,1,IND,Flush/pour flush toilet,1.0
+sanitation,flush/pour flush toilet to elsewhere,Flush/toilets,to elsewhere,flush_to_open_drain,2,1,AFG,Flush/pour flush toilet to elsewhere,1.0
+sanitation,flush/pour flush toilet to pit,Flush/toilets,to pit,flush_to_pit,2,1,AFG,Flush/pour flush toilet to pit,1.0
+sanitation,flush/pour flush toilet to septic tank,Flush/toilets,to septic tank,flush_to_septic_tank,2,1,AFG,Flush/pour flush toilet to septic tank,1.0
+sanitation,flush/pour to other location,Pour flush latrines,to elsewhere,flush_to_open_drain,1,1,GHA,flush/pour to other location,1.0
+sanitation,flush/pour to piped sewage system,Flush/toilets,to piped sewer system,flush_to_sewer,1,1,GHA,flush/pour to piped sewage system,1.0
+sanitation,flush/pour to pit latrine,Pour flush latrines,to pit,flush_to_pit,1,1,GHA,flush/pour to pit latrine,1.0
+sanitation,flush/pour to septic tank,Flush/toilets,to septic tank,flush_to_septic_tank,1,1,GHA,flush/pour to septic tank,1.0
+sanitation,flush/pour to unknown,Pour flush latrines,to unknown place/ not sure/DK,flush_unknown_destination,1,1,GHA,flush/pour to unknown,1.0
+sanitation,flush/pour toilet to septic tank/pit,Flush and pour flush,to septic tank,flush_to_septic_tank,1,1,AFG,Flush/pour toilet to septic tank/pit,1.0
+sanitation,flush/pour water to covered pit,Flush and pour flush,to pit,flush_to_pit,1,1,TZA,Flush/Pour water to covered pit,1.0
+sanitation,flush/pour water to piped sewer system,Flush and pour flush,to piped sewer system,flush_to_sewer,1,1,TZA,Flush/Pour water to piped sewer System,1.0
+sanitation,flush/pour water to septic tank,Flush and pour flush,to septic tank,flush_to_septic_tank,1,1,TZA,Flush/Pour water to septic tank,1.0
+sanitation,flush/pour water to somewhere else,Flush and pour flush,to elsewhere,flush_to_open_drain,1,1,TZA,Flush/Pour water to somewhere else,1.0
+sanitation,flush/sanitary/water seal,Flush/toilets,,,1,1,BGD,Flush/sanitary/water seal,1.0
+sanitation,fully lined tank,Flush/toilets,to septic tank,flush_to_septic_tank,1,1,NPL,Fully lined tank,1.0
+sanitation,goose neck,Flush/toilets,,,1,1,IDN,goose neck,1.0
+sanitation,hanging,Dry latrines,Hanging toilet/hanging latrine,hanging_latrine,9,4,AFG;BGD;IDN;IND,hanging,1.0
+sanitation,hanging latrine,Dry latrines,Hanging toilet/hanging latrine,hanging_latrine,8,3,BGD;ETH;MNG,Hanging latrine,1.0
+sanitation,hanging latrine beside water/open space/nofixed space,Dry latrines,Hanging toilet/hanging latrine,hanging_latrine,1,1,BGD,Hanging latrine beside water/open space/nofixed space,1.0
+sanitation,hanging latrine/hanging toilet,Dry latrines,Hanging toilet/hanging latrine,hanging_latrine,3,1,NGA,hanging latrine/hanging toilet,1.0
+sanitation,hanging latrine/open latrine in bush,Dry latrines,Hanging toilet/hanging latrine,hanging_latrine,1,1,BGD,Hanging latrine/open latrine in bush,1.0
+sanitation,hanging toilet,Dry latrines,Hanging toilet/hanging latrine,hanging_latrine,8,5,BGD;ETH;KEN;UGA;ZMB,Hanging toilet,1.0
+sanitation,hanging toilet hanging latrine,Dry latrines,Hanging toilet/hanging latrine,hanging_latrine,3,3,BGD;GHA;NGA,"Hanging toilet, Hanging latrine",1.0
+sanitation,hanging toilet or latrine,Dry latrines,Hanging toilet/hanging latrine,hanging_latrine,1,1,NGA,hanging toilet or latrine,1.0
+sanitation,hanging toilet/hanging latrine,Dry latrines,Hanging toilet/hanging latrine,hanging_latrine,36,11,BGD;ETH;GHA;IND;KEN;KHM;NGA;PAK;TZA;UGA;ZMB,Hanging toilet/hanging latrine,1.0
+sanitation,hanging toilet/latrine,Dry latrines,Hanging toilet/hanging latrine,hanging_latrine,52,12,BGD;ETH;GHA;KEN;KHM;MOZ;NGA;NPL;PAK;TZA;UGA;ZMB,Hanging toilet/latrine,1.0
+sanitation,has a flush toilet,Flush/toilets,to unknown place/ not sure/DK,flush_unknown_destination,5,5,ETH;KEN;NGA;TZA;UGA,has a flush toilet,1.0
+sanitation,has no toilet,"No facility, bush, field",,no_facility,1,1,ETH,Has No Toilet,1.0
+sanitation,has toilet,Dry latrines,Traditional latrine,,1,1,ETH,Has Toilet,1.0
+sanitation,hole,Dry latrines,Traditional latrine,,3,1,IDN,Hole,1.0
+sanitation,household flush,Flush/toilets,Private flush/toilet,,4,1,PAK,Household Flush,1.0
+sanitation,household flush connected to municipal sewer,Flush/toilets,to piped sewer system,flush_to_sewer,1,1,NPL,HOUSEHOLD FLUSH (CONNECTED TO MUNICIPAL SEWER),1.0
+sanitation,household flush connected to septic tank,Flush/toilets,to septic tank,flush_to_septic_tank,1,1,NPL,HOUSEHOLD FLUSH (CONNECTED TO SEPTIC TANK),1.0
+sanitation,household latrine,Dry latrines,Private Latrines,,1,1,ZMB,Household Latrine,0.5
+sanitation,household latrine,Dry latrines,Traditional latrine,,1,1,MNG,Household Latrine,0.5
+sanitation,household non flush,Dry latrines,Traditional latrine,,1,1,NPL,HOUSEHOLD NON-FLUSH,1.0
+sanitation,improved,Other improved,Other,other_improved,2,2,BGD;NGA,Improved,1.0
+sanitation,improved flush private,Flush/toilets,to unknown place/ not sure/DK,flush_unknown_destination,1,1,ETH,"Improved flush, private",1.0
+sanitation,improved flush shared,Flush/toilets,to unknown place/ not sure/DK,flush_unknown_destination,1,1,ETH,"Improved flush, shared",1.0
+sanitation,improved latrine,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,2,2,AFG;TZA,Improved latrine,0.4
+sanitation,improved latrine,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,2,1,AFG,improved latrine,0.4
+sanitation,improved latrine,Dry latrines,Improved latrines,,1,1,AFG,Improved latrine,0.2
+sanitation,improved pit e g vip,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,1,1,IND,Improved pit (e.g. VIP),1.0
+sanitation,improved pit latrine,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,5,5,AFG;KEN;MNG;NGA;TZA,Improved pit latrine,0.625
+sanitation,improved pit latrine,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,3,2,MNG;TZA,Improved pit latrine,0.375
+sanitation,improved pit latrine eg vip,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,1,1,ZMB,Improved pit latrine (eg. VIP),1.0
+sanitation,improved pit latrine slab washable,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,1,1,TZA,IMPROVED PIT LATRINE(SLAB WASHABLE),1.0
+sanitation,improved pit vip private,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,1,1,ETH,"Improved pit VIP, private",1.0
+sanitation,improved pit vip shared,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,1,1,ETH,"Improved pit VIP, shared",1.0
+sanitation,improved sanitation and convenient sanitation facility considering shared facility,Other improved,Other,other_improved,1,1,ZMB,Improved sanitation & convenient sanitation facility : considering shared facilities,1.0
+sanitation,improved sanitation facility,Other improved,Other,other_improved,2,2,IDN;MNG,Improved sanitation facilities,1.0
+sanitation,improved toilet,Other improved,Other,other_improved,1,1,IND,Improved toilet,1.0
+sanitation,improved toilet facility shared or not shared,Other improved,Other,other_improved,1,1,NPL,"Improved toilet facility, shared or not shared",1.0
+sanitation,improved ventilated pit latrine,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,1,1,ETH,improved (ventilated) pit latrine,1.0
+sanitation,individual sewage disposal system/septic tank exclusive use only,Flush/toilets,to septic tank,flush_to_septic_tank,1,1,MNG,"Individual sewage disposal system/septic tank, exclusive use only",1.0
+sanitation,individual sewage disposal system/septic tank shared,Flush/toilets,to septic tank,flush_to_septic_tank,1,1,MNG,"Individual sewage disposal system/septic tank, shared",1.0
+sanitation,indoor toilet,Flush/toilets,,,1,1,PAK,Indoor Toilet,1.0
+sanitation,inside the dwelling public,Flush/toilets,Public/shared flush/toilet,,1,1,MNG,Inside the dwelling: public,1.0
+sanitation,inside the dwelling separate,Flush/toilets,Private flush/toilet,,1,1,MNG,Inside the dwelling: separate,1.0
+sanitation,ipal instalasi pembuingam air libah wastewater disposal installation,Flush and pour flush,to piped sewer system,flush_to_sewer,1,1,IDN,IPAL (Instalasi Pembuingam Air Libah) (Wastewater disposal installation),1.0
+sanitation,kacha latrine permanent kacha latrine temporary,Dry latrines,Other,,3,1,BGD,"""Kacha latrine (Permanent)""+""Kacha latrine (Temporary)""",1.0
+sanitation,kancha/open/hanging latrine permanent/temporary,Dry latrines,Hanging toilet/hanging latrine,hanging_latrine,1,1,BGD,Kancha/Open/Hanging Latrine (Permanent/temporary),1.0
+sanitation,katcha permanent or temporary,Dry latrines,Other,,2,1,BGD,Katcha (permanent or temporary),1.0
+sanitation,katcha toilet,Dry latrines,Other,,1,1,BGD,Katcha toilet,1.0
+sanitation,kolam/sawah/sungai/danau/laut pantai/tabah lapang/kebun pond/rice field/river/lake/sea beach/field/garden,"No facility, bush, field",,no_facility,1,1,IDN,Kolam/Sawah/Sungai/Danau/Laut + Pantai/Tabah Lapang/Kebun (Pond/rice field/river/lake/sea + beach/field/garden),1.0
+sanitation,kutcha,Dry latrines,Other,,1,1,BGD,Kutcha,1.0
+sanitation,kutcha latrine,Dry latrines,Other,,1,1,BGD,Kutcha Latrine,1.0
+sanitation,kutcha/hanging latrine,Dry latrines,Hanging toilet/hanging latrine,hanging_latrine,2,1,BGD,Kutcha/Hanging latrine,1.0
+sanitation,lainnya others,Other unimproved,Other,other_unimproved,1,1,IDN,Lainnya (others),1.0
+sanitation,latirne overhanging field/water,Dry latrines,Hanging toilet/hanging latrine,hanging_latrine,3,1,KHM,Latirne overhanging field/water,1.0
+sanitation,latrine,Dry latrines,Traditional latrine,,3,1,MOZ,Latrine,0.75
+sanitation,latrine,Dry latrines,,,1,1,GHA,Latrine,0.25
+sanitation,latrine a fosse couverte,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,1,1,NGA,Latrine a  fosse couverte,1.0
+sanitation,latrine a fosse non couverte,Dry latrines,Traditional latrine,,1,1,NGA,Latrine a  fosse non couverte,1.0
+sanitation,latrine communautaires,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,1,1,NGA,Latrines communautaires,1.0
+sanitation,latrine connected to sewer/with septic tank,Pour flush latrines,,,1,1,KHM,Latrine connected to sewer/ with septic tank,1.0
+sanitation,latrine connected with open drain,Pour flush latrines,to elsewhere,flush_to_open_drain,1,1,PAK,Latrine connected with open drain,1.0
+sanitation,latrine connected with septic tank,Pour flush latrines,to septic tank,flush_to_septic_tank,1,1,PAK,Latrine connected with septic tank,1.0
+sanitation,latrine connected with sewerage,Pour flush latrines,to piped sewer system,flush_to_sewer,1,1,PAK,Latrine connected with sewerage,1.0
+sanitation,latrine ecologica,Composting toilets,,composting_toilet,1,1,MOZ,Latrina ecologica,1.0
+sanitation,latrine melhorada,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,6,1,MOZ,Letrina Melhorada,0.6
+sanitation,latrine melhorada,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,4,1,MOZ,Latrina Melhorada,0.4
+sanitation,latrine melhorada com despejo de agua manual,Flush and pour flush,to pit,flush_to_pit,1,1,MOZ,Latrina melhorada com despejo de agua manual,1.0
+sanitation,latrine melhorada com laje,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,1,1,MOZ,Latrina melhorada (com laje),1.0
+sanitation,latrine melhorada latrine tradicional melhorada,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,1,1,MOZ,Latrina melhorada + Latrina tradicional melhorada,1.0
+sanitation,latrine melhorada tradicional,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,1,1,MOZ,Latrina melhorada tradicional,1.0
+sanitation,latrine melhorado e ventilado vip,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,1,1,MOZ,Latrina melhorado e ventilado (VIP),1.0
+sanitation,latrine nao melhorade,Dry latrines,Traditional latrine,,2,1,MOZ,Latrina nao melhorade,1.0
+sanitation,latrine overhanging field or water,Dry latrines,Hanging toilet/hanging latrine,hanging_latrine,6,1,KHM,Latrine overhanging field or water,1.0
+sanitation,latrine overhanging field or water drop in the field pond lake river sea,Dry latrines,Hanging toilet/hanging latrine,hanging_latrine,3,1,KHM,"Latrine overhanging field or water (drop in the field, pond, lake, river, sea)",1.0
+sanitation,latrine overhanging field/water,Dry latrines,Hanging toilet/hanging latrine,hanging_latrine,1,1,KHM,Latrine overhanging(field/water),1.0
+sanitation,latrine pit,Dry latrines,,,1,1,UGA,"Latrine, Pit",1.0
+sanitation,latrine tradicional melhorada,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,2,1,MOZ,Latrina Tradicional Melhorada,0.4
+sanitation,latrine tradicional melhorada,Dry latrines,Traditional latrine,,2,1,MOZ,Latrina tradicional melhorada,0.4
+sanitation,latrine tradicional melhorada,Other improved,Other,other_improved,1,1,MOZ,Latrina tradicional melhorada,0.2
+sanitation,latrine tradicional melhorada com chao de concreto,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,1,1,MOZ,Latrina tradicional melhorada (com chão de concreto),1.0
+sanitation,latrine tradicional sem laje,Dry latrines,Pit latrine without slab/open pit,pit_latrine_without_slab,1,1,MOZ,Latrina tradicional (sem laje),1.0
+sanitation,latrine unimproved,Dry latrines,Pit latrine without slab/open pit,pit_latrine_without_slab,8,1,MOZ,Latrina não Melhorada,0.8
+sanitation,latrine unimproved,Dry latrines,Traditional latrine,,2,1,MOZ,Latrine nao melhorada,0.2
+sanitation,latrine vip,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,1,1,MOZ,Latrina VIP,1.0
+sanitation,leher angsa,Flush/toilets,,,1,1,IDN,Leher angsa,1.0
+sanitation,letrine,Latrines,,,1,1,MOZ,Letrine,1.0
+sanitation,lined tank with impermeable wall and open bottom,Pour flush latrines,to septic tank,flush_to_septic_tank,1,1,NPL,Lined tank with impermeable wall and open bottom,1.0
+sanitation,lubang tanah hole in the ground,Dry latrines,Traditional latrine,,1,1,IDN,Lubang Tanah (Hole in the ground),1.0
+sanitation,main sewer,Flush/toilets,to piped sewer system,flush_to_sewer,3,1,KEN,Main Sewer*,0.75
+sanitation,main sewer,Flush and pour flush,to piped sewer system,flush_to_sewer,1,1,KEN,Main Sewer,0.25
+sanitation,mato bush,"No facility, bush, field",,no_facility,2,1,MOZ,Mato (Bush),1.0
+sanitation,method unknown,DK/missing,,dk_missing,1,1,KHM,Method unknown,0.5
+sanitation,method unknown,Other unimproved,Other,other_unimproved,1,1,UGA,Method unknown,0.5
+sanitation,missing,DK/missing,,dk_missing,40,12,AFG;BGD;ETH;GHA;IDN;KEN;KHM;MNG;NGA;NPL;PAK;UGA,Missing,0.7142857142857143
+sanitation,missing,"No facility, bush, field",,no_facility,16,6,GHA;KEN;NGA;TZA;UGA;ZMB,"Non, pas disponible",0.2857142857142857
+sanitation,missing data,DK/missing,,dk_missing,2,1,ZMB,Missing data,1.0
+sanitation,missing info,DK/missing,,dk_missing,3,2,KEN;NPL,Missing info,1.0
+sanitation,missing info/dont know,DK/missing,,dk_missing,1,1,UGA,Missing info/ Don’t know,1.0
+sanitation,missing information,DK/missing,,dk_missing,6,3,TZA;UGA;ZMB,Missing information,1.0
+sanitation,missing missing,DK/missing,,dk_missing,3,3,BGD;GHA;MNG,NIU (not in universe),1.0
+sanitation,missing/unknown,DK/missing,,dk_missing,1,1,TZA,Missing/Unknown,1.0
+sanitation,mobile toilet,Dry latrines,Other,,1,1,MNG,Mobile toilet,0.3333333333333333
+sanitation,mobile toilet,Other improved,Other,other_improved,1,1,GHA,Mobile toilet,0.3333333333333333
+sanitation,mobile toilet,Other unimproved,Other,other_unimproved,1,1,GHA,Mobile Toilet,0.3333333333333333
+sanitation,modern with flush,Flush/toilets,,,1,1,NPL,Modern with flush,1.0
+sanitation,n r,DK/missing,,dk_missing,3,1,IND,N.R.,1.0
+sanitation,na praia on the beach,Other unimproved,Other,other_unimproved,1,1,MOZ,Na praia (on the beach),1.0
+sanitation,nao tem latrine,"No facility, bush, field",,no_facility,2,1,MOZ,Não tem Latrina,1.0
+sanitation,nao tem latrine/no mato,"No facility, bush, field",,no_facility,2,1,MOZ,Nao tem latrina/no mato,1.0
+sanitation,nao tem retrete/latrine,"No facility, bush, field",,no_facility,2,1,MOZ,Não tem Retrete/Latrina,1.0
+sanitation,neigh bours/another house holds pit latrine with slab or plat form communal,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,1,1,ZMB,Neigh- bours / another house- holds pit latrine with slab or plat- form + communal,1.0
+sanitation,neighbour s pit latrine with slab,Other improved,Other,other_improved,2,1,ZMB,Neighbour's pit latrine with slab,1.0
+sanitation,neighbour s pit latrine without slab,Dry latrines,Other,,1,1,ZMB,Neighbour's pit latrine without slab,1.0
+sanitation,neighbour s toilet,Flush/toilets,to pit,flush_to_pit,1,1,NPL,Neighbor's toilet,1.0
+sanitation,neighbours pit latrine,Dry latrines,Other,,1,1,ZMB,Neighbors pit latrine,1.0
+sanitation,neighbours pit latrine without slab or platform communal,Dry latrines,Pit latrine without slab/open pit,pit_latrine_without_slab,1,1,ZMB,Neighbours pit latrine without slab or platform + communal,1.0
+sanitation,night soil disposed into open drain,Dry latrines,Other,,1,1,IND,Night soil disposed into open drain,1.0
+sanitation,night soil disposed removed by human,Other unimproved,Other,other_unimproved,1,1,IND,Night soil disposed removed by human,1.0
+sanitation,night soil disposed rserviced by animals,Other improved,Other,other_improved,1,1,IND,Night soil disposed rserviced by animals,1.0
+sanitation,no access to latrine,"No facility, bush, field",,no_facility,3,1,IND,No access to latrine,1.0
+sanitation,no access to latrine/not used,"No facility, bush, field",,no_facility,1,1,IND,No access to latrine/not used,1.0
+sanitation,no access to san,"No facility, bush, field",,no_facility,1,1,IND,No access to san,1.0
+sanitation,no access to sanitation,"No facility, bush, field",,no_facility,3,1,IND,No access to sanitation,1.0
+sanitation,no answer,DK/missing,,dk_missing,1,1,IDN,No answer,1.0
+sanitation,no data,DK/missing,,dk_missing,1,1,BGD,No data,1.0
+sanitation,no designated area,"No facility, bush, field",,no_facility,1,1,MNG,No designated area,1.0
+sanitation,no facilites,"No facility, bush, field",,no_facility,2,1,MNG,No facilites,1.0
+sanitation,no facility,"No facility, bush, field",,no_facility,33,13,BGD;GHA;IDN;IND;KEN;MNG;MOZ;NGA;NPL;PAK;TZA;UGA;ZMB,No facility,1.0
+sanitation,no facility bush beach field,"No facility, bush, field",,no_facility,1,1,GHA,"No facilities (bush, beach, field)",1.0
+sanitation,no facility bush field,"No facility, bush, field",,no_facility,32,14,AFG;BGD;ETH;GHA;IND;KEN;KHM;MNG;MOZ;NGA;NPL;PAK;TZA;UGA,"No facility, bush, field",1.0
+sanitation,no facility bush field and beach,"No facility, bush, field",,no_facility,1,1,TZA,"No facility, bush, field and beach",1.0
+sanitation,no facility bush field etc,"No facility, bush, field",,no_facility,1,1,GHA,"No facility (bush, field, etc)",1.0
+sanitation,no facility bush or field,"No facility, bush, field",,no_facility,2,2,AFG;NGA,"No facilities, bush or field",1.0
+sanitation,no facility bush/beach/field,"No facility, bush, field",,no_facility,3,1,GHA,No facilities (bush/beach/field),1.0
+sanitation,no facility forest coast etc,"No facility, bush, field",,no_facility,1,1,TZA,"No Facilities, Forest, Coast, etc.",1.0
+sanitation,no facility open defecation,"No facility, bush, field",,no_facility,8,8,BGD;ETH;GHA;IND;KEN;NPL;PAK;ZMB,No facilities (open defecation),1.0
+sanitation,no facility open field dearan bush,"No facility, bush, field",,no_facility,2,1,AFG,"No facility - open field, dearan, bush",1.0
+sanitation,no facility or bush or field,"No facility, bush, field",,no_facility,8,4,BGD;GHA;IND;NGA,No facilities or bush or field,1.0
+sanitation,no facility used,"No facility, bush, field",,no_facility,1,1,KHM,No facility used,1.0
+sanitation,no facility/bush,"No facility, bush, field",,no_facility,16,6,BGD;GHA;KEN;TZA;UGA;ZMB,No facility/bush,1.0
+sanitation,no facility/bush field,"No facility, bush, field",,no_facility,1,1,KHM,"NO facility/bush, field",1.0
+sanitation,no facility/bush or field,"No facility, bush, field",,no_facility,2,2,ETH;MOZ,No facility/bush or field,1.0
+sanitation,no facility/bush/field,"No facility, bush, field",,no_facility,92,15,AFG;BGD;ETH;GHA;IND;KEN;KHM;MNG;MOZ;NGA;NPL;PAK;TZA;UGA;ZMB,No facility/bush/field,1.0
+sanitation,no facility/bush/field/polythene,"No facility, bush, field",,no_facility,2,1,UGA,No Facility/Bush/Field/Polythene,1.0
+sanitation,no facility/bush/field/river,"No facility, bush, field",,no_facility,3,1,NGA,No facility/bush/field/river,1.0
+sanitation,no facility/bush/field/river/beach/pond/pool,"No facility, bush, field",,no_facility,1,1,IDN,no facility/bush/field/river/ beach/ pond/pool,1.0
+sanitation,no facility/bush/polythene bags/bucket,"No facility, bush, field",,no_facility,4,1,UGA,No facility/Bush/Polythene bags/Bucket,1.0
+sanitation,no facility/bush/polythene bags/bucket/etc,"No facility, bush, field",,no_facility,3,1,UGA,No facility/bush/ polythene bags/ bucket/ etc.,1.0
+sanitation,no facility/field,"No facility, bush, field",,no_facility,1,1,KHM,No facility/ field,1.0
+sanitation,no facility/field/forest,"No facility, bush, field",,no_facility,1,1,ETH,No facility/field/forest,1.0
+sanitation,no facility/no latrine,"No facility, bush, field",,no_facility,2,1,IDN,No facility/No latrine,1.0
+sanitation,no facility/no toilet,"No facility, bush, field",,no_facility,2,1,IDN,No facility/no toilet,1.0
+sanitation,no facility/not used,"No facility, bush, field",,no_facility,1,1,IDN,No facility/not used,1.0
+sanitation,no facility/uses bush/field,"No facility, bush, field",,no_facility,2,1,IND,No facility/uses bush/field,1.0
+sanitation,no flush don t know where,Pour flush latrines,to unknown place/ not sure/DK,flush_unknown_destination,1,1,MOZ,"no flush, don't know where",1.0
+sanitation,no flush to piped sewer system,Pour flush latrines,to piped sewer system,flush_to_sewer,1,1,MOZ,no flush to piped sewer system,1.0
+sanitation,no flush to septic tank,Pour flush latrines,to septic tank,flush_to_septic_tank,1,1,MOZ,no flush to septic tank,1.0
+sanitation,no flush to somewhere else,Pour flush latrines,to elsewhere,flush_to_open_drain,1,1,MOZ,no flush to somewhere else,1.0
+sanitation,no flush toilet,Other unimproved,Other,other_unimproved,1,1,MOZ,No flush toilet,1.0
+sanitation,no information,DK/missing,,dk_missing,1,1,MOZ,No information,1.0
+sanitation,no latrine,"No facility, bush, field",,no_facility,14,9,BGD;ETH;GHA;IND;KEN;MOZ;NGA;TZA;UGA,No latrine,1.0
+sanitation,no latrine/open space,"No facility, bush, field",,no_facility,3,1,BGD,No latrine/open space,1.0
+sanitation,no main facility,"No facility, bush, field",,no_facility,1,1,NGA,No main facility,1.0
+sanitation,no mato,"No facility, bush, field",,no_facility,2,1,MOZ,No mato,1.0
+sanitation,no none available,"No facility, bush, field",,no_facility,3,2,TZA;ZMB,"No, none available",1.0
+sanitation,no protected facility go out somewhere or in fields,"No facility, bush, field",,no_facility,1,1,PAK,"No protected facilities, go out somewhere or in fields",1.0
+sanitation,no response,DK/missing,,dk_missing,9,6,AFG;BGD;GHA;MNG;NPL;PAK,No response,1.0
+sanitation,no sewage system,Other unimproved,Other,other_unimproved,1,1,MNG,no sewage system,1.0
+sanitation,no stated,DK/missing,,dk_missing,1,1,NPL,No stated,1.0
+sanitation,no toilet,"No facility, bush, field",,no_facility,42,10,BGD;ETH;GHA;IND;KHM;MNG;MOZ;NPL;PAK;TZA,No toilet,1.0
+sanitation,no toilet available,"No facility, bush, field",,no_facility,1,1,MNG,No toilet available,1.0
+sanitation,no toilet bush,"No facility, bush, field",,no_facility,1,1,UGA,No toilet (bush),1.0
+sanitation,no toilet facility,"No facility, bush, field",,no_facility,8,4,GHA;IDN;IND;NPL,No toilet facility,1.0
+sanitation,no toilet facility bush beach,"No facility, bush, field",,no_facility,1,1,GHA,"No toilet facility (bush, beach)",1.0
+sanitation,no toilet facility tidak ada,"No facility, bush, field",,no_facility,1,1,IDN,No toilet facility (Tidak ada),1.0
+sanitation,no toilet found,"No facility, bush, field",,no_facility,1,1,ETH,No toilet found,1.0
+sanitation,no toilet/bush,"No facility, bush, field",,no_facility,1,1,TZA,No toilet / bush,1.0
+sanitation,no toilet/bush/field,"No facility, bush, field",,no_facility,3,1,TZA,No toilet/bush/field,1.0
+sanitation,no toilet/field/forest,"No facility, bush, field",,no_facility,1,1,NGA,No toilet/field/forest,1.0
+sanitation,no toilet/fields/open place,"No facility, bush, field",,no_facility,1,1,PAK,No toilet/fields/open place,1.0
+sanitation,no toilet/use bushes,"No facility, bush, field",,no_facility,2,1,AFG,No toilet/use bushes,1.0
+sanitation,non access to sanitation,Other unimproved,Other,other_unimproved,1,1,KEN,non access to sanitation,1.0
+sanitation,non flush,Dry latrines,Traditional latrine,,5,2,NPL;PAK,non-flush,1.0
+sanitation,non flush toilet,Other unimproved,Other,other_unimproved,1,1,PAK,Non flush toilets,1.0
+sanitation,non sanitary/kutcha,Dry latrines,Pit latrine without slab/open pit,pit_latrine_without_slab,1,1,BGD,Non-Sanitary/Kutcha,1.0
+sanitation,non/bush/field,"No facility, bush, field",,no_facility,1,1,ZMB,Non/ bush/ field,1.0
+sanitation,none,"No facility, bush, field",,no_facility,12,5,AFG;KEN;KHM;PAK;ZMB,none,1.0
+sanitation,none bush,Other unimproved,Other,other_unimproved,1,1,NGA,"None, bush",1.0
+sanitation,none bush or any other hidden places,"No facility, bush, field",,no_facility,1,1,NGA,None (bush or any other hidden places),1.0
+sanitation,none bush or field,"No facility, bush, field",,no_facility,1,1,GHA,None (bush or field),1.0
+sanitation,none fac,"No facility, bush, field",,no_facility,3,1,NGA,None Fac,1.0
+sanitation,none field bush water or other,"No facility, bush, field",,no_facility,1,1,NGA,"None (field, bush, water) or Other",1.0
+sanitation,none not use toilet,"No facility, bush, field",,no_facility,1,1,KHM,"None, not use toilet",1.0
+sanitation,none open field,"No facility, bush, field",,no_facility,1,1,ZMB,None (open field),1.0
+sanitation,none open field bush,"No facility, bush, field",,no_facility,1,1,AFG,"None, open field, bush",1.0
+sanitation,none open field bush or sahrahi,"No facility, bush, field",,no_facility,1,1,AFG,"None (open field, bush) or Sahrahi",1.0
+sanitation,none/in the bush/in the farm,"No facility, bush, field",,no_facility,1,1,TZA,NONE/IN THE BUSH/ IN THE FARM,1.0
+sanitation,none/open fields,"No facility, bush, field",,no_facility,2,1,IND,None/open fields,1.0
+sanitation,none/open land,"No facility, bush, field",,no_facility,1,1,KHM,None/open land,1.0
+sanitation,not available,"No facility, bush, field",,no_facility,1,1,KHM,Not available,1.0
+sanitation,not improved toilet facility shared or not shared,Other unimproved,Other,other_unimproved,1,1,NPL,"Not improved toilet facility, shared or not shared",1.0
+sanitation,not shared septic tank with no overflow/discharge to surface/open,Flush/toilets,to septic tank,flush_to_septic_tank,1,1,IND,Not shared: Septic tank with no overflow /discharge to surface / open,1.0
+sanitation,not shared septic tank with overflow/discharge to surface/open drain,Flush/toilets,to unknown place/ not sure/DK,flush_unknown_destination,1,1,IND,Not shared: Septic tank with overflow /discharge to surface / open drain,1.0
+sanitation,not specified,Other unimproved,Other,other_unimproved,1,1,MNG,Not Specified,1.0
+sanitation,not stated,DK/missing,,dk_missing,8,2,ETH;KHM,Not Stated,0.8888888888888888
+sanitation,not stated,Other unimproved,Other,other_unimproved,1,1,KEN,Not stated,0.1111111111111111
+sanitation,not used/no facility tidak digunakan/tidak ada,"No facility, bush, field",,no_facility,3,1,IDN,Not used/no facility (Tidak digunakan/Tidak Ada),1.0
+sanitation,not used/no latrine,"No facility, bush, field",,no_facility,1,1,IND,Not used/no latrine,1.0
+sanitation,offsite sanitation,Flush/toilets,to piped sewer system,flush_to_sewer,1,1,NPL,Offsite sanitation,1.0
+sanitation,open,"No facility, bush, field",,no_facility,8,2,BGD;KEN,Open,1.0
+sanitation,open air/no toilet,"No facility, bush, field",,no_facility,1,1,BGD,Open air/ no toilet,1.0
+sanitation,open backed,Other improved,Other,other_improved,1,1,AFG,Open backed,1.0
+sanitation,open defecation,"No facility, bush, field",,no_facility,15,10,BGD;ETH;GHA;IDN;KEN;MNG;MOZ;NPL;UGA;ZMB,Open defecation,1.0
+sanitation,open defecation includes no facility,"No facility, bush, field",,no_facility,1,1,IND,Open defecation (includes no facility),1.0
+sanitation,open defecation no facility bush field,"No facility, bush, field",,no_facility,2,2,AFG;NGA,"Open defecation (no facility, bush, field)",1.0
+sanitation,open defecation no facility/bush/field,"No facility, bush, field",,no_facility,1,1,UGA,Open defecation (no facility/bush/field),1.0
+sanitation,open defecation no latrine available,"No facility, bush, field",,no_facility,1,1,BGD,Open defecation (no latrine available),1.0
+sanitation,open defecation/no facility bush field,"No facility, bush, field",,no_facility,1,1,NPL,"Open defecation/(no facility, bush, field)",1.0
+sanitation,open drain,Other unimproved,Other,other_unimproved,1,1,BGD,Open drain,1.0
+sanitation,open drain/nallah,Flush/toilets,to elsewhere,flush_to_open_drain,3,1,IND,open drain/nallah,1.0
+sanitation,open field,"No facility, bush, field",,no_facility,4,2,BGD;MNG,Open field,1.0
+sanitation,open field toilet,"No facility, bush, field",,no_facility,1,1,AFG,Open field toilet,1.0
+sanitation,open hole,Dry latrines,Traditional latrine,,2,1,AFG,open hole,1.0
+sanitation,open land,"No facility, bush, field",,no_facility,8,1,KHM,Open land,1.0
+sanitation,open land none,"No facility, bush, field",,no_facility,1,1,KHM,"""Open land"" + ""none""",1.0
+sanitation,open latrine,Dry latrines,Pit latrine without slab/open pit,pit_latrine_without_slab,8,2,BGD;KHM,Open latrine,1.0
+sanitation,open or hanging latrine,Dry latrines,Hanging toilet/hanging latrine,hanging_latrine,1,1,BGD,Open or hanging latrine,1.0
+sanitation,open pit,Dry latrines,Pit latrine without slab/open pit,pit_latrine_without_slab,16,6,AFG;BGD;KEN;KHM;MNG;NGA,Open pit,0.9411764705882353
+sanitation,open pit,Dry latrines,Other,,1,1,ETH,Open pit,0.058823529411764705
+sanitation,open pit latrine no slab,Dry latrines,Pit latrine without slab/open pit,pit_latrine_without_slab,1,1,NGA,open pit latrine (no slab),1.0
+sanitation,open pit without slab,Dry latrines,Pit latrine without slab/open pit,pit_latrine_without_slab,3,1,TZA,Open pit without slab,1.0
+sanitation,open pit without slab/open pit,Dry latrines,Pit latrine without slab/open pit,pit_latrine_without_slab,1,1,TZA,OPEN PIT WITHOUT SLAB/OPEN PIT,1.0
+sanitation,open place,"No facility, bush, field",,no_facility,1,1,PAK,Open place,1.0
+sanitation,open space,"No facility, bush, field",,no_facility,4,1,BGD,Open space,1.0
+sanitation,open space/no latrine,"No facility, bush, field",,no_facility,2,1,BGD,Open space/no latrine,1.0
+sanitation,open/bush,"No facility, bush, field",,no_facility,1,1,KEN,Open/Bush,1.0
+sanitation,open/hanging latrine,Dry latrines,Hanging toilet/hanging latrine,hanging_latrine,3,1,BGD,Open/hanging latrine,1.0
+sanitation,ordianry toilet,Dry latrines,Traditional latrine,,1,1,NPL,Ordianry toilet,1.0
+sanitation,ordinary,Dry latrines,Traditional latrine,,1,1,NPL,Ordinary,1.0
+sanitation,ordinary pit latrine,Dry latrines,Traditional latrine,,1,1,TZA,Ordinary pit latrine,1.0
+sanitation,ordinary toilet,Dry latrines,Traditional latrine,,4,1,NPL,Ordinary toilet,1.0
+sanitation,oter type,Other unimproved,Other,other_unimproved,1,1,TZA,Oter type,1.0
+sanitation,other,Other unimproved,Other,other_unimproved,282,16,AFG;BGD;ETH;GHA;IDN;IND;KEN;KHM;MNG;MOZ;NGA;NPL;PAK;TZA;UGA;ZMB,Other,0.9894736842105263
+sanitation,other,"No facility, bush, field",,no_facility,1,1,IDN,Other,0.0035087719298245615
+sanitation,other,Other improved,Other,other_improved,1,1,MNG,Other,0.0035087719298245615
+sanitation,other,Other unimproved,,other_unimproved,1,1,MNG,Other,0.0035087719298245615
+sanitation,other composting toilet,Other improved,Other,other_improved,2,1,NGA,Other composting toilet,0.5
+sanitation,other composting toilet,Composting toilets,Composting toilet (private),composting_toilet,1,1,KHM,other composting toilet,0.25
+sanitation,other composting toilet,Composting toilets,,composting_toilet,1,1,ETH,Other composting toilets,0.25
+sanitation,other improved,Other improved,Other,other_improved,1,1,IND,Other improved,1.0
+sanitation,other incl bucket open pit latrine,Other unimproved,Other,other_unimproved,1,1,GHA,"Other (incl. bucket, open pit latrine)",1.0
+sanitation,other included in no timporved,Other unimproved,Other,other_unimproved,1,1,KHM,Other included in no timporved,1.0
+sanitation,other included in not improved,Other unimproved,,other_unimproved,1,1,KHM,Other included in “not improved”,1.0
+sanitation,other latrine2,Dry latrines,Other,,1,1,IND,Other latrine2,1.0
+sanitation,other private,Other unimproved,Other,other_unimproved,1,1,KHM,Other (private),1.0
+sanitation,other shared,Other unimproved,Other,other_unimproved,1,1,KHM,Other (shared),1.0
+sanitation,other specify,Other unimproved,Other,other_unimproved,29,8,AFG;GHA;KEN;KHM;NGA;TZA;UGA;ZMB,Other (specify),1.0
+sanitation,other type of sanitation,Other unimproved,Other,other_unimproved,7,6,GHA;KEN;MOZ;NGA;TZA;ZMB,Other type of sanitation,1.0
+sanitation,other types of toilet please specify,Other unimproved,Other,other_unimproved,1,1,KHM,Other types of toilet (please specify),1.0
+sanitation,other unimproved,Other unimproved,Other,other_unimproved,2,2,KHM;ZMB,Other unimproved,1.0
+sanitation,other unimproved or none,"No facility, bush, field",,no_facility,1,1,NPL,Other unimproved or none,1.0
+sanitation,other unimproved we don t know the type of facility,Other unimproved,Other,other_unimproved,6,6,ETH;GHA;KEN;NGA;TZA;UGA,Other unimproved (we don't know the type of facilities),1.0
+sanitation,other without septic tank,Flush and pour flush,to elsewhere,flush_to_open_drain,3,1,KHM,Other without septic tank,0.5
+sanitation,other without septic tank,Flush and pour flush,to unknown place/ not sure/DK,flush_unknown_destination,2,1,KHM,Other without septic tank,0.3333333333333333
+sanitation,other without septic tank,Flush/toilets,to unknown place/ not sure/DK,flush_unknown_destination,1,1,KHM,Other without septic tank,0.16666666666666666
+sanitation,other/none,"No facility, bush, field",,no_facility,1,1,IDN,Other/None,1.0
+sanitation,other/specifu,Other unimproved,Other,other_unimproved,1,1,ETH,Other/specifu,1.0
+sanitation,other/unknown,Other unimproved,Other,other_unimproved,1,1,KEN,Other/unknown,1.0
+sanitation,others,Other unimproved,Other,other_unimproved,36,9,AFG;BGD;ETH;GHA;IDN;IND;KEN;NGA;PAK,Others,0.972972972972973
+sanitation,others,"No facility, bush, field",,no_facility,1,1,IDN,Others,0.02702702702702703
+sanitation,others ecosan etc,Composting toilets,,composting_toilet,1,1,IND,"Others (Ecosan, etc)",1.0
+sanitation,others plus nr,Other unimproved,Other,other_unimproved,1,1,AFG,Others plus NR,1.0
+sanitation,outra,Other unimproved,Other,other_unimproved,1,1,MOZ,Outra,1.0
+sanitation,outro,Other unimproved,Other,other_unimproved,5,1,MOZ,Outro,1.0
+sanitation,outros,Other unimproved,Other,other_unimproved,2,1,MOZ,Outros,1.0
+sanitation,outside the dwelling,Dry latrines,Traditional latrine,,5,1,MNG,Outside the dwelling,0.8333333333333334
+sanitation,outside the dwelling,Dry latrines,Other,,1,1,MNG,Outside the dwelling,0.16666666666666666
+sanitation,own flush toilet,Flush/toilets,Private flush/toilet,,17,7,GHA;IND;KEN;KHM;TZA;UGA;ZMB,Own Flush Toilet,1.0
+sanitation,own flush toilet inside and outside the household,Flush/toilets,Private flush/toilet,,1,1,ZMB,Own flush toilet inside and outside the household,1.0
+sanitation,own flush toilet inside/outside the house,Flush/toilets,Private flush/toilet,,3,1,ZMB,OWN FLUSH TOILET INSIDE/OUTSIDE THE HOUSE,1.0
+sanitation,own flush toilet to dk/missing,Flush/toilets,to unknown place/ not sure/DK,flush_unknown_destination,2,1,ZMB,Own flush toilet to DK/Missing,1.0
+sanitation,own flush toilet to other,Flush/toilets,to elsewhere,flush_to_open_drain,2,1,ZMB,Own flush toilet to other,1.0
+sanitation,own flush toilet to piped sewer system,Flush/toilets,to piped sewer system,flush_to_sewer,2,1,ZMB,Own flush toilet to piped sewer system,1.0
+sanitation,own flush toilet to pit latrine,Flush/toilets,to pit,flush_to_pit,2,1,ZMB,Own flush toilet to pit latrine,1.0
+sanitation,own flush toilet to septic tank,Flush/toilets,to septic tank,flush_to_septic_tank,2,1,ZMB,Own flush toilet to septic tank,1.0
+sanitation,own pit,Dry latrines,Traditional latrine,,1,1,ZMB,Own pit,1.0
+sanitation,own pit latrine,Dry latrines,Traditional latrine,,4,1,ZMB,OWN PIT LATRINE,1.0
+sanitation,own pit latrine with slab,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,3,1,ZMB,Own pit latrine with slab,1.0
+sanitation,own pit latrine without slab,Dry latrines,Pit latrine without slab/open pit,pit_latrine_without_slab,3,1,ZMB,Own pit latrine without slab,1.0
+sanitation,own pit toilet,Dry latrines,Traditional latrine,,1,1,IND,Own pit toilet,1.0
+sanitation,own pit toilet/latrine,Dry latrines,Traditional latrine,,2,1,IND,Own pit toilet/ latrine,1.0
+sanitation,own toilet with septic tank,Flush/toilets,to septic tank,flush_to_septic_tank,1,1,IDN,Own toilet with septic tank,1.0
+sanitation,own toilet without septic tank,Flush/toilets,to unknown place/ not sure/DK,flush_unknown_destination,1,1,IDN,Own toilet without septic tank,1.0
+sanitation,own water closet,Flush/toilets,Private flush/toilet,,1,1,NGA,Own water closet,1.0
+sanitation,pacca latrine pit,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,2,1,BGD,Pacca latrine (Pit),1.0
+sanitation,pacca latrine water seal,Flush/toilets,,,2,1,BGD,Pacca latrine (Water seal),1.0
+sanitation,pacca not sealed,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,1,1,BGD,Pacca (not sealed),1.0
+sanitation,pacca not water sealed,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,1,1,BGD,Pacca (not water sealed),1.0
+sanitation,pacca water sealed,Flush/toilets,,,1,1,BGD,pacca (water sealed),1.0
+sanitation,pail,Dry latrines,Bucket latrine,bucket,2,1,NGA,Pail,1.0
+sanitation,pail or bucket,Dry latrines,Bucket latrine,bucket,3,1,NGA,Pail or bucket,1.0
+sanitation,pail/bucket,Dry latrines,Bucket latrine,bucket,5,3,KEN;NGA;ZMB,Pail / Bucket,1.0
+sanitation,pail/bucket not shared,Dry latrines,Bucket latrine,bucket,1,1,NGA,"Pail/Bucket, not shared",1.0
+sanitation,pail/bucket shared,Dry latrines,Bucket latrine,bucket,1,1,NGA,"Pail/Bucket, shared",1.0
+sanitation,pan,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,2,1,NPL,Pan *,0.6666666666666666
+sanitation,pan,Dry latrines,Bucket latrine,bucket,1,1,GHA,Pan,0.3333333333333333
+sanitation,pan or bucket,Dry latrines,Bucket latrine,bucket,1,1,GHA,Pan or bucket,1.0
+sanitation,pan without flush,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,1,1,NPL,Pan* without flush,1.0
+sanitation,pan/bucket,Dry latrines,Bucket latrine,bucket,10,4,GHA;KEN;TZA;UGA,Pan/ Bucket,1.0
+sanitation,pan/bucket latrine,Dry latrines,Bucket latrine,bucket,1,1,GHA,Pan/bucket latrine,1.0
+sanitation,people using containers bags,Dry latrines,Other,,1,1,ETH,People using containers - bags,1.0
+sanitation,persons practising open defecation,"No facility, bush, field",,no_facility,2,1,IND,Persons practising open defecation,1.0
+sanitation,pi toilet,Dry latrines,Traditional latrine,,1,1,NPL,Pi toilet,1.0
+sanitation,piped sewer system,Flush and pour flush,to piped sewer system,flush_to_sewer,2,1,BGD,Piped sewer system,1.0
+sanitation,pit,Dry latrines,Traditional latrine,,14,8,BGD;ETH;GHA;IDN;IND;KEN;NGA;NPL,Pit,0.7777777777777778
+sanitation,pit,Dry latrines,Pit latrine without slab/open pit,pit_latrine_without_slab,4,1,IDN,Pit,0.2222222222222222
+sanitation,pit covered,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,1,1,NGA,Pit Covered,1.0
+sanitation,pit lantreen private not ventilated,Dry latrines,Traditional latrine,,1,1,ETH,"Pit lantreen, private not ventilated",1.0
+sanitation,pit lantreen shared not ventilated,Dry latrines,Traditional latrine,,1,1,ETH,"Pit lantreen, shared not ventilated",1.0
+sanitation,pit lantreen shared ventilated,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,1,1,ETH,"Pit lantreen, shared ventilated",1.0
+sanitation,pit latreen private not ventilated,Dry latrines,Traditional latrine,,1,1,ETH,"pit latreen, private not ventilated",1.0
+sanitation,pit latreen private ventilated,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,2,1,ETH,"pit latreen, private ventilated",1.0
+sanitation,pit latrine,Dry latrines,Traditional latrine,,53,14,AFG;BGD;ETH;GHA;IDN;IND;KEN;KHM;MNG;NGA;PAK;TZA;UGA;ZMB,Pit latrine,0.8548387096774194
+sanitation,pit latrine,Dry latrines,,,3,2,TZA;UGA,Pit Latrine,0.04838709677419355
+sanitation,pit latrine,Latrines,,,3,2,IND;KHM,Pit latrine,0.04838709677419355
+sanitation,pit latrine,Dry latrines,Pit latrine without slab/open pit,pit_latrine_without_slab,2,2,GHA;KHM,Pit latrine,0.03225806451612903
+sanitation,pit latrine,Pour flush latrines,to pit,flush_to_pit,1,1,GHA,Pit latrine,0.016129032258064516
+sanitation,pit latrine cemplung/cubluk,Dry latrines,Traditional latrine,,13,1,IDN,Pit latrine (Cemplung/cubluk),1.0
+sanitation,pit latrine covered,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,3,1,KEN,Pit Latrine Covered,0.75
+sanitation,pit latrine covered,Dry latrines,Traditional latrine,,1,1,UGA,Pit Latrine (Covered),0.25
+sanitation,pit latrine no slab,Dry latrines,Pit latrine without slab/open pit,pit_latrine_without_slab,1,1,GHA,Pit latrine no slab,1.0
+sanitation,pit latrine not shared,Dry latrines,Traditional latrine,,1,1,UGA,"Pit latrine, not shared",1.0
+sanitation,pit latrine open pit,Dry latrines,Pit latrine without slab/open pit,pit_latrine_without_slab,1,1,MNG,pit latrine: open pit,1.0
+sanitation,pit latrine pit latrine with slab,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,3,3,MNG;NGA;PAK,Pit latrine: Pit latrine with slab,1.0
+sanitation,pit latrine pit latrine without slab/open pit,Dry latrines,Pit latrine without slab/open pit,pit_latrine_without_slab,3,3,MNG;NGA;PAK,Pit latrine: Pit latrine without slab / Open pit,1.0
+sanitation,pit latrine private,Dry latrines,Traditional latrine,,2,2,ETH;ZMB,Pit Latrine Private,1.0
+sanitation,pit latrine shared,Dry latrines,Traditional latrine,,3,3,ETH;UGA;ZMB,Pit Latrine Shared,1.0
+sanitation,pit latrine shared not ventilated,Dry latrines,Traditional latrine,,1,1,ETH,"pit latrine, shared not ventilated",1.0
+sanitation,pit latrine shared ventilated,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,1,1,ETH,"pit latrine, shared ventilated",1.0
+sanitation,pit latrine single pit latrine with slab,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,1,1,MNG,pit latrine: single pit latrine with slab,1.0
+sanitation,pit latrine slab and water seal,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,1,1,BGD,Pit latrine (slab and water seal),1.0
+sanitation,pit latrine slab lib but no water seal slab and sealed flaps but nothere is no water slab but no water seal,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,1,1,BGD,"Pit latrine(slab, lib but no water seal; slab and sealed flaps but nothere is no water; slab but no water seal)",1.0
+sanitation,pit latrine traditional,Dry latrines,Traditional latrine,,2,1,TZA,Pit latrine (traditional),1.0
+sanitation,pit latrine uncovered,Dry latrines,Pit latrine without slab/open pit,pit_latrine_without_slab,4,2,KEN;UGA,Pit Latrine Uncovered,1.0
+sanitation,pit latrine ventilated improved pit latrine,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,3,3,MNG;NGA;PAK,pit latrine: ventilated improved pit latrine,1.0
+sanitation,pit latrine ventilated improved pit latrine vip,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,1,1,MNG,Pit latrine: Ventilated Improved Pit latrine (VIP),1.0
+sanitation,pit latrine ventilated improved pit vip,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,7,6,GHA;IND;KEN;NGA;TZA;ZMB,Pit latrine - ventilated improved pit (VIP),1.0
+sanitation,pit latrine ventilated vip,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,1,1,ETH,"Pit latrine, ventilated VIP",1.0
+sanitation,pit latrine vip and with slab,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,1,1,IND,Pit latrine (VIP & WITH SLAB),1.0
+sanitation,pit latrine w/o slab/open pit,Dry latrines,Pit latrine without slab/open pit,pit_latrine_without_slab,1,1,NGA,Pit latrine w/o slab/open pit,1.0
+sanitation,pit latrine with a slab,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,2,2,MNG;UGA,Pit Latrine With A Slab,1.0
+sanitation,pit latrine with a suction pump vip,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,1,1,TZA,PIT LATRINE WITH A SUCTION PUMP (VIP),1.0
+sanitation,pit latrine with seat,Other improved,Other,other_improved,1,1,GHA,Pit latrine with seat,1.0
+sanitation,pit latrine with slab,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,136,15,AFG;BGD;ETH;GHA;IND;KEN;KHM;MNG;MOZ;NGA;NPL;PAK;TZA;UGA;ZMB,Pit latrine with slab,1.0
+sanitation,pit latrine with slab and water seal pit latrine with slab and lid pit latrine with slab but no lid no water seal pit latrine with slab and flap no water seal,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,1,1,BGD,"""Pit latrine with slab and water seal"", ""Pit latrine with slab & lid"", ""Pit latrine with slab but no lid, no water seal"" +""Pit Latrine with slab and flap, no water seal""",1.0
+sanitation,pit latrine with slab non washable,Dry latrines,Traditional latrine,,1,1,TZA,Pit latrine with slab (non-washable),1.0
+sanitation,pit latrine with slab not shared,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,2,2,AFG;KHM,"pit latrine with slab, not shared",1.0
+sanitation,pit latrine with slab not washable,Dry latrines,Traditional latrine,,6,1,TZA,Pit Latrine With Slab (Not Washable),0.75
+sanitation,pit latrine with slab not washable,Dry latrines,Other,,2,1,TZA,Pit latrine with slab (not washable),0.25
+sanitation,pit latrine with slab shared,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,1,1,AFG,"pit latrine with slab, shared",0.5
+sanitation,pit latrine with slab shared,Dry latrines,Pit latrine without slab/open pit,pit_latrine_without_slab,1,1,KHM,Pit latrine with slab (shared),0.5
+sanitation,pit latrine with slab washable,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,8,1,TZA,Pit latrine with slab (washable),1.0
+sanitation,pit latrine with slab washable or not washable,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,1,1,TZA,Pit Latrine With Slab (Washable or Not Washable),1.0
+sanitation,pit latrine with slab/covered,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,1,1,AFG,Pit latrine - with slab/covered,1.0
+sanitation,pit latrine with slab/covered latrine,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,13,8,AFG;GHA;IND;KHM;MNG;NGA;NPL;PAK,Pit latrine with slab/covered latrine,1.0
+sanitation,pit latrine with slab/covered pit,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,2,1,AFG,Pit latrine  - with slab/covered pit,1.0
+sanitation,pit latrine with slab/non washable,Dry latrines,Traditional latrine,,1,1,TZA,pit latrine with slab/non washable,1.0
+sanitation,pit latrine with slab/vip latrine/composting latrine,Other improved,Other,other_improved,2,1,BGD,Pit latrine with slab/VIP latrine/Composting latrine,1.0
+sanitation,pit latrine with slab/washable,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,1,1,TZA,pit latrine with slab/ washable,1.0
+sanitation,pit latrine with washable slab with lid,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,1,1,TZA,Pit latrine with washable slab with lid,1.0
+sanitation,pit latrine with washable slab without lid,Other improved,Other,other_improved,1,1,TZA,Pit latrine with washable slab without lid,1.0
+sanitation,pit latrine without slab,Dry latrines,Pit latrine without slab/open pit,pit_latrine_without_slab,12,10,ETH;GHA;IND;KEN;KHM;MNG;MOZ;NPL;UGA;ZMB,"Pit Latrine, without Slab",0.9230769230769231
+sanitation,pit latrine without slab,Dry latrines,Other,,1,1,ZMB,Pit latrine without slab,0.07692307692307693
+sanitation,pit latrine without slab or open pit,Dry latrines,Pit latrine without slab/open pit,pit_latrine_without_slab,9,3,BGD;ETH;KHM,Pit latrine without slab or open pit,1.0
+sanitation,pit latrine without slab/,Dry latrines,Pit latrine without slab/open pit,pit_latrine_without_slab,4,3,MOZ;NGA;NPL,Pit latrine without slab/,1.0
+sanitation,pit latrine without slab/bucket toilet,Dry latrines,Pit latrine without slab/open pit,pit_latrine_without_slab,5,2,GHA;UGA,Pit latrine without slab/bucket toilet,1.0
+sanitation,pit latrine without slab/covered pit,Dry latrines,Pit latrine without slab/open pit,pit_latrine_without_slab,2,1,AFG,Pit latrine  - without slab/covered pit,1.0
+sanitation,pit latrine without slab/open,Dry latrines,Pit latrine without slab/open pit,pit_latrine_without_slab,1,1,AFG,Pit latrine _without slab/open,1.0
+sanitation,pit latrine without slab/open pit,Dry latrines,Pit latrine without slab/open pit,pit_latrine_without_slab,136,15,AFG;BGD;ETH;GHA;IND;KEN;KHM;MNG;MOZ;NGA;NPL;PAK;TZA;UGA;ZMB,Pit latrine without slab/open pit,1.0
+sanitation,pit latrine without tank,Dry latrines,Traditional latrine,,1,1,KHM,Pit Latrine without Tank,1.0
+sanitation,pit latrine without washable/soil slab,Dry latrines,Other,,1,1,TZA,Pit latrine without washable/soil slab,1.0
+sanitation,pit latrine/latrine2,Dry latrines,Traditional latrine,,1,1,IND,Pit Latrine/Latrine2,1.0
+sanitation,pit latrine/ventilated improved pit latrine,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,1,1,MNG,pit latrine/ventilated improved pit latrine,1.0
+sanitation,pit latrine2,Dry latrines,Traditional latrine,,1,1,IND,Pit latrine2,1.0
+sanitation,pit no slab,Dry latrines,Pit latrine without slab/open pit,pit_latrine_without_slab,1,1,IDN,Pit no slab,1.0
+sanitation,pit out side dw,Dry latrines,Other,,1,1,MNG,Pit. Out side DW,1.0
+sanitation,pit out side dw no con ss,Dry latrines,Traditional latrine,,1,1,MNG,Pit. Out side DW No Con. SS,1.0
+sanitation,pit private,Dry latrines,Traditional latrine,,1,1,ETH,* Pit private,1.0
+sanitation,pit privy,Dry latrines,Traditional latrine,,1,1,IDN,Pit privy,1.0
+sanitation,pit sanitary,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,1,1,BGD,Pit - sanitary,1.0
+sanitation,pit shared,Dry latrines,Traditional latrine,,1,1,ETH,* Pit shared,1.0
+sanitation,pit toilet,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,1,1,NPL,Pit toilet,1.0
+sanitation,pit uncovered,Dry latrines,Pit latrine without slab/open pit,pit_latrine_without_slab,1,1,NGA,Pit Uncovered,1.0
+sanitation,pit ventilated improved,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,1,1,IND,Pit ventilated improved,1.0
+sanitation,pit with slab,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,5,5,BGD;GHA;IDN;IND;PAK,Pit with slab,1.0
+sanitation,pit without slab,Dry latrines,Pit latrine without slab/open pit,pit_latrine_without_slab,1,1,IND,Pit without slab,1.0
+sanitation,pit witout slap/open,Dry latrines,Pit latrine without slab/open pit,pit_latrine_without_slab,1,1,GHA,pit witout slap/open,1.0
+sanitation,plastic bag,Other unimproved,Other,other_unimproved,2,1,AFG,plastic bag,1.0
+sanitation,plengsengan,Pour flush latrines,,,10,1,IDN,Plengsengan,1.0
+sanitation,plengsengan flushing to pit latrine,Pour flush latrines,,,3,1,IDN,Plengsengan (Flushing to pit latrine),1.0
+sanitation,plengsengan pour flush,Dry latrines,Pit latrine without slab/open pit,pit_latrine_without_slab,1,1,IDN,Plengsengan=pour flush,1.0
+sanitation,plengsengan tertutup/tanpa tutup flushing to pit latrine with slab/without slab,Pour flush latrines,,,2,1,IDN,Plengsengan Tertutup/Tanpa Tutup (Flushing to Pit latrine with slab/without slab),1.0
+sanitation,pond/rice field/river/lake/beach/open air defecation,"No facility, bush, field",,no_facility,3,1,IDN,Pond/ Rice field/River/ lake/Beach/ open air defecation,1.0
+sanitation,portable toilet e g water potti,Dry latrines,Other,,2,1,GHA,Portable toilet (e.g. Water potti),1.0
+sanitation,pour flush,Pour flush latrines,,,5,3,KEN;TZA;ZMB,pour flush,0.8333333333333334
+sanitation,pour flush,Flush/toilets,to unknown place/ not sure/DK,flush_unknown_destination,1,1,KEN,Pour flush,0.16666666666666666
+sanitation,pour flush latrine,Pour flush latrines,,,4,3,BGD;ETH;MNG,Pour flush latrine,0.8
+sanitation,pour flush latrine,Pour flush latrines,to unknown place/ not sure/DK,flush_unknown_destination,1,1,KEN,pour flush latrine,0.2
+sanitation,pour flush latrine drained out of house in open,Pour flush latrines,to elsewhere,flush_to_open_drain,1,1,PAK,Pour flush latrine drained out of house in open,1.0
+sanitation,pour flush latrine water seal type,Pour flush latrines,,,1,1,ZMB,Pour flush latrine (water seal type),1.0
+sanitation,pour flush or flush connected to sewerage,Flush and pour flush,to piped sewer system,flush_to_sewer,7,1,KHM,Pour flush (or flush) connected to sewerage,0.875
+sanitation,pour flush or flush connected to sewerage,Flush/toilets,to piped sewer system,flush_to_sewer,1,1,KHM,Pour flush (or flush) connected to sewerage,0.125
+sanitation,pour flush or flush connected to sewerage not shared,Flush/toilets,to piped sewer system,flush_to_sewer,1,1,KHM,Pour flush (or flush) connected to sewerage (not shared),1.0
+sanitation,pour flush or flush connected to sewerage shared,Flush/toilets,to piped sewer system,flush_to_sewer,1,1,KHM,Pour flush (or flush) connected to sewerage (shared),1.0
+sanitation,pour flush or flush to elsewhere i e not a sewer or pit/tank,Flush and pour flush,to elsewhere,flush_to_open_drain,5,1,KHM,Pour flush (or flush) to elsewhere (i.e. not a sewer or pit/tank),1.0
+sanitation,pour flush or flush to elsewhere not shared,Flush/toilets,to elsewhere,flush_to_open_drain,1,1,KHM,Pour flush (or flush) to elsewhere (not shared),1.0
+sanitation,pour flush or flush to elsewhere shared,Flush/toilets,to elsewhere,flush_to_open_drain,1,1,KHM,Pour flush (or flush) to elsewhere (shared),1.0
+sanitation,pour flush or flush to septic tank,Flush and pour flush,to pit,flush_to_pit,1,1,KHM,Pour flush (or flush) to septic tank,1.0
+sanitation,pour flush or flush to septic tank or pit,Flush and pour flush,to pit,flush_to_pit,6,1,KHM,Pour flush (or flush) to septic tank or pit,1.0
+sanitation,pour flush or flush to septic tank or pit not shared,Flush/toilets,to pit,flush_to_pit,1,1,KHM,Pour flush (or flush) to septic tank or pit (not shared),1.0
+sanitation,pour flush or flush to septic tank or pit shared,Flush/toilets,to pit,flush_to_pit,1,1,KHM,Pour flush (or flush) to septic tank or pit (shared),1.0
+sanitation,pour flush toilet,Flush and pour flush,to unknown place/ not sure/DK,flush_unknown_destination,1,1,TZA,POUR FLUSH TOILET,0.5
+sanitation,pour flush toilet,Pour flush latrines,,,1,1,TZA,Pour flush toilet,0.5
+sanitation,pour flush water seal type,Pour flush latrines,,,1,1,IND,Pour flush (water seal) type,1.0
+sanitation,pour flush/connected to sewerage,Flush and pour flush,to piped sewer system,flush_to_sewer,1,1,KHM,Pour flush/connected to sewerage,1.0
+sanitation,pour flush/connected to st,Flush and pour flush,to pit,flush_to_pit,1,1,KHM,Pour flush/connected to ST,1.0
+sanitation,pour flush/flush connected to septic tank,Flush and pour flush,to pit,flush_to_pit,2,1,KHM,Pour flush/flush connected to septic tank,1.0
+sanitation,pour flush/flush connected to septic tank or pit,Flush and pour flush,to pit,flush_to_pit,1,1,KHM,Pour flush/flush connected to septic tank or pit,1.0
+sanitation,pour flush/flush connected to septic tanks,Flush and pour flush,to pit,flush_to_pit,1,1,KHM,Pour flush/flush connected to septic tanks,1.0
+sanitation,pour flush/flush connected to septic tanks or pit,Flush and pour flush,to pit,flush_to_pit,1,1,KHM,Pour flush/flush connected to septic tanks or pit,1.0
+sanitation,pour flush/flush connected to sewerage,Flush and pour flush,to piped sewer system,flush_to_sewer,5,1,KHM,Pour flush/flush connected to sewerage,1.0
+sanitation,pour flush/flush toilet to don t know,Flush and pour flush,to unknown place/ not sure/DK,flush_unknown_destination,2,1,TZA,POUR FLUSH / FLUSH TOILET TO DON'T KNOW,1.0
+sanitation,pour flush/flush toilet to in own septic tank,Flush and pour flush,to septic tank,flush_to_septic_tank,2,1,TZA,POUR FLUSH / FLUSH TOILET TO IN OWN SEPTIC TANK,1.0
+sanitation,pour flush/flush toilet to open drain,Flush and pour flush,to elsewhere,flush_to_open_drain,2,1,TZA,POUR FLUSH / FLUSH TOILET TO OPEN DRAIN,1.0
+sanitation,pour flush/flush toilet to piped sewer system,Flush and pour flush,to piped sewer system,flush_to_sewer,2,1,TZA,POUR FLUSH / FLUSH TOILET TO PIPED SEWER SYSTEM,1.0
+sanitation,pour flush/flush toilet to pit latrine,Flush and pour flush,to pit,flush_to_pit,2,1,TZA,POUR FLUSH / FLUSH TOILET TO PIT LATRINE,1.0
+sanitation,pour latrine,Pour flush latrines,,,1,1,AFG,Pour latrine,1.0
+sanitation,private and shared don t know,DK/missing,,dk_missing,1,1,IND,Private and shared: don't know,1.0
+sanitation,private and shared pond or river or stram or any water body,Other unimproved,Other,other_unimproved,3,1,IND,Private and shared: pond or river or stram or any water body,1.0
+sanitation,private closed drain with sewer system,Flush/toilets,to piped sewer system,flush_to_sewer,3,1,IND,Private: closed drain with sewer system,1.0
+sanitation,private closed pit,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,3,1,IND,Private: closed pit,1.0
+sanitation,private covered dry latrine with privacy,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,6,6,GHA;IND;KEN;NPL;PAK;ZMB,Private covered dry latrine (with privacy),1.0
+sanitation,private domestic connection to sewage system,Flush/toilets,to piped sewer system,flush_to_sewer,6,6,GHA;IND;KEN;NPL;PAK;ZMB,Private domestic connection to sewage system,1.0
+sanitation,private flush to septic tank,Flush/toilets,to septic tank,flush_to_septic_tank,6,6,GHA;IND;KEN;NPL;PAK;ZMB,Private flush to septic tank,1.0
+sanitation,private flush to sewer,Flush/toilets,to piped sewer system,flush_to_sewer,1,1,ZMB,Private flush to sewer,1.0
+sanitation,private flush to stand alone soak away,Flush/toilets,to septic tank,flush_to_septic_tank,1,1,ZMB,Private flush to stand alone soak away,1.0
+sanitation,private flush/pour flush to piped sewer system,Flush and pour flush,to piped sewer system,flush_to_sewer,1,1,GHA,Private: Flush/pour flush to piped sewer system,1.0
+sanitation,private flush/pour flush to septic tank or pit latrine,Flush and pour flush,to septic tank,flush_to_septic_tank,1,1,GHA,Private: Flush/ pour flush to septic tank or pit latrine,1.0
+sanitation,private latrine,Dry latrines,Traditional latrine,,1,1,IDN,Private latrine,1.0
+sanitation,private no septic,Dry latrines,Traditional latrine,,3,1,IDN,Private no septic,1.0
+sanitation,private no septic tank,Dry latrines,Traditional latrine,,1,1,IDN,Private no septic tank,1.0
+sanitation,private open drain/nallah,Flush/toilets,to elsewhere,flush_to_open_drain,3,1,IND,Private: open drain/nallah,1.0
+sanitation,private open pit,Dry latrines,Pit latrine without slab/open pit,pit_latrine_without_slab,3,1,IND,Private: open pit,1.0
+sanitation,private pit latrine with slab,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,1,1,GHA,Private: Pit latrine with slab,1.0
+sanitation,private pour flush latrine,Pour flush latrines,Private pour flush latrine,,6,6,GHA;IND;KEN;NPL;PAK;ZMB,Private pour flush latrine,1.0
+sanitation,private septic tank with a soak pit,Flush/toilets,to septic tank,flush_to_septic_tank,2,1,IND,Private: septic tank with a soak pit,1.0
+sanitation,private septic tank without soak pit,Flush/toilets,to unknown place/ not sure/DK,flush_unknown_destination,2,1,IND,Private: septic tank without soak pit,1.0
+sanitation,private sewerage connection,Flush/toilets,to piped sewer system,flush_to_sewer,2,2,MNG;ZMB,Private Sewerage Connection,1.0
+sanitation,private single/double leach pit toilet,Flush/toilets,to pit,flush_to_pit,3,1,IND,Private: single/double leach pit toilet,1.0
+sanitation,private toilet,Flush/toilets,Private flush/toilet,,2,1,IDN,Private Toilet,1.0
+sanitation,private toilet jamban sendiri,Flush/toilets,Private flush/toilet,,1,1,IDN,Private toilet (Jamban sendiri),1.0
+sanitation,private ventilated improved pit latrine,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,1,1,GHA,Private: Ventilated improved pit latrine,1.0
+sanitation,private with no septic tank,Dry latrines,Traditional latrine,,2,1,IDN,Private with no septic tank,1.0
+sanitation,private with septic,Flush/toilets,to septic tank,flush_to_septic_tank,1,1,IDN,Private with septic,1.0
+sanitation,private with septic tank,Flush/toilets,to septic tank,flush_to_septic_tank,7,1,IDN,Private with septic tank,1.0
+sanitation,private without septic tank,Dry latrines,Traditional latrine,,2,1,IDN,Private without septic tank,1.0
+sanitation,public flush,Flush/toilets,Public/shared flush/toilet,,1,1,MOZ,Public flush,1.0
+sanitation,public inside of house,Flush/toilets,to piped sewer system,flush_to_sewer,1,1,MNG,Public inside of house,1.0
+sanitation,public latrine,Dry latrines,Public/shared Latrines,,2,2,NGA;ZMB,Public latrines,0.5
+sanitation,public latrine,Dry latrines,Traditional latrine,,1,1,IND,Public Latrine,0.25
+sanitation,public latrine,Other improved,Other,other_improved,1,1,NGA,Public latrines,0.25
+sanitation,public pit latrine,Dry latrines,Traditional latrine,,6,1,MNG,Public pit latrine,1.0
+sanitation,public server,Other improved,Other,other_improved,1,1,NGA,Public server,1.0
+sanitation,public simple unit,Dry latrines,Traditional latrine,,1,1,MNG,public simple unit,1.0
+sanitation,public toilet,Flush/toilets,Public/shared flush/toilet,,12,3,IDN;KHM;MNG,Public toilet,0.5714285714285714
+sanitation,public toilet,Other improved,Other,other_improved,3,3,IND;MNG;NPL,Public toilet,0.14285714285714285
+sanitation,public toilet,Other unimproved,Other,other_unimproved,3,1,IND,Public toilet,0.14285714285714285
+sanitation,public toilet,Flush and pour flush,to unknown place/ not sure/DK,flush_unknown_destination,1,1,GHA,Public toilet,0.047619047619047616
+sanitation,public toilet,Flush/toilets,to unknown place/ not sure/DK,flush_unknown_destination,1,1,GHA,Public toilet,0.047619047619047616
+sanitation,public toilet,Pour flush latrines,Public/shared pour flush latrine,,1,1,NPL,Public toilet,0.047619047619047616
+sanitation,public toilet flush bucket vip,Other improved,Other,other_improved,1,1,GHA,"Public toilet (flush, bucket, KVIP)",1.0
+sanitation,public toilet flush bucket/vip,Other improved,Other,other_improved,1,1,GHA,Public toilet (flush bucket/KVIP),1.0
+sanitation,public toilet jamban umum,Flush/toilets,Public/shared flush/toilet,,1,1,IDN,Public toilet (Jamban umum),1.0
+sanitation,public toilet pit latrine or latrine,Flush/toilets,Public/shared flush/toilet,,1,1,KHM,"Public toilet, pit latrine or latrine",1.0
+sanitation,public toilet pit latrine/latrine,Dry latrines,Traditional latrine,,2,1,KHM,Public toilet (pit latrine/latrine),1.0
+sanitation,public toilet shared toilet,Flush/toilets,Public/shared flush/toilet,,1,1,KHM,"""Public toilet"" + ""Shared toilet""",1.0
+sanitation,public toilet unimproved pit latrine/latrine,Dry latrines,Traditional latrine,,1,1,KHM,Public toilet (unimproved pit latrine/latrine),1.0
+sanitation,public toilet wc vip pit pan etc,Dry latrines,Other,,1,1,GHA,"Public toilet (WC, KVIP, pit, pan, etc.)",0.25
+sanitation,public toilet wc vip pit pan etc,Flush/toilets,Public/shared flush/toilet,,1,1,GHA,"Public toilet (WC, KVIP, Pit, Pan etc.)",0.25
+sanitation,public toilet wc vip pit pan etc,Other improved,Other,other_improved,1,1,GHA,"Public toilet (WC,KVIP,Pit,Pan, etc)",0.25
+sanitation,public toilet wc vip pit pan etc,Other unimproved,Other,other_unimproved,1,1,GHA,"Public toilet (WC, KVIP, Pit, Pan etc.)",0.25
+sanitation,public/community toilet,Flush/toilets,to unknown place/ not sure/DK,flush_unknown_destination,1,1,IND,Public/community toilet,1.0
+sanitation,public/shared latrine,Dry latrines,Public/shared Latrines,,1,1,MNG,Public/shared Latrines,1.0
+sanitation,pucca no water seal,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,2,1,BGD,Pucca no water seal,1.0
+sanitation,pucca not sealed,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,1,1,BGD,Pucca (not sealed),1.0
+sanitation,pucca water sealed,Flush/toilets,,,2,1,BGD,Pucca (water sealed),1.0
+sanitation,pucca with water seal,Flush/toilets,,,2,1,BGD,Pucca with water seal,1.0
+sanitation,pumped holding tank,Flush/toilets,to piped sewer system,flush_to_sewer,3,1,MNG,pumped holding tank,1.0
+sanitation,pumped sewage tank,Flush/toilets,to piped sewer system,flush_to_sewer,6,1,MNG,pumped sewage tank,1.0
+sanitation,raised latrine,Dry latrines,Hanging toilet/hanging latrine,hanging_latrine,1,1,PAK,Raised latrine,1.0
+sanitation,raw/open hanging latrine permanent/temporary,Dry latrines,Hanging toilet/hanging latrine,hanging_latrine,1,1,BGD,Raw/open hanging latrine (permanent/temporary),1.0
+sanitation,recipient/seau,Dry latrines,Bucket latrine,bucket,1,1,NGA,Recipient / Seau,1.0
+sanitation,refused to answer,DK/missing,,dk_missing,2,1,KEN,Refused to Answer,1.0
+sanitation,refused/no answer,DK/missing,,dk_missing,1,1,MNG,refused/no answer,1.0
+sanitation,retrete com autoclismo,Flush/toilets,,,3,1,MOZ,Retrete com autoclismo,1.0
+sanitation,retrete com autoclismo dentro de casa retrete com autoclismo fora de casa retrete sem autoclismo,Flush/toilets,to unknown place/ not sure/DK,flush_unknown_destination,1,1,MOZ,Retrete com autoclismo dentro de casa + Retrete com autoclismo fora de casa + Retrete sem autoclismo,1.0
+sanitation,retrete com autoclismo dentro ou fora da casa,Flush/toilets,,,1,1,MOZ,Retrete com autoclismo dentro ou fora da casa,1.0
+sanitation,retrete ligada a rede de esgotos,Flush and pour flush,to piped sewer system,flush_to_sewer,1,1,MOZ,Retrete ligada a rede de esgotos,1.0
+sanitation,retrete ligada a septic tank,Flush and pour flush,to septic tank,flush_to_septic_tank,4,1,MOZ,Retrete ligada a fossa septica,1.0
+sanitation,retrete sem autoclismo,Pour flush latrines,,,3,1,MOZ,Retrete sem autoclismo,0.75
+sanitation,retrete sem autoclismo,Other improved,Other,other_improved,1,1,MOZ,Retrete sem autoclismo,0.25
+sanitation,ring slab direct pit,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,1,1,BGD,Ring slab (direct pit),1.0
+sanitation,ring slab single offset pit,Flush and pour flush,to unknown place/ not sure/DK,flush_unknown_destination,1,1,BGD,Ring slab (single offset pit),1.0
+sanitation,ring slab twin offset pit,Flush and pour flush,to pit,flush_to_pit,1,1,BGD,Ring slab (twin offset pit),1.0
+sanitation,river/creek/stream/bush/forest/yard,"No facility, bush, field",,no_facility,3,1,IDN,River/creek/stream/Bush/forest/yard,1.0
+sanitation,river/stream/creek/bush/forest/yard/field/no facility,"No facility, bush, field",,no_facility,2,1,IDN,River/stream/creek/Bush/forest/yard/field/no facility,1.0
+sanitation,safe disposal with flushing/pouring water,Other improved,Other,other_improved,1,1,BGD,Safe disposal with flushing/pouring water,1.0
+sanitation,safe drainage by flushing/pouring water,Other improved,Other,other_improved,1,1,BGD,Safe drainage by flushing/pouring water,1.0
+sanitation,sanita ligada a latrine,Flush and pour flush,to pit,flush_to_pit,1,1,MOZ,Sanita ligada a latrina,1.0
+sanitation,sanita ligada a rede publica de esgotos,Flush and pour flush,to piped sewer system,flush_to_sewer,1,1,MOZ,Sanita ligada a rede pública de esgotos,1.0
+sanitation,sanita ligada a septic tank,Flush and pour flush,to septic tank,flush_to_septic_tank,1,1,MOZ,Sanita ligada a fossa séptica,1.0
+sanitation,sanita ligada onde descarga nao sabe,Flush and pour flush,to unknown place/ not sure/DK,flush_unknown_destination,1,1,MOZ,"Sanita ligada, onde descarga não
+sabe",1.0
+sanitation,sanita nao ligada a rede publica de esgotos/septic tank/latrine,Flush and pour flush,to elsewhere,flush_to_open_drain,1,1,MOZ,Sanita não ligada a rede pública de esgotos/fossa séptica/latrina,1.0
+sanitation,sanitario de compostagem,Composting toilets,,composting_toilet,1,1,MOZ,Sanitário de compostagem,1.0
+sanitation,sanitary,Pour flush latrines,,,18,1,BGD,Sanitary,0.9
+sanitation,sanitary,Flush/toilets,,,2,1,BGD,Sanitary,0.1
+sanitation,sanitary latrine,Pour flush latrines,,,1,1,BGD,Sanitary Latrine,1.0
+sanitation,sanitary toilet,Other improved,Other,other_improved,2,1,IND,Sanitary toilet,1.0
+sanitation,sanitary water sealed,Pour flush latrines,,,1,1,BGD,Sanitary (water-sealed),1.0
+sanitation,sanitary with water seal,Flush/toilets,,,1,1,BGD,Sanitary with Water Seal,1.0
+sanitation,sanitary without water seal,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,1,1,BGD,Sanitary without Water Seal,1.0
+sanitation,sanplat,Other improved,Other,other_improved,1,1,NGA,Sanplat,1.0
+sanitation,sanplat latrine,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,1,1,NGA,Sanplat latrines,1.0
+sanitation,sem info,DK/missing,,dk_missing,1,1,MOZ,Sem info,1.0
+sanitation,sem retrete/latrine,"No facility, bush, field",,no_facility,5,1,MOZ,Sem retrete/ Latrina,1.0
+sanitation,semi flush septic tank latrine,Pour flush latrines,to septic tank,flush_to_septic_tank,1,1,IND,Semi-flush (Septic tank) latrine,1.0
+sanitation,separate tolet,Flush/toilets,Private flush/toilet,,5,1,MNG,Separate tolet,1.0
+sanitation,separate using pit latrine with slab,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,6,1,MNG,"separate, using pit latrine with slab",1.0
+sanitation,septic,Flush/toilets,to septic tank,flush_to_septic_tank,1,1,IND,Septic,1.0
+sanitation,septic system,Flush and pour flush,to septic tank,flush_to_septic_tank,1,1,NGA,Septic system,1.0
+sanitation,septic tank,Flush/toilets,to septic tank,flush_to_septic_tank,20,7,GHA;IDN;IND;KEN;MNG;MOZ;NGA,Septic tank,0.5882352941176471
+sanitation,septic tank,Flush and pour flush,to pit,flush_to_pit,6,1,KHM,Septic tank,0.17647058823529413
+sanitation,septic tank,Flush and pour flush,to septic tank,flush_to_septic_tank,5,2,BGD;KEN,Septic tank,0.14705882352941177
+sanitation,septic tank,Flush/toilets,to pit,flush_to_pit,2,1,KHM,Septic Tank,0.058823529411764705
+sanitation,septic tank,Pour flush latrines,to septic tank,flush_to_septic_tank,1,1,NPL,Septic tank,0.029411764705882353
+sanitation,septic tank manhole,Flush and pour flush,to septic tank,flush_to_septic_tank,1,1,GHA,Septic tank (manhole),0.5
+sanitation,septic tank manhole,Pour flush latrines,to septic tank,flush_to_septic_tank,1,1,GHA,Septic tank (manhole),0.5
+sanitation,septic tank modern,Flush/toilets,to septic tank,flush_to_septic_tank,3,1,BGD,"Septic Tank, modern",1.0
+sanitation,septic tank modern toilet,Flush/toilets,to septic tank,flush_to_septic_tank,2,1,BGD,"Septic tank, modern toilet",1.0
+sanitation,septic tank shared and public,Flush/toilets,to septic tank,flush_to_septic_tank,1,1,IND,Septic tank (shared and public),1.0
+sanitation,septic tank/flush,Flush and pour flush,to septic tank,flush_to_septic_tank,2,1,IND,Septic tank/flush,1.0
+sanitation,service,Dry latrines,Bucket latrine,bucket,2,1,IND,Service,1.0
+sanitation,service latrine,Dry latrines,Bucket latrine,bucket,2,1,IND,Service Latrine,1.0
+sanitation,service or bucket latrine,Dry latrines,Bucket latrine,bucket,1,1,NGA,Service or bucket latrines,1.0
+sanitation,service/bucket type,Dry latrines,Bucket latrine,bucket,1,1,IND,Service/bucket type,1.0
+sanitation,sewage,Flush/toilets,to piped sewer system,flush_to_sewer,1,1,NGA,Sewage,1.0
+sanitation,sewer,Flush/toilets,to piped sewer system,flush_to_sewer,3,2,GHA;IDN,Sewer,0.75
+sanitation,sewer,Flush and pour flush,to piped sewer system,flush_to_sewer,1,1,GHA,Sewer,0.25
+sanitation,sewer connection,Flush and pour flush,to piped sewer system,flush_to_sewer,1,1,BGD,Sewer connection,1.0
+sanitation,sewerage,Flush/toilets,to piped sewer system,flush_to_sewer,4,2,MNG;NPL,sewerage,0.8
+sanitation,sewerage,Flush and pour flush,to piped sewer system,flush_to_sewer,1,1,IDN,Sewerage,0.2
+sanitation,sewerage coverage,Flush and pour flush,to piped sewer system,flush_to_sewer,2,1,KEN,Sewerage coverage,1.0
+sanitation,share flush toilet,Flush/toilets,Public/shared flush/toilet,,1,1,GHA,Share flush toilet,1.0
+sanitation,shared closed drain with sewer system,Flush/toilets,to piped sewer system,flush_to_sewer,3,1,IND,Shared: closed drain with sewer system,1.0
+sanitation,shared closed pit,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,3,1,IND,Shared: closed pit,1.0
+sanitation,shared covered dry latrine with privacy,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,6,6,GHA;IND;KEN;NPL;PAK;ZMB,Shared covered dry latrine (with privacy),1.0
+sanitation,shared domestic connection to sewage system,Flush/toilets,to piped sewer system,flush_to_sewer,6,6,GHA;IND;KEN;NPL;PAK;ZMB,Shared domestic connection to sewage system,1.0
+sanitation,shared flush to septic tank,Flush/toilets,to septic tank,flush_to_septic_tank,6,6,GHA;IND;KEN;NPL;PAK;ZMB,Shared flush to septic tank,1.0
+sanitation,shared flush toilet,Flush/toilets,Public/shared flush/toilet,,12,7,GHA;IND;KEN;KHM;TZA;UGA;ZMB,Shared Flush Toilet,1.0
+sanitation,shared flush toilet w c,Flush/toilets,Public/shared flush/toilet,,1,1,NGA,Shared flush toilet (W.C.),1.0
+sanitation,shared open drain/nallah,Flush/toilets,to elsewhere,flush_to_open_drain,3,1,IND,Shared: open drain/nallah,1.0
+sanitation,shared open pit,Dry latrines,Pit latrine without slab/open pit,pit_latrine_without_slab,3,1,IND,Shared: open pit,1.0
+sanitation,shared pit toilet,Dry latrines,Traditional latrine,,1,1,IND,Shared pit toilet,1.0
+sanitation,shared pour flush latrine,Pour flush latrines,Public/shared pour flush latrine,,6,6,GHA;IND;KEN;NPL;PAK;ZMB,Shared pour flush latrine,1.0
+sanitation,shared public,Flush/toilets,Public/shared flush/toilet,,1,1,IDN,shared public,1.0
+sanitation,shared public toilet,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,4,1,IDN,"Shared, public toilet",1.0
+sanitation,shared septic tank with a soak pit,Flush/toilets,to septic tank,flush_to_septic_tank,2,1,IND,Shared: septic tank with a soak pit,1.0
+sanitation,shared septic tank with no overflow/discharge to surface/open,Flush/toilets,to septic tank,flush_to_septic_tank,1,1,IND,Shared: Septic tank with no overflow /discharge to surface / open,1.0
+sanitation,shared septic tank with overflow/discharge to surface/open drain,Flush/toilets,to unknown place/ not sure/DK,flush_unknown_destination,1,1,IND,Shared: Septic tank with overflow /discharge to surface / open drain,1.0
+sanitation,shared septic tank without soak pit,Flush/toilets,to unknown place/ not sure/DK,flush_unknown_destination,2,1,IND,Shared: septic tank without soak pit,1.0
+sanitation,shared single/double leach pit toilet,Flush/toilets,to pit,flush_to_pit,3,1,IND,Shared: single/double leach pit toilet,1.0
+sanitation,shared toilet,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,1,1,IDN,Shared toilet,1.0
+sanitation,shared toilet jambann bersama,Dry latrines,Public/shared Latrines,,1,1,IDN,Shared toilet (Jambann bersama),1.0
+sanitation,shared toilet of any type,Flush/toilets,to unknown place/ not sure/DK,flush_unknown_destination,1,1,IND,Shared toilet of any type,1.0
+sanitation,shared toilet public toilet,Flush/toilets,Public/shared flush/toilet,,2,1,IDN,shared toilet+public toilet,1.0
+sanitation,shared/public,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,1,1,IDN,Shared/public,0.5
+sanitation,shared/public,Flush/toilets,Public/shared flush/toilet,,1,1,IDN,Shared/public,0.5
+sanitation,shared/public flush toilet,Flush/toilets,Public/shared flush/toilet,,1,1,IND,Shared/public flush toilet,1.0
+sanitation,shared/public latrine,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,1,1,IDN,Shared / public latrine,1.0
+sanitation,shared/public pit toilet/latrine,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,1,1,IND,Shared/public pit toilet/ latrine,1.0
+sanitation,shared/public toilet,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,1,1,IDN,Shared/Public toilet,0.5
+sanitation,shared/public toilet,Dry latrines,Traditional latrine,,1,1,IDN,Shared / Public Toilet,0.5
+sanitation,simple latrine,Dry latrines,Traditional latrine,,1,1,NPL,Simple latrine,1.0
+sanitation,simple pit,Dry latrines,Traditional latrine,,1,1,IND,Simple pit,1.0
+sanitation,simple pit latrine,Dry latrines,Traditional latrine,,1,1,MNG,Simple pit latrine,1.0
+sanitation,simple pit latrine covered,Dry latrines,Traditional latrine,,1,1,NGA,Simple pit latrine (covered),1.0
+sanitation,single pit,Flush/toilets,to pit,flush_to_pit,1,1,IND,Single pit,0.5
+sanitation,single pit,Pour flush latrines,to pit,flush_to_pit,1,1,NPL,Single pit,0.5
+sanitation,single pit with slab,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,2,1,BGD,Single pit with slab,1.0
+sanitation,single vault,Other unimproved,Other,other_unimproved,1,1,AFG,Single vault,1.0
+sanitation,single/double vault latrine with urine diversion,Other improved,Other,other_improved,1,1,AFG,Single/double vault latrine with urine diversion,1.0
+sanitation,single/double vault latrine without urine diversion,Other improved,Other,other_improved,1,1,AFG,Single/double vault latrine without urine diversion,1.0
+sanitation,single/double vault with urine diversion,Other improved,Other,other_improved,2,1,AFG,Single/double vault - with urine diversion,1.0
+sanitation,single/double vault without urine diversion,Other improved,Other,other_improved,2,1,AFG,Single/double vault - without urine diversion,1.0
+sanitation,sistema com agua corrente ligado a septic tank,Flush and pour flush,to septic tank,flush_to_septic_tank,1,1,MOZ,Sistema com agua corrente ligado a fossa septica,1.0
+sanitation,sky latrine,Other improved,Other,other_improved,1,1,KHM,Sky latrine,1.0
+sanitation,slab pit latrine,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,1,1,BGD,Slab pit latrine,1.0
+sanitation,slush toilet,Flush/toilets,,,1,1,PAK,Slush toilet,1.0
+sanitation,soak pit,Dry latrines,Traditional latrine,,6,1,MNG,soak pit,1.0
+sanitation,storm water disposal system,Other unimproved,Other,other_unimproved,1,1,NGA,Storm water disposal system,1.0
+sanitation,sullage disposal system,Other unimproved,Other,other_unimproved,1,1,NGA,Sullage disposal system,1.0
+sanitation,sw piped inside the hh,Flush/toilets,to piped sewer system,flush_to_sewer,1,1,MNG,SW piped inside the HH,1.0
+sanitation,sw piped outside the hh,Pour flush latrines,to piped sewer system,flush_to_sewer,1,1,MNG,SW piped outside the HH,1.0
+sanitation,swan trine leher angsa,Flush/toilets,,,16,1,IDN,"Swan trine (""leher angsa"")",1.0
+sanitation,system,DK/missing,,dk_missing,1,1,AFG,System,1.0
+sanitation,tangki septik,Flush and pour flush,to septic tank,flush_to_septic_tank,1,1,IDN,Tangki septik,1.0
+sanitation,tank bucket,Dry latrines,Bucket latrine,bucket,1,1,TZA,"Tank, bucket",1.0
+sanitation,to dk,Flush and pour flush,to unknown place/ not sure/DK,flush_unknown_destination,1,1,KHM,to DK,1.0
+sanitation,to dk where,Flush and pour flush,to unknown place/ not sure/DK,flush_unknown_destination,1,1,AFG,to DK where,1.0
+sanitation,to do not know where,Flush and pour flush,to unknown place/ not sure/DK,flush_unknown_destination,2,2,MNG;NPL,to do not know where,1.0
+sanitation,to elsewhere,Flush and pour flush,to elsewhere,flush_to_open_drain,2,2,NPL;PAK,to elsewhere,0.5
+sanitation,to elsewhere,Flush/toilets,to elsewhere,flush_to_open_drain,2,2,GHA;NGA,to elsewhere,0.5
+sanitation,to open drain,Flush and pour flush,to elsewhere,flush_to_open_drain,3,3,AFG;KHM;NPL,to open drain,1.0
+sanitation,to piped sewer system,Flush and pour flush,to piped sewer system,flush_to_sewer,7,5,AFG;KHM;MNG;NPL;PAK,to piped sewer system,0.875
+sanitation,to piped sewer system,Flush/toilets,to piped sewer system,flush_to_sewer,1,1,GHA,to piped sewer system,0.125
+sanitation,to pit,Flush and pour flush,to pit,flush_to_pit,7,5,AFG;KHM;MNG;NPL;PAK,to pit,0.875
+sanitation,to pit,Flush/toilets,to pit,flush_to_pit,1,1,GHA,to pit,0.125
+sanitation,to septic tank,Flush and pour flush,to septic tank,flush_to_septic_tank,6,4,AFG;MNG;NPL;PAK,to septic tank,0.75
+sanitation,to septic tank,Flush/toilets,to pit,flush_to_pit,1,1,KHM,to septic tank,0.125
+sanitation,to septic tank,Flush/toilets,to septic tank,flush_to_septic_tank,1,1,GHA,to septic tank,0.125
+sanitation,to unknown place/not sure/dk,Flush and pour flush,to unknown place/ not sure/DK,flush_unknown_destination,3,3,MNG;NPL;PAK,to unknown place/ not sure/DK,0.75
+sanitation,to unknown place/not sure/dk,Flush/toilets,to unknown place/ not sure/DK,flush_unknown_destination,1,1,GHA,to unknown place/ not sure/DK,0.25
+sanitation,toilet,Flush/toilets,,,1,1,MOZ,Toilet,1.0
+sanitation,toilet connected with sewer networks,Flush/toilets,to piped sewer system,flush_to_sewer,1,1,IND,Toilet connected with sewer networks,1.0
+sanitation,toilet connected with single pits,Flush/toilets,to pit,flush_to_pit,1,1,IND,Toilet connected with single pits,1.0
+sanitation,toilet facility non sanitary/raw,Other unimproved,Other,other_unimproved,6,1,BGD,Toilet facility: non-sanitary/raw,1.0
+sanitation,toilet facility sanitary with water seal,Other improved,Other,other_improved,8,1,BGD,Toilet facility: sanitary with water seal,1.0
+sanitation,toilet facility sanitary without water seal,Other improved,Other,other_improved,6,1,BGD,Toilet facility: sanitary without water seal,1.0
+sanitation,toilet in another house,Other unimproved,Other,other_unimproved,2,1,GHA,Toilet in another house,1.0
+sanitation,toilet in another house different house,Other improved,Other,other_improved,1,1,GHA,Toilet in another house(different house),1.0
+sanitation,toilet inside the house,Flush and pour flush,,,1,1,PAK,Toilet inside the house,1.0
+sanitation,toilet on water,Dry latrines,Hanging toilet/hanging latrine,hanging_latrine,7,1,NGA,Toilet on water,0.875
+sanitation,toilet on water,Other unimproved,Other,other_unimproved,1,1,NGA,toilet on water,0.125
+sanitation,toilet on water not shared,Dry latrines,Hanging toilet/hanging latrine,hanging_latrine,1,1,NGA,"Toilet On Water, not shared",1.0
+sanitation,toilet on water shared,Dry latrines,Hanging toilet/hanging latrine,hanging_latrine,1,1,NGA,"Toilet On Water, shared",1.0
+sanitation,toilet on waters,Dry latrines,Hanging toilet/hanging latrine,hanging_latrine,1,1,NGA,Toilet on waters,1.0
+sanitation,toilet over water,Dry latrines,Hanging toilet/hanging latrine,hanging_latrine,1,1,NGA,Toilet over water,1.0
+sanitation,toilet public in side dw,Flush/toilets,to piped sewer system,flush_to_sewer,1,1,MNG,"Toilet, public in side DW",1.0
+sanitation,toilet public in side dw non con ss,Flush/toilets,to unknown place/ not sure/DK,flush_unknown_destination,1,1,MNG,"Toilet, public in side DW Non Con. SS",1.0
+sanitation,toilet separate in side dw,Flush/toilets,to piped sewer system,flush_to_sewer,1,1,MNG,"Toilet, separate, in side Dw",1.0
+sanitation,toilet separate in side dw non con ss,Flush/toilets,to unknown place/ not sure/DK,flush_unknown_destination,1,1,MNG,"Toilet, separate, in side Dw NON CON. SS",1.0
+sanitation,toilet with flush connected to public sanitation,Flush and pour flush,to piped sewer system,flush_to_sewer,1,1,NPL,Toilet with flush (connected to public sanitation),1.0
+sanitation,toilet with flush connected to septic tank,Flush and pour flush,to septic tank,flush_to_septic_tank,1,1,NPL,Toilet with flush (connected to septic tank),1.0
+sanitation,toilet with no flush,Dry latrines,Traditional latrine,,1,1,NPL,Toilet with no flush,1.0
+sanitation,toilet with septic,Flush/toilets,to septic tank,flush_to_septic_tank,1,1,IDN,Toilet with septic,1.0
+sanitation,toilet without septic,Flush/toilets,to unknown place/ not sure/DK,flush_unknown_destination,1,1,IDN,Toilet without septic,1.0
+sanitation,tolet connected with septic tanks with soak pit,Flush/toilets,to septic tank,flush_to_septic_tank,1,1,IND,Tolet connected with Septic tanks (with soak pit),1.0
+sanitation,tolet connected with septic tanks without soak pit,Flush/toilets,to septic tank,flush_to_septic_tank,1,1,IND,Tolet connected with Septic tanks (without soak pit),1.0
+sanitation,tolets connected with twin pits,Flush/toilets,to pit,flush_to_pit,1,1,IND,Tolets connected with twin pits,1.0
+sanitation,traditional covered,Dry latrines,Traditional latrine,,1,1,AFG,Traditional covered,1.0
+sanitation,traditional covered latrine,Dry latrines,Traditional latrine,,2,1,AFG,Traditional covered latrine,1.0
+sanitation,traditional dry vault toilet,Dry latrines,Traditional latrine,,1,1,AFG,Traditional dry vault toilet,1.0
+sanitation,traditional latrine,Dry latrines,Traditional latrine,,3,3,AFG;IND;TZA,traditional latrine,1.0
+sanitation,traditional pit,Dry latrines,Traditional latrine,,2,2,AFG;NPL,Traditional pit,1.0
+sanitation,traditional pit latirne,Dry latrines,Traditional latrine,,1,1,NPL,Traditional pit latirne,1.0
+sanitation,traditional pit latrine,Dry latrines,Traditional latrine,,23,11,AFG;BGD;ETH;GHA;IND;KEN;MNG;NGA;NPL;TZA;ZMB,Traditional pit latrine,1.0
+sanitation,traditional pit toilet,Dry latrines,Traditional latrine,,16,7,GHA;KEN;NGA;NPL;TZA;UGA;ZMB,Traditional pit toilet,1.0
+sanitation,traditional pit toilet/latrine,Dry latrines,Traditional latrine,,1,1,ZMB,Traditional pit toilet/latrine,1.0
+sanitation,traditional pit/latrine unconnected to sewer/without septic tank,Dry latrines,Traditional latrine,,1,1,KHM,Traditional pit/ latrine unconnected to sewer/ without septic tank,1.0
+sanitation,traditional toilet private,Dry latrines,Traditional latrine,,1,1,ETH,"Traditional toilet, private",1.0
+sanitation,traditional toilet shared,Dry latrines,Traditional latrine,,1,1,ETH,"Traditional toilet, shared",1.0
+sanitation,trench or bucket,Dry latrines,Bucket latrine,bucket,1,1,AFG,Trench or bucket,1.0
+sanitation,twin pit,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,1,1,NPL,Twin pit,0.5
+sanitation,twin pit,Flush/toilets,to pit,flush_to_pit,1,1,IND,Twin pit,0.5
+sanitation,twin pit with slab,Other improved,Other,other_improved,4,3,BGD;ETH;NGA,Twin pit with slab,1.0
+sanitation,twin pit without slab,Other unimproved,Other,other_unimproved,2,2,ETH;NGA,Twin pit without slab,1.0
+sanitation,twin pit/composting toilet,Composting toilets,,composting_toilet,1,1,IND,Twin pit/composting toilet,1.0
+sanitation,uncovered,Dry latrines,Pit latrine without slab/open pit,pit_latrine_without_slab,1,1,GHA,Uncovered,1.0
+sanitation,uncovered dry latrine without privacy,Dry latrines,Pit latrine without slab/open pit,pit_latrine_without_slab,8,8,BGD;ETH;GHA;IND;KEN;NPL;PAK;ZMB,Uncovered dry latrine (without privacy),1.0
+sanitation,uncovered pit,Dry latrines,Pit latrine without slab/open pit,pit_latrine_without_slab,1,1,NGA,Uncovered pit,1.0
+sanitation,uncovered pit latrine,Dry latrines,Pit latrine without slab/open pit,pit_latrine_without_slab,22,5,AFG;GHA;KEN;NGA;UGA,uncovered pit latrine,0.9166666666666666
+sanitation,uncovered pit latrine,Dry latrines,Traditional latrine,,2,2,KEN;ZMB,Uncovered pit latrine,0.08333333333333333
+sanitation,uncovered pit latrine no slab,Dry latrines,Pit latrine without slab/open pit,pit_latrine_without_slab,2,1,UGA,uncovered pit latrine no slab,1.0
+sanitation,uncovered pit latrine not shared,Dry latrines,Pit latrine without slab/open pit,pit_latrine_without_slab,1,1,NGA,"Uncovered Pit Latrine, not shared",1.0
+sanitation,uncovered pit latrine shared,Dry latrines,Pit latrine without slab/open pit,pit_latrine_without_slab,1,1,NGA,"Uncovered Pit Latrine, shared",1.0
+sanitation,uncovered pit latrine with a slab,Other improved,Other,other_improved,2,1,UGA,Uncovered pit latrine with a slab,0.6666666666666666
+sanitation,uncovered pit latrine with a slab,Dry latrines,Other,,1,1,UGA,Uncovered Pit Latrine with a slab,0.3333333333333333
+sanitation,uncovered pit latrine with slab,Other improved,Other,other_improved,2,1,UGA,Uncovered Pit latrine with slab,0.5
+sanitation,uncovered pit latrine with slab,Dry latrines,Other,,1,1,UGA,uncovered pit latrine with slab,0.25
+sanitation,uncovered pit latrine with slab,Dry latrines,Traditional latrine,,1,1,UGA,Uncovered pit latrine with slab,0.25
+sanitation,uncovered pit latrine with slab/without slab,Dry latrines,Pit latrine without slab/open pit,pit_latrine_without_slab,1,1,UGA,Uncovered pit latrine (with slab/without slab),1.0
+sanitation,uncovered pit latrine without a slab,Dry latrines,Other,,1,1,UGA,Uncovered pit latrine without a slab,0.5
+sanitation,uncovered pit latrine without a slab,Dry latrines,Traditional latrine,,1,1,UGA,Uncovered pit latrine without a slab,0.5
+sanitation,uncovered pit latrine without slab,Other unimproved,Other,other_unimproved,2,1,UGA,Uncovered Pit latrine without slab,1.0
+sanitation,uncovered pl,Dry latrines,Pit latrine without slab/open pit,pit_latrine_without_slab,1,1,UGA,Uncovered PL,1.0
+sanitation,under construction toilet,Other unimproved,Other,other_unimproved,1,1,IND,Under construction toilet,1.0
+sanitation,unimproved,Other unimproved,Other,other_unimproved,1,1,BGD,Unimproved,1.0
+sanitation,unimproved access,Other unimproved,Other,other_unimproved,1,1,IDN,Unimproved access,1.0
+sanitation,unimproved open,"No facility, bush, field",,no_facility,1,1,NPL,unimproved open,1.0
+sanitation,unimproved pit latrine slab not washable,Dry latrines,Traditional latrine,,1,1,TZA,UNIMPROVED PIT LATRINE(SLAB NOT WASHABLE),1.0
+sanitation,unknown,DK/missing,,dk_missing,4,4,BGD;KEN;NGA;UGA,Unknown,0.5
+sanitation,unknown,Other unimproved,Other,other_unimproved,4,4,BGD;GHA;MNG;TZA,Unknown,0.5
+sanitation,unknown place/not sure/dk where,Flush and pour flush,to unknown place/ not sure/DK,flush_unknown_destination,1,1,AFG,Unknown place/not sure/DK where,1.0
+sanitation,unlined pit,Pour flush latrines,to unknown place/ not sure/DK,flush_unknown_destination,1,1,NPL,Unlined pit,1.0
+sanitation,unlined pit no ring no brick,Dry latrines,Pit latrine without slab/open pit,pit_latrine_without_slab,1,1,BGD,"Unlined pit (no ring, no brick)",1.0
+sanitation,unsafe disposal with flushing/pouring water,Other unimproved,Other,other_unimproved,1,1,BGD,Unsafe disposal with flushing/pouring water,1.0
+sanitation,unsafe drainage by flushing/pouring water,Other unimproved,Other,other_unimproved,1,1,BGD,Unsafe drainage by flushing/pouring water,1.0
+sanitation,urinals,Other unimproved,Other,other_unimproved,1,1,IND,Urinals,1.0
+sanitation,use of community toilet,Other improved,Other,other_improved,2,1,IND,Use of community toilet,1.0
+sanitation,v i p latrine,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,3,2,KEN;NGA,v.i.p. latrine,1.0
+sanitation,v i p latrine not shared,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,1,1,NGA,"V.I.P Latrine, not shared",1.0
+sanitation,v i p latrine shared,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,1,1,NGA,"V.I.P Latrine, shared",1.0
+sanitation,vault latrine closed,Dry latrines,Pit latrine with slab/covered latrine,pit_latrine_with_slab,1,1,AFG,Vault latrine closed,1.0
+sanitation,vault latrine open,Dry latrines,Pit latrine without slab/open pit,pit_latrine_without_slab,1,1,AFG,Vault latrine open,1.0
+sanitation,venitlated improved pit latrine,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,1,1,IND,Venitlated Improved Pit Latrine,1.0
+sanitation,ventilated and improved pit latrine,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,1,1,MNG,Ventilated and improved pit latrine,1.0
+sanitation,ventilated improved latrine not shared,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,1,1,AFG,"ventilated improved latrines, not shared",1.0
+sanitation,ventilated improved latrine shared,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,1,1,AFG,"ventilated improved latrines, shared",1.0
+sanitation,ventilated improved pit,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,3,2,KEN;NPL,Ventilated Improved Pit,1.0
+sanitation,ventilated improved pit latrine,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,76,14,AFG;BGD;GHA;IDN;IND;KEN;KHM;MNG;NGA;NPL;PAK;TZA;UGA;ZMB,Ventilated improved pit latrine,1.0
+sanitation,ventilated improved pit latrine vip,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,69,13,BGD;ETH;GHA;IND;KEN;KHM;MOZ;NGA;NPL;PAK;TZA;UGA;ZMB,Ventilated Improved Pit latrine (VIP),1.0
+sanitation,ventilated improved pit latrine vip blair toilet,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,1,1,KHM,Ventilated Improved Pit latrine (vip) (blair toilet),1.0
+sanitation,ventilated improved pit toilet,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,1,1,GHA,Ventilated improved pit toilet,1.0
+sanitation,ventilated improved pit vip,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,1,1,NGA,Ventilated improved pit (vip),1.0
+sanitation,ventilated improved pit vip latrine,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,12,8,AFG;ETH;GHA;KEN;MOZ;NPL;UGA;ZMB,Ventilated improved pit (VIP) latrine,1.0
+sanitation,ventilated improved pit vip pit latrine,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,1,1,KEN,Ventilated Improved Pit (VIP) Pit Latrine,1.0
+sanitation,ventilated pit latrine,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,1,1,UGA,Ventilated pit latrine,1.0
+sanitation,ventilated/improved pit latrine,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,1,1,NPL,ventilated/improved pit latrine,1.0
+sanitation,ventilation improved pit latrine,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,1,1,GHA,ventilation improved pit latrine,1.0
+sanitation,ventiliated improved latrine,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,1,1,NGA,Ventiliated improved  latrine,1.0
+sanitation,vip,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,25,6,GHA;KEN;MNG;NGA;TZA;UGA,KVIP,1.0
+sanitation,vip improved pit latrine,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,1,1,NGA,VIP improved pit latrine,1.0
+sanitation,vip latrine,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,32,10,AFG;BGD;ETH;IDN;IND;KEN;NGA;TZA;UGA;ZMB,VIP latrines,1.0
+sanitation,vip latrine private,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,3,1,UGA,VIP latrine private,1.0
+sanitation,vip latrine shared,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,3,1,UGA,VIP latrine shared,1.0
+sanitation,vip latrine/private,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,1,1,UGA,VIP latrine/private,1.0
+sanitation,vip latrine/shared,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,1,1,UGA,VIP latrine/shared,1.0
+sanitation,vip pit latrin,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,1,1,KEN,Vip Pit Latrin,1.0
+sanitation,vip pit latrine,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,1,1,KEN,VIP Pit Latrine,1.0
+sanitation,vip private,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,3,3,ETH;UGA;ZMB,VIP Private,1.0
+sanitation,vip shared,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,3,3,ETH;UGA;ZMB,VIP Shared,1.0
+sanitation,vip ventilated improved pit latrine,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,1,1,GHA,KVIP (ventilated improved pit latrine),1.0
+sanitation,vip/vip,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,2,1,GHA,KVIP/VIP,1.0
+sanitation,vip/vip latrine,Dry latrines,Ventilated Improved Pit latrine,vip_latrine,1,1,GHA,VIP/KVIP Latrine,1.0
+sanitation,w c,Flush/toilets,,,3,2,GHA;KEN,W.C.,1.0
+sanitation,water borne not shared,Flush/toilets,Private flush/toilet,,1,1,UGA,"Water borne, not shared",1.0
+sanitation,water borne shared,Flush/toilets,Public/shared flush/toilet,,1,1,UGA,"Water borne, shared",1.0
+sanitation,water closet,Flush/toilets,,,2,1,NGA,Water closet,0.6666666666666666
+sanitation,water closet,Flush/toilets,to unknown place/ not sure/DK,flush_unknown_destination,1,1,GHA,Water Closet *,0.3333333333333333
+sanitation,water closet sewerage system,Flush/toilets,to piped sewer system,flush_to_sewer,1,1,IND,Water Closet sewerage system,1.0
+sanitation,water closet1,Flush/toilets,,,1,1,IND,Water closet1,1.0
+sanitation,water closets,Flush/toilets,,,1,1,NGA,Water closets,1.0
+sanitation,water seal,Pour flush latrines,,,5,1,BGD,Water Seal,1.0
+sanitation,water seal latrine,Flush/toilets,,,1,1,IDN,Water seal latrine,1.0
+sanitation,water sealed,Flush/toilets,to unknown place/ not sure/DK,flush_unknown_destination,1,1,KHM,Water-sealed,1.0
+sanitation,water sealed/slab latrine,Pour flush latrines,,,4,1,BGD,Water sealed/slab latrine,0.8
+sanitation,water sealed/slab latrine,Pour flush latrines,to pit,flush_to_pit,1,1,BGD,Water sealed/slab latrine,0.2
+sanitation,wc,Flush/toilets,Private flush/toilet,,1,1,GHA,WC,0.3333333333333333
+sanitation,wc,Flush/toilets,to piped sewer system,flush_to_sewer,1,1,KEN,WC,0.3333333333333333
+sanitation,wc,Flush/toilets,,,1,1,GHA,WC,0.3333333333333333
+sanitation,wc piped to other system,Flush/toilets,to unknown place/ not sure/DK,flush_unknown_destination,1,1,IND,WC Piped to other system,1.0
+sanitation,wc septic tank,Flush/toilets,to septic tank,flush_to_septic_tank,1,1,IND,WC Septic tank,1.0
+sanitation,wc with cistern flush retrete,Flush/toilets,,,1,1,MOZ,"WC with cistern flush (""Retrete"") *",1.0
+sanitation,wet toilet,Flush/toilets,to pit,flush_to_pit,1,1,NPL,Wet toilet,1.0
+sanitation,without slab pit latrine,Dry latrines,Pit latrine without slab/open pit,pit_latrine_without_slab,1,1,BGD,Without slab pit latrine,1.0
+sanitation,without toilet,"No facility, bush, field",,no_facility,1,1,NPL,Without toilet,1.0
+sanitation,without toilet facility,"No facility, bush, field",,no_facility,1,1,NPL,Without toilet facility,1.0
+sanitation,yard/bush/forest river/stream/creek,"No facility, bush, field",,no_facility,1,1,IDN,yard/bush/forest + river/stream/creek,1.0
