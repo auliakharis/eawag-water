@@ -26,6 +26,7 @@ def main() -> None:
     p.add_argument(
         "--area", default=os.environ.get("WATER_AREA", "dach"), choices=AREAS, help="default: $WATER_AREA or dach"
     )
+    p.add_argument("--walking", action="store_true", help="add walking-adjusted Hybrid (Africa only)")
     p.add_argument("--paths", help="YAML of the input and output paths; default: $UI_PATHS or ui_pipeline/paths.yaml")
     p.add_argument("-v", "--verbose", action="store_true")
     a = p.parse_args()
@@ -45,11 +46,16 @@ def main() -> None:
             sys.exit(2)
         vlm.write(inputs["vlm"], inputs["water"], ar, where.out)
         return
-    if issues := problems(where):
+    issues = problems(where)
+    if a.walking:
+        from .walking_pipeline import problems as walking_problems
+
+        issues.extend(walking_problems(where, ar))
+    if issues:
         for issue in issues:
             log.error(issue)
         sys.exit(2)
     if a.command == "check":
         log.info("all checks passed")
     else:
-        pipeline.run(where, ar)
+        pipeline.run(where, ar, include_walking=a.walking)
