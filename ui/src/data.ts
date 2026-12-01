@@ -25,7 +25,7 @@ export interface Meta extends WorkerMeta {
   uncertainty?: {
     draws: number; seed: number; walk: Record<string, [number, number, number]>; reach_m: [number, number];
     capacity: [number, number]; b: [number, number]; min_overlap: number; max_missing: number;
-    completeness: Record<string, { mapped: number; pair: [string, string] | null; n_a: number; n_b: number; m: number; missing: number | null; method: "chapman" | "pooled" }>;
+    completeness: Record<string, { mapped: number; pair: [string, string] | null; n_a: number; n_b: number; m: number; missing: number | null; raw?: number | null; method: "chapman" | "pooled" }>;
   };
   jmp_source: { file: string; total_only: string[]; missing: string[]; countries: Record<string, { year: number; pop_t: number; prop_u: number }> };
 }

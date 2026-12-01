@@ -39,11 +39,20 @@ def test_completeness_uses_the_most_overlapping_pair_else_pools():
     assert c.loc["KE", "missing"] == pytest.approx(n - 70) and c.loc["KE", "method"] == "chapman"
     assert c.loc["TZ", "method"] == "pooled" and np.isnan(c.loc["TZ", "missing"])
     capped = uncertainty.completeness(ap("UG", ["a;b"] * 7 + ["a"] * 500 + ["b"] * 500), max_missing=2)
-    assert capped.loc["UG", "missing"] == 2 * 1007
+    assert capped.loc["UG", "missing"] == 2 * 1007 and capped.loc["UG", "raw"] > 2 * 1007
+
+
+def test_capped_countries_draw_near_their_cap_not_zero():
+    # raw estimate far above the cap with a wide sd (little overlap): the draws sit at the cap, never near 0
+    comp = pd.DataFrame({"mapped": [1000], "raw": [30_000.0], "missing": [3000.0], "sd": [8_000.0],
+                         "method": ["chapman"]}, index=["NG"])  # fmt: skip
+    rng = np.random.default_rng(2)
+    d = np.array([uncertainty.draw_missing(comp, rng).NG for _ in range(2000)])
+    assert (d == 3000).mean() > 0.99
 
 
 def test_draw_missing_keeps_the_mean_and_pools_ratios():
-    comp = pd.DataFrame({"mapped": [100, 50], "missing": [20.0, np.nan], "sd": [5.0, np.nan],
+    comp = pd.DataFrame({"mapped": [100, 50], "raw": [20.0, np.nan], "missing": [20.0, np.nan], "sd": [5.0, np.nan],
                          "method": ["chapman", "pooled"]}, index=["KE", "TZ"])  # fmt: skip
     rng = np.random.default_rng(0)
     d = pd.DataFrame([uncertainty.draw_missing(comp, rng) for _ in range(4000)])

@@ -77,8 +77,8 @@ def chapman(n1, n2, m):
 def completeness(records: pd.DataFrame, min_overlap: int = UNC_MIN_OVERLAP,
                  max_missing: float = UNC_MAX_MISSING) -> pd.DataFrame:  # fmt: skip
     """Per country with mapped access points: mapped, the pair of sources sharing the most points (a, b), n_a, n_b,
-    m (seen by both), seen (by a or b), missing (Chapman's N - seen, at most max_missing x mapped) and its sd, method
-    (chapman: m >= min_overlap; pooled: fewer). records: layer, country, seen (`;`-joined sources)."""
+    m (seen by both), seen (by a or b), raw (Chapman's N - seen) and its sd, missing (raw, at most max_missing x
+    mapped), method (chapman: m >= min_overlap; pooled: fewer). records: layer, country, seen (`;`-joined sources)."""
     ap = records[records.layer == "access_point"]
     rows = []
     for c, g in ap.groupby("country", sort=True):
@@ -88,25 +88,31 @@ def completeness(records: pd.DataFrame, min_overlap: int = UNC_MIN_OVERLAP,
                    key=lambda t: t[2], default=(None, None, 0))  # fmt: skip
         a, b, m = best
         row = {"country": c, "mapped": len(g), "a": a, "b": b, "m": m, "n_a": 0, "n_b": 0, "seen": 0,
-               "missing": np.nan, "sd": np.nan, "method": "pooled"}  # fmt: skip
+               "raw": np.nan, "missing": np.nan, "sd": np.nan, "method": "pooled"}  # fmt: skip
         if a is not None:
             row |= {"n_a": int(has[a].sum()), "n_b": int(has[b].sum()), "seen": int((has[a] | has[b]).sum())}
         if m >= min_overlap:
             n, var = chapman(row["n_a"], row["n_b"], m)
-            row |= {"missing": float(np.clip(n - row["seen"], 0, max_missing * len(g))), "sd": float(np.sqrt(var)),
-                    "method": "chapman"}  # fmt: skip
+            raw = float(max(n - row["seen"], 0))
+            row |= {
+                "raw": raw,
+                "missing": min(raw, max_missing * len(g)),
+                "sd": float(np.sqrt(var)),
+                "method": "chapman",
+            }
         rows.append(row)
-    cols = ["mapped", "a", "b", "m", "n_a", "n_b", "seen", "missing", "sd", "method"]
+    cols = ["mapped", "a", "b", "m", "n_a", "n_b", "seen", "raw", "missing", "sd", "method"]
     return pd.DataFrame(rows, columns=["country", *cols]).set_index("country")
 
 
 def draw_missing(comp: pd.DataFrame, rng: np.random.Generator, max_missing: float = UNC_MAX_MISSING) -> pd.Series:
-    """Unmapped access points per country in one draw (integers): chapman countries from N(missing, sd) within
-    [0, max_missing x mapped]; the others at the missing / mapped ratio of a chapman country drawn in proportion to
-    its mapped points (none if there is none)."""
+    """Unmapped access points per country in one draw (integers): chapman countries from N(raw, sd), the uncapped
+    estimate, then within [0, max_missing x mapped] (a capped country stays near its cap rather than clipping its
+    spread at 0); the others at the missing / mapped ratio of a chapman country drawn in proportion to its mapped
+    points (none if there is none)."""
     ok = comp.method == "chapman"
     out = pd.Series(0.0, index=comp.index)
-    out[ok] = np.clip(rng.normal(comp.missing[ok], comp.sd[ok]), 0, max_missing * comp.mapped[ok])
+    out[ok] = np.clip(rng.normal(comp.raw[ok], comp.sd[ok]), 0, max_missing * comp.mapped[ok])
     if ok.any() and (~ok).any():
         ratio = (comp.missing[ok] / comp.mapped[ok]).to_numpy()
         w = comp.mapped[ok].to_numpy(float)
@@ -289,6 +295,7 @@ def run(cells: np.ndarray, pts: np.ndarray, records: pd.DataFrame, pop: np.ndarr
         "per_draw": params,
         "completeness": {c: {"mapped": int(r.mapped), "pair": [r.a, r.b] if isinstance(r.a, str) else None, "n_a": int(r.n_a),
                              "n_b": int(r.n_b), "m": int(r.m), "missing": None if np.isnan(r.missing) else round(r.missing),
+                             "raw": None if np.isnan(r.raw) else round(r.raw),
                              "method": r.method} for c, r in comp.iterrows()},
     }  # fmt: skip
     return fields, info
