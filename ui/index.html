@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Drinking Water Map</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <!-- left: what the map shows -->
+    <aside id="left" class="panel" aria-label="Map layers">
+      <header>
+        <h1>Drinking water access</h1>
+      </header>
+      <h2>Map layer</h2>
+      <div id="layer-list"></div>
+    </aside>
+
+    <div id="map"></div>
+    <div id="grip-left" class="grip" title="Drag to resize"></div>
+    <div id="grip-right" class="grip" title="Drag to resize"></div>
+    <button id="toggle-left" class="edge card" aria-label="Hide the layer panel" title="Hide the layer panel">‹</button>
+    <button id="toggle-right" class="edge card" aria-label="Hide the statistics" title="Hide the statistics">›</button>
+    <div id="legend" class="card"></div>
+    <div id="tooltip" hidden></div>
+
+    <!-- on the map: map type and overlays (Google Maps style) -->
+    <div id="overlays" class="card">
+      <button id="overlays-btn" aria-expanded="false" aria-controls="overlays-menu" title="Map type and overlays">
+        <span class="thumb" id="overlays-thumb"></span><span>Layers</span>
+      </button>
+      <div id="overlays-menu" hidden>
+        <h3>Map type</h3>
+        <div class="basemaps" id="basemaps"></div>
+        <h3>Overlays</h3>
+        <label class="row"><input type="checkbox" id="lyr-points" checked /> Water points</label>
+        <div class="ovl-settings" data-for="lyr-points">
+          <button class="link" id="points-settings-link">Colour and filters: layer Mapped water points ›</button>
+        </div>
+        <label class="row"><input type="checkbox" id="lyr-admin" checked /> Admin boundaries</label>
+      </div>
+    </div>
+
+    <!-- right: the selection and its statistics -->
+    <aside id="right" class="panel" aria-label="Statistics">
+      <div class="selbar">
+        <div class="seg" id="mode">
+          <button data-v="region" class="on">Admin region</button>
+          <button data-v="radius">Radius</button>
+        </div>
+        <button id="clear" class="link" hidden>Clear selection</button>
+        <label class="row" id="radius-row" hidden>Radius <input type="range" id="radius" min="1" max="50" step="1" value="10" /> <b id="radius-km">10 km</b></label>
+      </div>
+      <section id="stats"></section>
+      <section id="point" hidden aria-label="Water point"></section>
+    </aside>
+
+    <!-- settings of one layer, moved under it while it is active -->
+    <div id="layer-settings" hidden>
+      <details class="lset" data-layer="points" data-key="points-filters" open>
+        <summary>Water points: colour and filters <span class="count" id="points-filtered"></span></summary>
+        <label class="row lset-row">Colour by
+          <select id="color-by">
+            <option value="availability">availability</option>
+            <option value="feature_type">type</option>
+            <option value="jmp_class">JMP class</option>
+            <option value="photo_check">photo check</option>
+            <option value="source">source</option>
+          </select>
+        </label>
+        <div id="filters"></div>
+        <p class="lset-text">The points show from zoom 8 (also under the other layers); the filters apply to them, not
+          to the hexagons and regions, which count every kept point.</p>
+        <button class="link" id="filters-reset">Show all points</button>
+      </details>
+      <details class="lset" data-layer="legacy" data-key="v1-assumptions">
+        <summary>Assumptions <span class="count" id="assumptions-changed"></span></summary>
+        <table id="assumptions" class="assume"></table>
+        <p class="lset-text">Changes recompute the v1 figures of a selection in your browser (up to
+          <span id="live-mb"></span> MB of data); the map keeps the defaults.</p>
+        <button id="assumptions-reset" class="link">Reset to defaults</button>
+      </details>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
