@@ -32,7 +32,7 @@ We bring these records together and model access at the level of individual wate
 
 ## Pipeline
 
-![Pipeline overview](artifacts/figs/pipeline-overview/pipeline_overview.png)
+![Pipeline overview](docs/pipeline_overview.png)
 
 Each source is cleaned into the shared schema (1), the sources are merged and cross-source duplicates flagged (2),
 models are computed from the merged table and external data (3), and everything is pre-tiled for the map (4).
