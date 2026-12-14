@@ -49,17 +49,24 @@ def parent(cells, res: int) -> np.ndarray:
     return c | np.uint64(res << 52) | np.uint64((1 << 3 * (15 - res)) - 1)
 
 
-def table(units: pd.DataFrame, fields: dict, points: pd.DataFrame, region: np.ndarray, count_cols: pd.DataFrame,
-          bands: dict, extra: pd.DataFrame | None = None):  # fmt: skip
-    """Rows (res-6 cell, region) -> point counts, the population fields, DIST and extra. units: cell, region
-    (population cells); fields: name -> additive value per unit (people), "pop" first; bands: <ap|inf>_<scenario>
-    -> distance band per unit (access.band); points: lon, lat with their region row `region`; extra: more fields
-    indexed by (res-6 cell, region), e.g. a second population estimate."""
+def unit_sums(units: pd.DataFrame, fields: dict, bands: dict) -> pd.DataFrame:
+    """Rows (res-6 cell, region) -> the population fields and DIST. units: cell, region (population cells); fields:
+    name -> additive value per unit (people), "pop" first; bands: <ap|inf>_<scenario> -> distance band per unit
+    (access.band)."""
     key = [parent(units.cell, max(HEX)), units.region.to_numpy(np.int64)]
     p = pd.DataFrame(fields).groupby(key).sum()
     for name, b in bands.items():
         d = pd.Series(fields["pop"]).groupby([*key, b]).sum().unstack()
         p = p.join(d.reindex(columns=range(len(BANDS))).set_axis([f"pop_d{m}_{name}" for m in BANDS], axis=1))
+    return p
+
+
+def table(p: pd.DataFrame, points: pd.DataFrame, region: np.ndarray, count_cols: pd.DataFrame,
+          extra: pd.DataFrame | None = None):  # fmt: skip
+    """Rows (res-6 cell, region) -> point counts, the population fields, DIST and extra. p: unit_sums; points: lon,
+    lat with their region row `region`; extra: more fields indexed by (res-6 cell, region), e.g. a second population
+    estimate."""
+    fields = [c for c in p.columns if c not in DIST]
     cells = np.fromiter(map(h3.latlng_to_cell, points.lat, points.lon, [max(HEX)] * len(points)), np.uint64)
     n = count_cols.groupby([cells, region]).sum()
     t = p.join(n, how="outer")

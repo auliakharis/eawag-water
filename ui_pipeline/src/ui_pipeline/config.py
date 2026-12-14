@@ -2,6 +2,8 @@
 
 import os
 
+from water_core.config import AFRICA, SOUTH_AMERICA
+
 AP_CLASSES = ("tap", "hand_pump", "open_well", "other")  # access-point classes (access.capacity_class)
 INFRA = ("water_tower", "storage_tank", "reservoir_covered", "water_works", "reservoir", "spring_box")
 TYPES = (*AP_CLASSES, *INFRA)  # model type codes (chunk files), also the tie-break order
@@ -30,6 +32,16 @@ BANDS = (100, 250, 500, 1000, 2000, 5000, 10000)  # m, distance bands to the nea
 POP_RES = 9  # H3 cells of the population (model units and chunk files)
 CHUNK_RES = 3  # H3 parents of the chunk files (chunks/<id>.bin.gz)
 HEX = {4: (0, 5), 5: (6, 7), 6: (8, 8)}  # H3 resolution: min, max zoom of hex.pmtiles (the finest: stats table)
+# the access models run one batch of countries at a time (memory: <= ~16 M population cells each), the rest of the
+# world last; the points' capacity is not shared across batches
+BATCHES = (
+    AFRICA, SOUTH_AMERICA,
+    frozenset("US CA MX GT BZ SV HN NI CR PA CU JM HT DO PR BS TT BB LC VC GD AG DM KN AW CW SX BQ MF BL GP MQ KY TC VG "
+              "VI AI MS BM GL PM".split()),  # North and Central America, Caribbean
+    frozenset("AL AD AT BY BE BA BG HR CY CZ DK EE FI FR DE GR HU IS IE IT XK LV LI LT LU MT MD MC ME NL MK NO PL PT RO "
+              "SM RS SK SI ES SE CH UA GB VA FO GI GG JE IM AX SJ".split()),  # Europe (without Russia, Turkey)
+    frozenset("IN PK BD NP LK BT MV AF".split()),  # South Asia
+)  # fmt: skip
 RECENT_YEARS = 5  # observed within: recent
 WINDOW = 3600  # HRSL pixels per work unit (1 degree): ~0.6 GB peak per worker in dense windows
 WORKERS = int(os.environ.get("UI_WORKERS", 4))  # processes of the HRSL pass and population tiles, KD-tree threads

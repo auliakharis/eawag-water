@@ -23,7 +23,7 @@ export interface Meta extends WorkerMeta {
     reach_m: Record<string, number>; capacity: Record<string, number>; rounds: number; shrink: number; walk: Record<string, Record<string, number>>;
     downscaling: { b: number; b_lo: number; b_hi: number; rmse_pp: number; rmse_flat_pp: number; tolerance: number; by_density: [number | null, number | null][] };
   };
-  jmp_source: { file: string; total_only: string[]; missing: string[]; countries: Record<string, { year: number; pop_t: number; prop_u: number }> };
+  jmp_source: { file: string; total_only: string[]; missing: string[]; countries: Record<string, { year: number; pop_t: number; prop_u: number | null }> };
 }
 
 export interface RegionInfo {

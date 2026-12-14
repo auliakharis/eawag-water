@@ -90,8 +90,8 @@ def synthetic(n=400, seed=0):
     bands = {f"{k}_{s}": rng.integers(0, len(BANDS) + 1, n) for s in SCENARIOS for k in ("ap", "inf")}
     extra = pd.DataFrame({"cell": aggregate.parent(units.cell[:5], 6), "region": units.region[:5], "pop_ghs": 1.0})
     extra.loc[0, "region"] = (extra.region[0] + 1) % 3  # maybe a (cell, region) without HRSL population
-    t = aggregate.table(units, fields, points, region, aggregate.counts(points, ["osm"], "2021-11-01"), bands,
-                        extra.groupby(["cell", "region"]).sum())  # fmt: skip
+    t = aggregate.table(aggregate.unit_sums(units, fields, bands), points, region,
+                        aggregate.counts(points, ["osm"], "2021-11-01"), extra.groupby(["cell", "region"]).sum())  # fmt: skip
     return pop, points, t, bands
 
 

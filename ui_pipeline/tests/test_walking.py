@@ -547,10 +547,10 @@ def test_optional_pipeline_preserves_original_fields_chunks_and_photo_outputs(tm
         lambda *a: pd.DataFrame({"cell": aggregate.parent(cells, 6), "region": 0, "pop": [100.0, 200.0]}),
     )
     monkeypatch.setattr(downscale, "density", lambda *a: np.array([1.0, 2.0]))
+    fit = SimpleNamespace(info=lambda: {}, b=0.0, b_lo=0.0, b_hi=0.0, rmse=0.0, rmse_flat=0.0)
+    monkeypatch.setattr(downscale, "fit", lambda *a: fit)
     monkeypatch.setattr(
-        pipeline,
-        "prem_fields",
-        lambda z, p, *a: ({"pop_prem" + k: p * 0.4 for k in ("", "_lo", "_hi")}, SimpleNamespace(info=lambda: {})),
+        pipeline, "prem_fields", lambda f, z, p, *a: {"pop_prem" + k: p * 0.4 for k in ("", "_lo", "_hi")}
     )
     captured = []
     for name in ("regions", "hexagons", "points"):

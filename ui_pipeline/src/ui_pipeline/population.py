@@ -45,7 +45,8 @@ def _window(job: tuple[int, int]):
     hits = s["tree"].query(shapely.box(*box), predicate="intersects")
     if not len(hits):
         return None
-    pop = np.nan_to_num(s["src"].read(1, window=win, out_dtype="float32"))
+    edge = c < 0 or r < 0 or c + WINDOW > s["src"].width or r + WINDOW > s["src"].height  # world: past the raster
+    pop = np.nan_to_num(s["src"].read(1, window=win, out_dtype="float32", boundless=edge, fill_value=0))
     if not pop.any():
         return None
     shapes = ((shapely.clip_by_rect(s["shapes"][i], *box), i + 1) for i in hits)

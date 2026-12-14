@@ -13,6 +13,7 @@ import datetime as dt
 import gzip
 import json
 import logging
+import multiprocessing as mp
 import shutil
 from pathlib import Path
 
@@ -51,6 +52,7 @@ def read_records(path: Path, area: Area) -> pd.DataFrame:
     and default capacity."""
     filters = [("country", "in", sorted(area.countries))] if area.countries else None
     df = pd.read_parquet(path, columns=COLUMNS, filters=filters)
+    df = df[df.country.notna()]  # the world: not the records outside every country (at sea, Antarctica)
     cross = df[df.dup_rule.str.startswith("cross_source", na=False)]
     members = cross.groupby("duplicate_of").feature_id.agg(lambda s: ";".join(sorted(s)[:10]))
     kept = df[df.kept].drop(columns=["kept", "duplicate_of", "dup_rule"]).reset_index(drop=True)
@@ -148,18 +150,21 @@ def jmp_fields(pop: np.ndarray, country: np.ndarray, table: pd.DataFrame) -> dic
             "pop_jmp_basal": np.nan_to_num(jmp.national(table, country, "basal") * pop) * has}  # fmt: skip
 
 
-def prem_fields(z: np.ndarray, pop: np.ndarray, country: np.ndarray, pop_jmp: np.ndarray, table: pd.DataFrame):
+def prem_fields(f, z: np.ndarray, pop: np.ndarray, country: np.ndarray, pop_jmp: np.ndarray, table: pd.DataFrame):
     """People with an improved source on premises per cell: JMP's national share downscaled along density
-    (downscale.py) at the best steepness (pop_prem) and the ends of its range (pop_prem_lo, pop_prem_hi); the fit."""
-    f = downscale.fit(downscale.bins(z, pop, country, table.prop_u), table)
-    out = {}
-    for suffix, b in (("", f.b), ("_lo", f.b_lo), ("_hi", f.b_hi)):
-        out[f"pop_prem{suffix}"] = np.nan_to_num(downscale.shares(b, z, pop, country, table.imp_prem_t) * pop) * (
-            pop_jmp > 0
-        )
-    log.info("on premises downscaled along density: steepness %.2f (range %.2f-%.2f), JMP urban / rural RMSE %.1f pp "
-             "(flat %.1f pp)", f.b, f.b_lo, f.b_hi, 100 * f.rmse, 100 * f.rmse_flat)  # fmt: skip
-    return out, f
+    (downscale.py) at the best steepness of the fit f (pop_prem) and the ends of its range (pop_prem_lo, _hi)."""
+    return {f"pop_prem{suffix}": np.nan_to_num(downscale.shares(b, z, pop, country, table.imp_prem_t) * pop)
+            * (pop_jmp > 0) for suffix, b in (("", f.b), ("_lo", f.b_lo), ("_hi", f.b_hi))}  # fmt: skip
+
+
+def batches(regions: gpd.GeoDataFrame, region: np.ndarray) -> list[np.ndarray]:
+    """Rows of the population cells (region: their region rows) per batch of countries (config.BATCHES, then the
+    rest), the non-empty ones."""
+    group = np.full(len(regions), len(config.BATCHES))
+    for i, b in enumerate(config.BATCHES):
+        group[regions.country.isin(b).to_numpy()] = i
+    g = group[region]
+    return [rows for i in range(len(config.BATCHES) + 1) if len(rows := np.flatnonzero(g == i))]
 
 
 def hybrid_fields(cells: np.ndarray, pts: np.ndarray, records: pd.DataFrame, pop: np.ndarray, pop_jmp: np.ndarray,
@@ -214,24 +219,34 @@ def run(where: Paths, area: Area, include_walking=False) -> Path:
     lon, lat = access.centroids(units.cell.to_numpy())
     country = regions.country.to_numpy()[units.region.to_numpy()]
     pop = units["pop"].to_numpy(float)
-    with timed("access models"):
-        cells, pts = access.xyz(lon, lat), access.xyz(records.lon, records.lat)
-        fields = {"pop": pop}
-        legacy, bands = legacy_fields(cells, pop, pts, records)
-        fields |= legacy | jmp_fields(pop, country, table) | hazard.pop_fields(pop, units.region.to_numpy(), hz)
-        z = downscale.density(tmp / "density_30s.tif", lon, lat)
-        prem, fit = prem_fields(z, pop, country, fields["pop_jmp"], table)
-        fields |= prem
-        h, hybrid_info = hybrid_fields(cells, pts, records, pop, fields["pop_jmp"], prem)
-        hybrid_info["downscaling"] = fit.info() | {"by_density": by_density(z, pop, prem["pop_prem"])}
-        fields |= h
-        if include_walking:
-            fields |= walking_pipeline.adjust_hybrid(units, fields, paths, regions, walk_grid.parent)
-            walk_meta |= {
-                "model": "hybrid-v2-restricted",
-                "integration": "unchanged prem + original off * HRSL-covered fraction per res-9 cell/region",
-            }
-        del cells, pts, legacy, h
+    z = downscale.density(tmp / "density_30s.tif", lon, lat)
+    fit = downscale.fit(downscale.bins(z, pop, country, table.prop_u), table)
+    log.info("on premises downscaled along density: steepness %.2f (range %.2f-%.2f), JMP urban / rural RMSE %.1f pp "
+             "(flat %.1f pp)", fit.b, fit.b_lo, fit.b_hi, 100 * fit.rmse, 100 * fit.rmse_flat)  # fmt: skip
+    pts, prem_main, sums = access.xyz(records.lon, records.lat), np.zeros(len(pop)), []
+    groups = batches(regions, units.region.to_numpy())
+    for n, rows in enumerate(groups, 1):
+        with timed(f"access models, batch {n} / {len(groups)} ({len(rows)} cells)"):
+            u, cells, p = units.iloc[rows], access.xyz(lon[rows], lat[rows]), pop[rows]
+            fields = {"pop": p}
+            legacy, bands = legacy_fields(cells, p, pts, records)
+            fields |= legacy | jmp_fields(p, country[rows], table) | hazard.pop_fields(p, u.region.to_numpy(), hz)
+            prem = prem_fields(fit, z[rows], p, country[rows], fields["pop_jmp"], table)
+            prem_main[rows] = prem["pop_prem"]
+            fields |= prem
+            h, hybrid_info = hybrid_fields(cells, pts, records, p, fields["pop_jmp"], prem)
+            fields |= h
+            if include_walking:
+                fields |= walking_pipeline.adjust_hybrid(u, fields, paths, regions, walk_grid.parent)
+            sums.append(aggregate.unit_sums(u, fields, bands))
+            del u, cells, legacy, bands, prem, h, fields
+    hybrid_info["downscaling"] = fit.info() | {"by_density": by_density(z, pop, prem_main)}
+    if include_walking:
+        walk_meta |= {
+            "model": "hybrid-v2-restricted",
+            "integration": "unchanged prem + original off * HRSL-covered fraction per res-9 cell/region",
+        }
+    del pts, prem_main, z
 
     region = pd.Index(regions.iso).get_indexer(records.region)
     if (region < 0).any():
@@ -239,8 +254,8 @@ def run(where: Paths, area: Area, include_walking=False) -> Path:
     since, sources = aggregate.recent_since(dt.date.today()), sorted(records.source.unique())
     with timed("stats"):
         count_cols = aggregate.counts(records, sources, since).join(hazard.point_counts(records, region, hz))
-        t = aggregate.table(units, fields, records, region, count_cols, bands, ghs)
-        del fields, bands
+        t = aggregate.table(pd.concat(sums), records, region, count_cols, ghs)
+        del sums
         if walk_stats is not None:
             t = t.join(walk_stats, how="outer").fillna(0.0)
             walking_pipeline.validate_stats(t, t["pop"])
@@ -280,12 +295,16 @@ def run(where: Paths, area: Area, include_walking=False) -> Path:
         "hazard": hazard_info,
         "jmp_source": {"file": paths["jmp"].name, "total_only": jmp.total_only(known, "basal"),
                        "missing": sorted(known.index[known.basal_t.isna()]),
-                       "countries": {c: {"year": int(r.year), "pop_t": round(r.pop_t), "prop_u": round(r.prop_u, 1)}
+                       "countries": {c: {"year": int(r.year), "pop_t": round(r.pop_t), "prop_u": None if np.isnan(r.prop_u) else round(r.prop_u, 1)}
                                      for c, r in known.dropna(subset=["basal_t"]).iterrows()}},
     }  # fmt: skip
     if walk_meta is not None:
         meta["walking"] = walk_meta
     with timed("files"):
+        # the raster layers need only the density grids: drawn by a forked process while this one writes the rest
+        rasters = mp.get_context("fork").Process(target=write_rasters, args=(tmp, paths["smod"], regions.total_bounds,
+                                                                              dest))  # fmt: skip
+        rasters.start()
         cell_rows = pd.DataFrame({"chunk": aggregate.parent(units.cell, CHUNK_RES), "key": keys(units.cell),
                                   "pop": units["pop"], "region": units.region, "lon": lon, "lat": lat})  # fmt: skip
         point_rows = pd.DataFrame({
@@ -300,17 +319,9 @@ def run(where: Paths, area: Area, include_walking=False) -> Path:
         tiles.regions(regions, countries, dest / "regions.pmtiles", tmp)
         tiles.hexagons(levels, dest / "hex.pmtiles", tmp)
         tiles.points(records, dest / "water.pmtiles", tmp)
-        grids = {name: tmp / f"density_{name}.tif" for name in GRID}
-        with atomic(dest / "population.pmtiles") as f:
-            n = raster.write(grids, config.POP_ZOOMS, regions.total_bounds, f, meta={
-                "name": "population", "attribution": "HRSL © Meta, CIESIN", "units": "people per km2",
-                "ramp": [[d, c] for d, c in raster.RAMP]})  # fmt: skip
-        log.info("population.pmtiles: %d tiles", n)
-        smod = raster.warp_smod(paths["smod"], regions.total_bounds, tmp / "smod_30s.tif")
-        with atomic(dest / "smod.pmtiles") as f:
-            n = raster.write({"smod": smod}, config.SMOD_ZOOMS, regions.total_bounds, f, kind="smod", meta={
-                "name": "GHS-SMOD 2025", "attribution": "GHS-SMOD R2023A © European Commission, JRC"})  # fmt: skip
-        log.info("smod.pmtiles: %d tiles", n)
+        rasters.join()
+        if rasters.exitcode:
+            raise RuntimeError(f"population / smod tiles failed (exit code {rasters.exitcode})")
         if (csv := paths.get("vlm")) and csv.is_file():
             vlm.write(csv, paths["water"], area, dest)
         if include_walking:
@@ -324,6 +335,21 @@ def run(where: Paths, area: Area, include_walking=False) -> Path:
     log.info("%d chunks, total %.1f MB, largest %.2f MB", len(sizes), sum(sizes) / 2**20, max(sizes) / 2**20)
     summary(totals)
     return dest
+
+
+def write_rasters(tmp: Path, smod_path: Path, bounds, dest: Path) -> None:
+    """population.pmtiles (the density grids in tmp) and smod.pmtiles."""
+    grids = {name: tmp / f"density_{name}.tif" for name in GRID}
+    with atomic(dest / "population.pmtiles") as f:
+        n = raster.write(grids, config.POP_ZOOMS, bounds, f, meta={
+            "name": "population", "attribution": "HRSL © Meta, CIESIN", "units": "people per km2",
+            "ramp": [[d, c] for d, c in raster.RAMP]})  # fmt: skip
+    log.info("population.pmtiles: %d tiles", n)
+    smod = raster.warp_smod(smod_path, bounds, tmp / "smod_30s.tif")
+    with atomic(dest / "smod.pmtiles") as f:
+        n = raster.write({"smod": smod}, config.SMOD_ZOOMS, bounds, f, kind="smod", meta={
+            "name": "GHS-SMOD 2025", "attribution": "GHS-SMOD R2023A © European Commission, JRC"})  # fmt: skip
+    log.info("smod.pmtiles: %d tiles", n)
 
 
 def by_density(z: np.ndarray, pop: np.ndarray, prem: np.ndarray) -> list:
