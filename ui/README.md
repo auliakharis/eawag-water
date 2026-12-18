@@ -36,6 +36,7 @@ Three areas, each with one job; both side panels collapse (the map takes their p
   Satellite: Esri World Imagery; Terrain: OpenTopoMap, whose own labels replace the basemap's) and overlays, each with
   its settings shown only while it is on: water points (`water.pmtiles`, from z8; their colour and filters are in the card of the layer
   **Mapped water points**; a click opens the point in the right panel, see below), admin boundaries.
+  On Map, the basemap's water is drawn over the data, so hexagons and regions end at the coast.
   Legend top left, zoom top right; bottom right a compass while the map is rotated or tilted (ctrl + drag; a click
   turns it back north and flat).
 - **Right panel, point view:** a click on a water point shows it here in place of the statistics (`point.ts`; the point ringed on the map): attributes, location links, merged duplicates and, for mWater records or points merged with one, the photo (loaded from mWater, not stored) and its check by a vision-language model (`data/vlm/`, `vlm.ts`); a type or JMP class the merge filled from the photo is marked "from photo" (`photo_refined`). Back button, Esc or a click beside the points returns to the statistics, keeping the selection.

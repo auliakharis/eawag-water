@@ -28,6 +28,7 @@ let styleLayers: string[] = []; // the vector basemap's own layers
 
 export function setBasemap(map: MlMap, id: string) {
   for (const k of Object.keys(BASEMAPS)) if (BASEMAPS[k].tiles) map.setLayoutProperty(`base-${k}`, "visibility", k === id ? "visible" : "none");
+  map.setLayoutProperty("water", "visibility", BASEMAPS[id].tiles ? "none" : "visible"); // above the data (addLayers): would hide the raster
   const labels = BASEMAPS[id].labels ?? true; // the raster has its own labels: hide the style's
   for (const l of styleLayers) if (map.getLayer(l)?.type === "symbol") map.setLayoutProperty(l, "visibility", labels ? "visible" : "none");
 }
@@ -81,6 +82,10 @@ export function addLayers(map: MlMap, catalog: Layer[]) {
   for (const layer of ["countries", "adm1"]) {
     map.addLayer({ id: `choro-${layer}`, type: "fill", source: "regions", "source-layer": layer, layout: { visibility: "none" }, paint: { "fill-opacity": 0.75 } }, below);
   }
+  map.addLayer({ id: "adm1-line", type: "line", source: "regions", "source-layer": "adm1", minzoom: 4, paint: { "line-color": "#64748b", "line-width": 0.6, "line-opacity": 0.6 } }, below);
+  map.addLayer({ id: "countries-line", type: "line", source: "regions", "source-layer": "countries", paint: { "line-color": "#334155", "line-width": ["interpolate", ["linear"], ["zoom"], 2, 0.6, 8, 1.6] } }, below);
+  // the basemap's sea and lakes over the data: hexagons and regions (with their territorial waters) end at the coast
+  map.moveLayer("water", below);
   for (const [layer, minzoom] of [["countries", 0], ["adm1", 4]] as const) {
     map.addLayer({ id: `${layer}-hit`, type: "fill", source: "regions", "source-layer": layer, minzoom, paint: { "fill-color": "#000", "fill-opacity": 0 } });
     map.addLayer({
@@ -92,8 +97,6 @@ export function addLayers(map: MlMap, catalog: Layer[]) {
       paint: { "line-color": "#ea580c", "line-width": 2.5 },
     });
   }
-  map.addLayer({ id: "adm1-line", type: "line", source: "regions", "source-layer": "adm1", minzoom: 4, paint: { "line-color": "#64748b", "line-width": 0.6, "line-opacity": 0.6 } });
-  map.addLayer({ id: "countries-line", type: "line", source: "regions", "source-layer": "countries", paint: { "line-color": "#334155", "line-width": ["interpolate", ["linear"], ["zoom"], 2, 0.6, 8, 1.6] } });
   map.addLayer({
     id: "points", type: "circle", source: "water", "source-layer": "points",
     paint: {
